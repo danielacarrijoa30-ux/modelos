@@ -1,0 +1,374 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Calculadora de Calda</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f4f5f1; --surface:#ffffff; --ink:#1c2420; --muted:#5d6a62; --line:#dbe0d7;
+    --accent:#2f6f3a; --accent-ink:#ffffff; --tile:#eef2ec;
+    --warn:#a32020; --warn-bg:#fbeaea; --info-bg:#e6eef7;
+    --font-ui:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --font-num:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#101411; --surface:#181e19; --ink:#e6ebe6; --muted:#98a69d; --line:#2a332c;
+      --accent:#7bd085; --accent-ink:#0d1a0f; --tile:#202821;
+      --warn:#ff9b9b; --warn-bg:#3a1d1d; --info-bg:#172636; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#101411; --surface:#181e19; --ink:#e6ebe6; --muted:#98a69d; --line:#2a332c;
+    --accent:#7bd085; --accent-ink:#0d1a0f; --tile:#202821;
+    --warn:#ff9b9b; --warn-bg:#3a1d1d; --info-bg:#172636; color-scheme:dark;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.45}
+  *{box-sizing:border-box}
+  .app{max-width:760px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+  h2{font-size:1rem;margin:0 0 12px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;min-width:0}
+  .card.find{border-color:var(--accent)}
+  .findrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}
+  @media (max-width:520px){.findrow{grid-template-columns:minmax(0,1fr) auto}.findrow #clear{grid-column:1/-1}}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .pill{background:var(--tile);border-radius:999px;padding:3px 10px;font-size:.82rem;color:var(--ink)}
+  .pill.open{background:var(--info-bg)}
+  .msg{color:var(--warn);font-size:.9rem;margin:10px 0 0}
+  .loaded{color:var(--muted);font-size:.82rem;margin:10px 0 0}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 12px;min-height:42px}
+  button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+  input,select{font:inherit;font-size:16px;width:100%;min-width:0;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:42px}
+  input.num{font-family:var(--font-num)}
+  input#rec{font-family:var(--font-num);font-size:1.15rem;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .irow{display:grid;grid-template-columns:minmax(0,2fr) 84px minmax(0,1.2fr) 44px;gap:8px;align-items:end;margin-bottom:8px}
+  .irow .x{padding:0;min-height:42px}
+  .ihead{display:grid;grid-template-columns:minmax(0,2fr) 84px minmax(0,1.2fr) 44px;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+  @media (max-width:520px){
+    .ihead{display:none}
+    .irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"nm nm nm" "un ds rm";padding-bottom:10px;border-bottom:1px dashed var(--line)}
+    .irow .nm{grid-area:nm}.irow .un{grid-area:un}.irow .ds{grid-area:ds}.irow .x{grid-area:rm}
+  }
+  .banner{border-radius:10px;padding:10px 12px;margin-bottom:16px;font-size:.92rem}
+  .banner.warn{background:var(--warn-bg);color:var(--warn)}
+  .banner.info{background:var(--info-bg)}
+  .hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+  .lcard{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+  .lcard h3{font-size:.95rem;margin:0 0 8px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .tile{background:var(--tile);border-radius:8px;padding:10px 12px;min-width:0}
+  .tile small{display:block;color:var(--muted);font-size:.78rem}
+  .tile b{display:block;font-family:var(--font-num);font-size:1.2rem;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .tile button{margin-top:6px;min-height:34px;padding:4px 10px;font-size:.85rem}
+  .lcard.total{border-color:var(--accent)}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  table.cmp{min-width:640px}
+  th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.92rem}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:.78rem}
+  td.diff{color:var(--warn);font-weight:600}
+  tr.total td{font-weight:600;border-top:2px solid var(--line)}
+  tr.sel td{background:var(--tile)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .kpi{background:var(--tile);border-radius:8px;padding:12px}
+  .kpi b{display:block;font-family:var(--font-num);font-size:1.15rem;font-variant-numeric:tabular-nums}
+  .kpi span{color:var(--muted);font-size:.85rem}
+  .rule{color:var(--muted);font-size:.9rem;margin:0}
+</style>
+
+<main class="app">
+  <h1>Calculadora de Calda</h1>
+  <p class="sub">Quantidade correta pela área aplicada x dose recomendada, e o que digitar no Farmbox.</p>
+
+  <section class="card find">
+    <h2>Buscar receita</h2>
+    <form class="findrow" id="findForm" autocomplete="off">
+      <div><label for="rec">Nº da receita (AP)</label><input id="rec" list="recList" inputmode="numeric" placeholder="Ex.: 77"></div>
+      <button type="submit" class="primary">Buscar</button>
+      <button type="button" id="clear">Limpar</button>
+    </form>
+    <datalist id="recList"></datalist>
+    <div id="talBox" hidden style="margin-top:12px">
+      <label for="talSel">Talhão</label>
+      <select id="talSel"></select>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div id="talTable"></div>
+    <p class="msg" id="msg" hidden></p>
+    <p class="loaded" id="base"></p>
+  </section>
+
+  <section class="card">
+    <h2>Dados da receita</h2>
+    <div class="grid">
+      <div><label for="areaR">Área da receita (ha)</label><input class="num" id="areaR" inputmode="decimal"></div>
+      <div><label for="areaA">Área aplicada informada (ha)</label><input class="num" id="areaA" inputmode="decimal"></div>
+      <div><label for="cad">Área do talhão no cadastro (ha), opcional</label><input class="num" id="cad" inputmode="decimal"></div>
+      <div><label for="vazao">Vazão (L/ha)</label><input class="num" id="vazao" inputmode="decimal"></div>
+      <div><label for="tanque">Tanque do pulverizador (L)</label><input class="num" id="tanque" inputmode="decimal"></div>
+      <div><label for="ntq">Qtd. de tanques da receita</label><input class="num" id="ntq" inputmode="decimal"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Insumos e dose recomendada por hectare</h2>
+    <div class="ihead"><span>Insumo</span><span>Unidade</span><span>Dose por ha</span><span></span></div>
+    <div id="items"></div>
+    <button type="button" id="add">+ Adicionar insumo</button>
+  </section>
+
+  <div id="banners"></div>
+
+  <section class="card">
+    <h2>Para lançar no Farmbox</h2>
+    <div class="grid" style="margin-bottom:12px">
+      <div>
+        <label for="modo">O que foi misturado?</label>
+        <select id="modo">
+          <option value="area" selected>Área aplicada × dose recomendada</option>
+          <option value="receita">Calda completa da receita (operador não informa tanques)</option>
+          <option value="custom">Informar a calda feita (L)</option>
+        </select>
+      </div>
+      <div id="customBox" hidden><label for="custom">Calda feita (L)</label><input class="num" id="custom" inputmode="decimal"></div>
+    </div>
+    <p class="hint" id="lancInfo"></p>
+    <div id="lanc"></div>
+  </section>
+
+  <section class="card">
+    <h2>Comparação com a calda da receita</h2>
+    <div class="scroll">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Insumo</th><th>Dose recomendada</th><th>Calda da receita</th><th>Correto (área x dose)</th><th>Diferença</th><th>Dose real se tudo aplicado</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Tanques</h2>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <p class="rule">Regra: o consumo correto é a área aplicada x a dose recomendada (é o que a rotina movimenta no Farmbox). As quantidades mudam conforme a área aplicada digitada. A diferença é o que foi misturado a mais ou a menos na calda da receita.</p>
+</main>
+
+<script>
+var AP_BASE = '2026-12-07T20:53:51.450078Z';
+var APS = {"AP1": {"d": "2026-10-01", "s": "finalized", "at": "Corretivo", "v": 0, "tq": 0, "ar": 20.3, "eq": "135 TRATOR - 408 PLANTADEIRA", "cg": [], "nt": 0, "t": [["T01", 9.88, 12.1, 12.1], ["T02", 6.12, 8.2, 8.2]], "i": [["GESSO AGRICOLA", "Kg", 497.53695]]}, "AP2": {"d": "2026-10-26", "s": "finalized", "at": "Dessecação", "v": 100.0, "tq": 3000.0, "ar": 5.0, "eq": "129 PULVERIZADOR", "cg": [[1, 5.0, 500.0]], "nt": 1, "t": [["T03", 27, 5, 4.3]], "i": [["ROUNDUP WG", "Kg", 1.0], ["INTERLLECT CLEITODIM", "L", 1.0], ["FERT GENIUM PLUS", "L", 0.15], ["AUREO EC 720 LT", "L", 0.1]]}, "AP3": {"d": "2026-10-07", "s": "finalized", "at": "Herbicida", "v": 0, "tq": 0, "ar": 76.98, "eq": "", "cg": [], "nt": 0, "t": [["T04", 54.35, 54.35, 54.35], ["T05", 22.63, 22.63, 22.63]], "i": [["MAGMA 500 SC FLUMIZYN", "L", 0.075], ["OFF ROAD", "L", 2.5], ["TERRADOR", "L", 0.225], ["AUREO EC 720 LT", "L", 0.5]]}, "AP4": {"d": "2026-10-29", "s": "finalized", "at": "3ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 90.0, "eq": "129 PULVERIZADOR", "cg": [[2, 40.0, 3000.0], [1, 10.0, 750.0]], "nt": 3, "t": [["T06", 88.25, 90, 74.32]], "i": [["PHYSIOCROPP FULL", "L", 0.25], ["IMIDAGOLD 700WG", "Kg", 0.15], ["ROUNDUP WG", "Kg", 1.0], ["VERDICT ULTRA", "L", 0.075], ["JUDOKA", "L", 0.25], ["AUREO EC 720 LT", "L", 0.2]]}, "AP5": {"d": "2026-10-08", "s": "finalized", "at": "Herbicida", "v": 0, "tq": 3000.0, "ar": 114.66, "eq": "150 PULVERIZADOR", "cg": [], "nt": 0, "t": [["T07", 81.39, 56, 56], ["T08", 157.3, 58.66, 58.66]], "i": [["ROUNDUP WG", "Kg", 1.5], ["ELEVORE 12X1", "L", 0.1], ["IMAZETAPIR NORTOX 212G L", "L", 0.75], ["AUREO EC 720 LT", "L", 0.5]]}, "AP6": {"d": "2026-11-03", "s": "finalized", "at": "1ª Pós-Emergente", "v": 100.0, "tq": 3000.0, "ar": 20.0, "eq": "129 PULVERIZADOR", "cg": [[1, 20.0, 2000.0]], "nt": 1, "t": [["T09", 107.33, 20, 20.3]], "i": [["ROUNDUP WG", "Kg", 1.5], ["AUREO EC 720 LT", "L", 0.2]]}, "AP7": {"d": "2026-10-28", "s": "finalized", "at": "Inseticida", "v": 100.0, "tq": 3000.0, "ar": 30.0, "eq": "129 PULVERIZADOR", "cg": [[1, 30.0, 3000.0]], "nt": 1, "t": [["T10", 25.45, 13.78, 11.85], ["T11", 28.75, 16.22, 13.95]], "i": [["JUDOKA", "L", 0.15], ["VERDICT ULTRA", "L", 0.06], ["AUREO EC 720 LT", "L", 0.15]]}, "AP8": {"d": "2026-10-12", "s": "finalized", "at": "Plantio", "v": 0, "tq": 0, "ar": 332.65, "eq": "136 TRATOR - 411 PLANTADEIRA", "cg": [], "nt": 0, "t": [["T12", 317.8, 332.65, 332.65]], "i": [["SEM CZ 37B39 12X", "Kg", 47.19]]}, "AP9": {"d": "2026-10-26", "s": "finalized", "at": "Tratamento de Sementes", "v": 0, "tq": 0, "ar": 17.47, "eq": "136 TRATOR - 411 PLANTADEIRA", "cg": [], "nt": 0, "t": [["T01", 9.88, 10.54, 10.54], ["T02", 6.12, 6.93, 6.93]], "i": [["GAUCHO FS600 TS", "L", 0.0683], ["BEQUE FS250 TS", "L", 0.0455], ["REDIGO FS300 DRM BR", "L", 0.0137], ["PLUST 4X5LT", "L", 0.0911]]}, "AP10": {"d": "2026-10-13", "s": "finalized", "at": "Tratamento de Sementes", "v": 0, "tq": 0, "ar": 147.76, "eq": "136 TRATOR - 411 PLANTADEIRA", "cg": [], "nt": 0, "t": [["T13", 16.88, 17.02, 17.02], ["T14", 48.2, 48.83, 48.83], ["T15", 76.27, 81.91, 81.91]], "i": [["GAUCHO FS600 TS", "L", 0.0849], ["BEQUE FS250 TS", "L", 0.0566], ["REDIGO FS300 DRM BR", "L", 0.017], ["PLUST 4X5LT", "L", 0.0566], ["FLINT WG 500  TS", "L", 0.0057], ["VICTRATO", "L", 0.0127]]}, "AP11": {"d": "2026-10-22", "s": "finalized", "at": "Inseticida", "v": 100.0, "tq": 3000.0, "ar": 16.0, "eq": "129 PULVERIZADOR", "cg": [[1, 16.0, 1600.0]], "nt": 1, "t": [["T01", 9.88, 9.88, 9.88], ["T02", 6.12, 6.12, 6.12]], "i": [["OFF ROAD", "L", 3.0], ["TERRADOR", "L", 0.25], ["MAGMA 500 SC FLUMIZYN", "L", 0.08], ["ALTRIS 25 LT", "L", 0.75]]}, "AP12": {"d": "2026-11-03", "s": "finalized", "at": "1ª Fungicida+Inseticida", "v": 75.0, "tq": 3000.0, "ar": 339.31, "eq": "129 PULVERIZADOR", "cg": [[8, 40.0, 3000.0], [1, 19.31, 1448.25]], "nt": 9, "t": [["T16", 149.25, 149.25, 150.51], ["T17", 190.06, 190.06, 193.9]], "i": [["VERDICT ULTRA", "L", 0.06], ["DART 5 LT   MA 02209, CT IV", "L", 0.5], ["DITOR 250", "L", 0.3], ["MATCH", "L", 0.6], ["JUDOKA", "L", 0.1], ["FERT GENIUM PLUS", "L", 0.15], ["STARTER MANGANES PLATINUM  IBC", "L", 1.0], ["AUREO EC 720 LT", "L", 0.2], ["NUTRE BORO BD 20LT", "L", 0.25]]}, "AP13": {"d": "2026-10-07", "s": "finalized", "at": "Dessecação", "v": 75.0, "tq": 3000.0, "ar": 49.03, "eq": "150 PULVERIZADOR", "cg": [[1, 40.0, 3000.0], [1, 9.03, 677.25]], "nt": 2, "t": [["T18", 49.03, 49.03, 49.03]], "i": [["MAGMA 500 SC FLUMIZYN", "L", 0.08], ["SPIDER 840WG", "Kg", 0.03], ["SENSUS", "L", 2.0], ["OFF ROAD", "L", 2.5], ["TERRADOR", "L", 0.225], ["AUREO EC 720 LT", "L", 0.5]]}, "AP14": {"d": "2026-10-09", "s": "finalized", "at": "Dessecação", "v": 75.0, "tq": 3000.0, "ar": 141.35, "eq": "129 PULVERIZADOR", "cg": [[3, 40.0, 3000.0], [1, 21.35, 1601.25]], "nt": 4, "t": [["T13", 16.88, 16.88, 16.88], ["T14", 48.2, 48.2, 48.2], ["T15", 76.27, 76.27, 17.71]], "i": [["ROUNDUP WG", "Kg", 2.0], ["MAGMA 500 SC FLUMIZYN", "L", 0.08], ["TERRADOR", "L", 0.25], ["VERDICT ULTRA", "L", 0.12], ["ALTRIS 25 LT", "L", 0.5]]}, "AP15": {"d": "2026-10-06", "s": "finalized", "at": "Tratamento de Sementes", "v": 0, "tq": 0, "ar": 545.99, "eq": "136 TRATOR - 411 PLANTADEIRA", "cg": [], "nt": 0, "t": [["T19", 106.52, 106.52, 106.52], ["T20", 95.61, 99.63, 99.63], ["T08", 157.3, 159.75, 159.75], ["T06", 88.25, 88.66, 88.66], ["T21", 88.07, 91.43, 91.43]], "i": [["GAUCHO FS600 TS", "L", 0.0793], ["BEQUE FS250 TS", "L", 0.0528], ["REDIGO FS300 DRM BR", "L", 0.0159], ["PLUST 4X5LT", "L", 0.0075], ["FLINT WG 500  TS", "L", 0.0098], ["VICTRATO", "L", 0.0023]]}, "AP16": {"d": "2026-11-05", "s": "finalized", "at": "Herbicida + Fungicida", "v": 100.0, "tq": 3000.0, "ar": 28.0, "eq": "129 PULVERIZADOR", "cg": [[1, 28.0, 2800.0]], "nt": 1, "t": [["T03", 27, 28, 28.44]], "i": [["ROUNDUP WG", "Kg", 1.5], ["VERDICT ULTRA", "L", 0.3], ["JUDOKA", "L", 0.1], ["DART 5 LT   MA 02209, CT IV", "L", 0.5], ["DITOR 250", "L", 0.3], ["STARTER MANGANES PLATINUM  IBC", "L", 0.5], ["FERT GENIUM PLUS", "L", 0.15], ["NUTRE BORO BD 20LT", "L", 0.25], ["AUREO EC 720 LT", "L", 0.2]]}, "AP17": {"d": "2026-10-23", "s": "finalized", "at": "Dessecação", "v": 100.0, "tq": 3000.0, "ar": 90.0, "eq": "129 PULVERIZADOR", "cg": [[3, 30.0, 3000.0]], "nt": 3, "t": [["T22", 86.93, 90, 88.26]], "i": [["SPIDER 840WG", "Kg", 0.025], ["OFF ROAD", "L", 3.0], ["REATOR 360CS", "L", 1.25], ["MAGMA 500 SC FLUMIZYN", "L", 0.08], ["ALTRIS 25 LT", "L", 0.75]]}, "AP18": {"d": "2026-10-12", "s": "finalized", "at": "Dessecação", "v": 75.0, "tq": 3000.0, "ar": 48.2, "eq": "129 PULVERIZADOR", "cg": [[1, 40.0, 3000.0], [1, 8.2, 615.0]], "nt": 2, "t": [["T14", 48.2, 48.2, 48.2]], "i": [["NAJA", "L", 0.3125], ["SENSUS", "L", 2.0], ["OFF ROAD", "L", 2.5], ["ALTRIS 25 LT", "L", 0.5]]}, "AP19": {"d": "2026-11-11", "s": "finalized", "at": "1ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 332.65, "eq": "129 PULVERIZADOR", "cg": [[8, 40.0, 3000.0], [1, 12.65, 948.75]], "nt": 9, "t": [["T12", 317.8, 332.65, 530.22]], "i": [["SULFATO MAGNESIO ULTRA", "Kg", 0.625], ["ROUNDUP WG", "Kg", 1.25], ["VERDICT ULTRA", "L", 0.15], ["DART 5 LT   MA 02209, CT IV", "L", 0.5], ["DITOR 250", "L", 0.3], ["AMPLIGO", "L", 0.2], ["NUTRE BORO BD 20LT", "L", 0.25], ["FERT GENIUM PLUS", "L", 0.15], ["AUREO EC 720 LT", "L", 0.15]]}, "AP20": {"d": "2026-10-07", "s": "finalized", "at": "Dessecação", "v": 75.0, "tq": 3000.0, "ar": 60.0, "eq": "129 PULVERIZADOR", "cg": [[1, 40.0, 3000.0], [1, 20.0, 1500.0]], "nt": 2, "t": [["T23", 98.3, 60, 66.66]], "i": [["ROUNDUP WG", "Kg", 1.5], ["ELEVORE 12X1", "L", 0.1], ["BASAGRAN 600SC", "L", 1.2], ["IMAZETAPIR NORTOX 212G L", "L", 0.75], ["ALTRIS 25 LT", "L", 1.0], ["IMAZETAPHIR 106", "L", 0.75]]}, "AP21": {"d": "2026-10-13", "s": "finalized", "at": "Biológico + Inoculante", "v": 0, "tq": 0, "ar": 390.52, "eq": "136 TRATOR - 411 PLANTADEIRA", "cg": [], "nt": 0, "t": [["T07", 81.39, 83.01, 83.01], ["T08", 157.3, 159.75, 159.75], ["T13", 16.88, 17.02, 17.02], ["T14", 48.2, 48.83, 48.83], ["T15", 76.27, 81.91, 81.91]], "i": [["TRICHODERMA HARZIANUM   BIOFABRICA", "L", 1.0], ["POCHONIA", "L", 2.0], ["BACILLUS VELEZENSIS", "L", 2.0], ["BACILLUS SUBTILIS   BIOFABRICA", "L", 2.0], ["BACILLUS LICHENIFORMIS", "L", 1.0], ["BRADYHIZOBIUM JAPONICUM   BIOFABRICA", "L", 1.65], ["AZZOSPIRILLUM BRASILIENSE   BIOFABRICA", "L", 1.65], ["PROTEIN   NI 5 LT", "L", 0.22]]}, "AP22": {"d": "2026-11-11", "s": "finalized", "at": "1ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 51.0, "eq": "129 PULVERIZADOR", "cg": [[1, 40.0, 3000.0], [1, 11.0, 825.0]], "nt": 2, "t": [["T18", 49.03, 51, 52.55]], "i": [["SULFATO MAGNESIO ULTRA", "Kg", 0.625], ["ROUNDUP WG", "Kg", 1.5], ["VERDICT ULTRA", "L", 0.075], ["AMPLIGO", "L", 0.15], ["JUDOKA", "L", 0.05], ["DART 5 LT   MA 02209, CT IV", "L", 0.5], ["DITOR 250", "L", 0.3], ["NUTRE BORO BD 20LT", "L", 0.25], ["FERT GENIUM PLUS", "L", 0.15], ["AUREO EC 720 LT", "L", 0.15]]}, "AP23": {"d": "2026-10-02", "s": "finalized", "at": "Biológico + Inoculante", "v": 0, "tq": 0, "ar": 1843.71, "eq": "136 TRATOR - 411 PLANTADEIRA", "cg": [], "nt": 0, "t": [["T19", 106.52, 106.52, 106.52], ["T24", 63.3, 65.15, 65.15], ["T25", 68.19, 68.48, 68.48], ["T26", 69.81, 71.92, 71.92], ["T27", 166.78, 168.1, 168.1], ["T28", 82.18, 85.62, 85.62], ["T29", 122.2, 123.24, 123.24], ["T16", 149.25, 161.11, 161.11], ["T17", 190.06, 193.32, 193.32], ["T30", 90.14, 92.54, 92.54], ["T31", 115.18, 116.41, 116.41], ["T32", 31.66, 33.35, 33.35], ["T05", 22.63, 22.91, 22.91], ["T09", 107.33, 115.45, 115.45], ["T21", 88.07, 91.43, 91.43], ["T06", 88.25, 88.66, 88.66], ["T03", 27, 27.57, 27.57], ["T20", 95.61, 99.63, 99.63], ["T04", 54.35, 54.79, 54.79], ["T11", 28.75, 30.1, 30.1], ["T33", 27.39, 27.41, 27.41]], "i": [["TRICHODERMA HARZIANUM   BIOFABRICA", "L", 1.0], ["POCHONIA", "L", 1.0], ["BACILLUS VELEZENSIS", "L", 1.0], ["BACILLUS SUBTILIS   BIOFABRICA", "L", 1.0], ["BACILLUS LICHENIFORMIS", "L", 1.0], ["BRADYHIZOBIUM JAPONICUM   BIOFABRICA", "L", 1.65], ["BACILLUS ARYABHATTAI", "L", 2.0], ["AZZOSPIRILLUM BRASILIENSE   BIOFABRICA", "L", 1.65], ["FERT  WEST CELLER UP 12X1 LT", "L", 0.3]]}, "AP24": {"d": "2026-11-12", "s": "finalized", "at": "1ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 40.06, "eq": "129 PULVERIZADOR", "cg": [[1, 40.06, 3000.0]], "nt": 1, "t": [["T03", 27, 27, 27], ["T24", 63.3, 9.3, 9.3], ["T20", 95.61, 3.76, 3.76]], "i": [["KENOX", "Kg", 1.0], ["AUREO EC 720 LT", "L", 0.25]]}, "AP25": {"d": "2026-11-17", "s": "finalized", "at": "1ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 63.3, "eq": "129 PULVERIZADOR", "cg": [[1, 40.0, 3000.0], [1, 23.3, 1747.5]], "nt": 2, "t": [["T24", 63.3, 63.3, 66.3]], "i": [["ROUNDUP WG", "Kg", 1.25], ["VERDICT ULTRA", "L", 0.2], ["ADVER", "L", 0.8], ["DART 5 LT   MA 02209, CT IV", "L", 0.5], ["DITOR 250", "L", 0.3], ["STARTER MANGANES PLATINUM  IBC", "L", 1.0], ["NUTRE BORO BD 20LT", "L", 0.25], ["FERT GENIUM PLUS", "L", 0.15], ["AUREO EC 720 LT", "L", 0.15]]}, "AP26": {"d": "2026-11-19", "s": "finalized", "at": "2ª Fungicida", "v": 75.0, "tq": 3000.0, "ar": 49.03, "eq": "129 PULVERIZADOR", "cg": [[1, 40.0, 3000.0], [1, 9.03, 677.25]], "nt": 2, "t": [["T18", 49.03, 49.03, 52.21]], "i": [["ATTILA SC 500", "L", 0.35], ["ABAMEX MAXX 5 LT", "L", 1.0], ["LEVERAGE SANITY HULK", "L", 0.1], ["EXION AMINO", "L", 1.0], ["AUREO EC 720 LT", "L", 0.15]]}, "AP27": {"d": "2026-11-26", "s": "finalized", "at": "Adubação Foliar", "v": 100.0, "tq": 3000.0, "ar": 30.0, "eq": "129 PULVERIZADOR", "cg": [[1, 30.0, 3000.0]], "nt": 1, "t": [["T08", 157.3, 30, 30.2]], "i": [["KENOX", "Kg", 1.0], ["JUDOKA", "L", 0.1], ["ATTILA SC 500", "L", 0.3], ["LEVERAGE SANITY HULK", "L", 0.1], ["EXION AMINO", "L", 1.0], ["AUREO EC 720 LT", "L", 0.2]]}, "AP28": {"d": "2026-11-26", "s": "finalized", "at": "1ª Fungicida+Inseticida", "v": 75.0, "tq": 3000.0, "ar": 26.0, "eq": "129 PULVERIZADOR", "cg": [[1, 26.0, 1950.0]], "nt": 1, "t": [["T34", 64.17, 26, 26.22]], "i": [["ROUNDUP WG", "Kg", 1.5], ["KENOX", "Kg", 1.0], ["VERDICT ULTRA", "L", 0.2], ["AMPLIGO", "L", 0.2], ["JUDOKA", "L", 0.2], ["DART 5 LT   MA 02209, CT IV", "L", 0.5], ["DITOR 250", "L", 0.3], ["STARTER MANGANES PLATINUM  IBC", "L", 1.0], ["BORO 10", "L", 0.25], ["FERT GENIUM PLUS", "L", 0.15], ["AUREO EC 720 LT", "L", 0.2]]}, "AP29": {"d": "2026-11-19", "s": "finalized", "at": "1ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 133.72, "eq": "129 PULVERIZADOR", "cg": [[3, 40.0, 3000.0], [1, 13.72, 1029.0]], "nt": 4, "t": [["T35", 133.72, 133.72, 134.4]], "i": [["KENOX", "Kg", 1.0], ["VERDICT ULTRA", "L", 0.15], ["ATTILA SC 500", "L", 0.35], ["ABAMEX MAXX 5 LT", "L", 1.0], ["LEVERAGE SANITY HULK", "L", 0.1], ["EXION AMINO", "L", 1.0], ["AUREO EC 720 LT", "L", 0.15]]}, "AP30": {"d": "2026-11-30", "s": "finalized", "at": "1ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 145.0, "eq": "129 PULVERIZADOR", "cg": [[3, 40.0, 3000.0], [1, 25.0, 1875.0]], "nt": 4, "t": [["T36", 141, 145, 143.7]], "i": [["ZAPP WG", "Kg", 1.25], ["SULFATO MAGNESIO ULTRA", "Kg", 0.625], ["VERDICT ULTRA", "L", 0.1], ["DART 5 LT   MA 02209, CT IV", "L", 0.5], ["DITOR 250", "L", 0.3], ["LANNATE", "L", 1.25], ["JUDOKA", "L", 0.1], ["STARTER MANGANES PLATINUM  IBC", "L", 1.0], ["FERTILIZANTE FOLIAR P 51", "L", 0.5], ["STOLLER BORO BB", "L", 0.25], ["AUREO EC 720 LT", "L", 0.2]]}, "AP31": {"d": "2026-11-30", "s": "finalized", "at": "2ª Fungicida+Inseticida", "v": 100.0, "tq": 3000.0, "ar": 30.0, "eq": "129 PULVERIZADOR", "cg": [[1, 30.0, 3000.0]], "nt": 1, "t": [["T16", 149.25, 30, 30.2]], "i": [["SULFATO MAGNESIO ULTRA", "Kg", 0.625], ["MITRION", "L", 0.45], ["PREVENIR MAX  BRAVONIL", "L", 1.0], ["ENGEO PLENO", "L", 0.3], ["LANNATE", "L", 1.5], ["JUDOKA", "L", 0.15], ["VIGGORA  TM BD 20LT", "L", 1.0], ["SEEDDRY NI", "Kg", 0.065], ["BORO 10", "L", 0.44], ["BACILLUS SUBTILIS   BIOFABRICA", "L", 3.0], ["BIO IMPACT PARD", "L", 1.0], ["AUREO EC 720 LT", "L", 0.2]]}, "AP32": {"d": "2026-11-26", "s": "sought", "at": "2ª Pós-Emergente", "v": 75.0, "tq": 3000.0, "ar": 220.0, "eq": "129 PULVERIZADOR", "cg": [[5, 40.0, 3000.0], [1, 20.0, 1500.0]], "nt": 6, "t": [["T12", 317.8, 220, 0]], "i": [["KENOX", "Kg", 1], ["VERDICT ULTRA", "L", 0.15], ["JUDOKA", "L", 0.2], ["AMPLIGO", "L", 0.15], ["STARTER MANGANES PLATINUM  IBC", "L", 0.5], ["FERT MAGMAX FORQ", "L", 0.7], ["AUREO EC 720 LT", "L", 0.2]]}, "AP33": {"d": "2026-12-03", "s": "sought", "at": "2ª Fungicida+Inseticida", "v": 75.0, "tq": 3000.0, "ar": 92.0, "eq": "129 PULVERIZADOR", "cg": [[2, 40.0, 3000.0], [1, 12.0, 900.0]], "nt": 3, "t": [["T30", 90.14, 92, 0]], "i": [["SULFATO MAGNESIO ULTRA", "Kg", 0.625], ["PREVENIR MAX  BRAVONIL", "L", 1], ["VESSARYA", "L", 0.6], ["AMPLIGO", "L", 0.15], ["ENGEO PLENO", "L", 0.3], ["STARTER MANGANES PLATINUM  IBC", "L", 0.5], ["STOLLER BORO BB", "L", 0.5], ["AMINO RAIZ PRO", "L", 0.075], ["BACILLUS SUBTILIS   BIOFABRICA", "L", 3], ["BIO IMPACT PARD", "L", 1], ["AUREO EC 720 LT", "L", 0.15]]}, "AP34": {"d": "2026-12-03", "s": "sought", "at": "2ª Fungicida+Inseticida", "v": 100.0, "tq": 3000.0, "ar": 30.0, "eq": "129 PULVERIZADOR", "cg": [[1, 30.0, 3000.0]], "nt": 1, "t": [["T37", 95.71, 30, 0]], "i": [["PREVENIR MAX  BRAVONIL", "L", 1], ["MITRION", "L", 0.45], ["ATTILA SC 500", "L", 0.5], ["AMPLIGO", "L", 0.2], ["STARTER MANGANES PLATINUM  IBC", "L", 0.5], ["STOLLER BORO BB", "L", 0.5], ["SEEDDRY NI", "Kg", 0.065], ["LEVERAGE SANITY HULK", "L", 0.075], ["NUTRIL MAGNESIO 8,5", "L", 0.5], ["AUREO EC 720 LT", "L", 0.15], ["FERTILIZANTE UREIA 46", "Kg", 5]]}};
+(function(){
+  var ids = ['areaR','areaA','cad','vazao','tanque','ntq'];
+  var itemsEl = document.getElementById('items');
+  var cur = null;
+
+  function num(v){ var n = parseFloat(String(v).trim().replace(/\./g, function(m, i, s){ return /,/.test(s) ? '' : m; }).replace(',', '.')); return isFinite(n) ? n : 0; }
+  function fmt(n, mx){ return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:mx || 4}); }
+  function raw(n){ return n.toLocaleString('pt-BR',{useGrouping:false,maximumFractionDigits:6}); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function toField(v){ return (v === '' || v === undefined || v === null) ? '' : String(Math.round(v*1e6)/1e6).replace('.', ','); }
+  function dbr(s){ return s ? s.slice(8,10) + '/' + s.slice(5,7) + '/' + s.slice(0,4) : ''; }
+
+  // base dos dados
+  (function(){
+    var g = new Date(AP_BASE);
+    document.getElementById('base').textContent = 'Dados do Farmbox de ' + g.toLocaleDateString('pt-BR') + ' às ' + g.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) + ' · ' + Object.keys(APS).length + ' receitas. Todos os campos abaixo podem ser ajustados à mão.';
+    var dl = document.getElementById('recList');
+    Object.keys(APS).sort(function(a,b){ return parseInt(b.slice(2)) - parseInt(a.slice(2)); }).forEach(function(k){
+      var o = document.createElement('option'); o.value = k.slice(2);
+      o.label = k + ' · ' + APS[k].t.map(function(t){ return t[0]; }).join(', ');
+      dl.appendChild(o);
+    });
+  })();
+
+  function addItem(name, unit, dose){
+    var row = document.createElement('div'); row.className = 'irow';
+    var n = document.createElement('input'); n.value = name || ''; n.placeholder = 'Nome do insumo'; n.className = 'nm'; n.setAttribute('aria-label','Nome do insumo');
+    var u = document.createElement('select'); u.className = 'un'; u.setAttribute('aria-label','Unidade');
+    ['Kg','L'].forEach(function(x){ var o = document.createElement('option'); o.value = o.textContent = x; u.appendChild(o); });
+    u.value = unit || 'L';
+    var d = document.createElement('input'); d.value = toField(dose); d.inputMode = 'decimal'; d.className = 'ds num'; d.placeholder = 'Dose'; d.setAttribute('aria-label','Dose por hectare');
+    var r = document.createElement('button'); r.type = 'button'; r.textContent = '×'; r.className = 'x'; r.title = 'Remover'; r.setAttribute('aria-label','Remover insumo');
+    r.addEventListener('click', function(){ row.remove(); calc(); });
+    [n,u,d].forEach(function(e){ e.addEventListener('input', calc); e.addEventListener('change', calc); });
+    [n,u,d,r].forEach(function(e){ row.appendChild(e); });
+    itemsEl.appendChild(row);
+  }
+
+  function showMsg(t){ var m = document.getElementById('msg'); m.hidden = !t; m.textContent = t || ''; }
+
+  function buscar(){
+    var v = document.getElementById('rec').value.trim().toUpperCase().replace(/\s+/g,'');
+    if (!v) { showMsg('Digite o número da receita.'); return; }
+    var code = /^AP/.test(v) ? v : 'AP' + v.replace(/\D/g,'');
+    var a = APS[code];
+    if (!a) { showMsg(code + ' não está na base de dados do Farmbox desta página. Confira o número ou preencha os campos à mão.'); return; }
+    showMsg('');
+    cur = {code: code, a: a};
+    var sel = document.getElementById('talSel'); sel.innerHTML = '';
+    if (a.t.length > 1) {
+      var o = document.createElement('option'); o.value = ''; o.textContent = 'Todos os talhões da receita'; sel.appendChild(o);
+    }
+    a.t.forEach(function(t, i){ var o = document.createElement('option'); o.value = String(i); o.textContent = t[0]; sel.appendChild(o); });
+    document.getElementById('talBox').hidden = a.t.length < 2;
+    var aplT = a.t.reduce(function(s,t){ return s + (t[3] || 0); }, 0);
+    var aberta = a.s !== 'finalized';
+    document.getElementById('meta').innerHTML =
+      '<span class="pill">' + esc(code) + '</span>' +
+      (a.at ? '<span class="pill">' + esc(a.at) + '</span>' : '') +
+      (a.d ? '<span class="pill">Receita de ' + dbr(a.d) + '</span>' : '') +
+      (a.eq ? '<span class="pill">' + esc(a.eq) + '</span>' : '') +
+      '<span class="pill' + (aberta ? ' open' : '') + '">' + (aberta ? 'Em aberto' : 'Finalizada') + '</span>' +
+      '<span class="pill">Já aplicado: ' + fmt(aplT, 2) + ' ha de ' + fmt(a.ar, 2) + ' ha</span>' +
+      (a.nt ? '<span class="pill">Tanques da receita: <b>' + a.nt + '</b> (' + (a.cg || []).map(function(c){ return c[0] + '× ' + fmt(c[2], 0) + ' L'; }).join(' + ') + ')</span>' : '');
+    fill();
+  }
+
+  function fill(){
+    if (!cur) return;
+    var a = cur.a, s = document.getElementById('talSel').value;
+    var t = (s === '' && a.t.length > 1) ? null : a.t[parseInt(s || '0')];
+    var val = {
+      areaR: t ? t[2] : a.ar,
+      areaA: t ? (t[3] || 0) : a.t.reduce(function(x,y){ return x + (y[3] || 0); }, 0),
+      cad: t ? t[1] : '',
+      vazao: a.v || '',
+      tanque: a.tq || '',
+      ntq: t ? (a.v && a.tq && t[2] ? Math.ceil(t[2] * a.v / a.tq - 1e-9) : '') : (a.nt || (a.v && a.tq ? Math.ceil(a.ar * a.v / a.tq - 1e-9) : ''))
+    };
+    ids.forEach(function(k){ document.getElementById(k).value = toField(val[k]); });
+    itemsEl.innerHTML = '';
+    a.i.forEach(function(it){ addItem(it[0], it[1], it[2]); });
+    var h = '<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Talhão</th><th>Cadastro (ha)</th><th>Na receita (ha)</th><th>Aplicado (ha)</th><th>Falta (ha)</th></tr></thead><tbody>';
+    a.t.forEach(function(r, i){
+      var falta = Math.max(0, (r[2] || 0) - (r[3] || 0));
+      h += '<tr' + (t === r ? ' class="sel"' : '') + '><td>' + esc(r[0]) + '</td><td>' + fmt(r[1] || 0, 2) + '</td><td>' + (r[2] ? fmt(r[2], 2) : 'não solicitado') + '</td><td><b>' + fmt(r[3] || 0, 2) + '</b></td><td>' + fmt(falta, 2) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    document.getElementById('talTable').innerHTML = h;
+    calc();
+  }
+
+  function calc(){
+    var areaR = num(document.getElementById('areaR').value);
+    var areaA = num(document.getElementById('areaA').value);
+    var cad = num(document.getElementById('cad').value);
+    var vazao = num(document.getElementById('vazao').value);
+    var tanque = num(document.getElementById('tanque').value);
+    var ntq = num(document.getElementById('ntq').value);
+
+    var areaEf = areaA, banners = '';
+    if (cad > 0 && areaA > cad){
+      banners += '<div class="banner warn">A área aplicada informada (' + fmt(areaA) + ' ha) é maior que a área do talhão no cadastro (' + fmt(cad) + ' ha). O cálculo usa a área aplicada informada; confira se houve remonte.</div>';
+    }
+    if (areaR > 0 && areaEf > areaR){
+      banners += '<div class="banner info">A área considerada é maior que a da receita. A calda da receita não cobre toda a área.</div>';
+    }
+    if (cur && areaA === 0){
+      banners += '<div class="banner info">Ainda não há área aplicada lançada no Farmbox para esta receita. Digite a área informada pelo operador.</div>';
+    }
+    document.getElementById('banners').innerHTML = banners;
+
+    var list = [];
+    Array.prototype.forEach.call(itemsEl.querySelectorAll('.irow'), function(rw, i){
+      list.push({ name: rw.querySelector('.nm').value || ('Insumo ' + (i+1)), unit: rw.querySelector('.un').value, dose: num(rw.querySelector('.ds').value) });
+    });
+
+    var cR = vazao * areaR, cA = vazao * areaEf, cDiff = cR - cA;
+    var cReal = areaEf > 0 ? cR / areaEf : 0;
+
+    var html = '';
+    list.forEach(function(it){
+      var qR = it.dose * areaR, qA = it.dose * areaEf, diff = qR - qA, real = areaEf > 0 ? qR / areaEf : 0;
+      html += '<tr><td>' + esc(it.name) + '</td><td>' + fmt(it.dose) + ' ' + it.unit + '/ha</td><td>' + fmt(qR) + ' ' + it.unit + '</td>' +
+        '<td><b>' + fmt(qA) + ' ' + it.unit + '</b></td><td class="diff">' + (diff >= 0 ? '+' : '') + fmt(diff) + ' ' + it.unit + '</td>' +
+        '<td>' + fmt(real) + ' ' + it.unit + '/ha</td></tr>';
+    });
+    html += '<tr class="total"><td>Calda</td><td>' + fmt(vazao) + ' L/ha</td><td>' + fmt(cR) + ' L</td><td>' + fmt(cA) + ' L</td>' +
+      '<td class="diff">' + (cDiff >= 0 ? '+' : '') + fmt(cDiff) + ' L</td><td>' + fmt(cReal) + ' L/ha</td></tr>';
+    document.getElementById('rows').innerHTML = html;
+
+    var modo = document.getElementById('modo').value;
+    document.getElementById('customBox').hidden = modo !== 'custom';
+    var feita = modo === 'receita' ? cR : (modo === 'area' ? cA : num(document.getElementById('custom').value));
+    var infos = {
+      receita: 'Considera o tanque completo da receita: a saída de estoque é a da receita e a dose é ajustada para a área lançada (saída ÷ área).',
+      area: 'Considera só a calda da área aplicada: a saída é área x dose recomendada, e a dose lançada é a recomendada.',
+      custom: 'Considera a calda informada: saída = dose x calda feita ÷ vazão, e a dose lançada é a saída ÷ área.'
+    };
+    document.getElementById('lancInfo').textContent = 'Área a lançar: ' + fmt(areaEf) + ' ha. ' + infos[modo];
+
+    var lanc = '';
+    function tile(label, text, copyVal){
+      return '<div class="tile"><small>' + label + '</small><b>' + text + '</b><button type="button" data-copy="' + esc(copyVal) + '">Copiar número</button></div>';
+    }
+    list.forEach(function(it){
+      var qty = vazao > 0 ? it.dose * feita / vazao : 0;
+      var dl = areaEf > 0 ? qty / areaEf : 0;
+      lanc += '<div class="lcard"><h3>' + esc(it.name) + '</h3><div class="tiles">' +
+        tile('Quantidade Total', fmt(qty) + ' ' + it.unit, raw(qty)) +
+        tile('Dosagem a digitar', fmt(dl, 6) + ' ' + it.unit + '/ha', raw(dl)) + '</div></div>';
+    });
+    var cl = areaEf > 0 ? feita / areaEf : 0;
+    lanc += '<div class="lcard total"><h3>Calda</h3><div class="tiles">' +
+      '<div class="tile"><small>Calda feita</small><b>' + fmt(feita) + ' L</b></div>' +
+      '<div class="tile"><small>Vazão real</small><b>' + fmt(cl, 6) + ' L/ha</b></div></div></div>';
+    document.getElementById('lanc').innerHTML = lanc;
+
+    var k = '';
+    if (ntq > 0){
+      var comp = (cur && cur.a.cg && cur.a.cg.length && document.getElementById('talSel').value === '' ) ? ' (' + cur.a.cg.map(function(c){ return c[0] + '× ' + fmt(c[2], 0) + ' L = ' + fmt(c[1], 2) + ' ha'; }).join(' + ') + ')' : '';
+      k += '<div class="kpi"><b>' + fmt(ntq, 0) + ' tanque(s)</b><span>Quantidade de tanques da receita' + comp + '</span></div>';
+    }
+    if (tanque > 0){
+      var tR = cR / tanque, full = Math.floor(cA / tanque + 1e-9), rest = cA - full * tanque;
+      k += '<div class="kpi"><b>' + fmt(cR) + ' L</b><span>Calda da receita = ' + fmt(tR) + ' tanque(s) de ' + fmt(tanque) + ' L</span></div>';
+      k += '<div class="kpi"><b>' + fmt(cA) + ' L</b><span>Calda correta para a área aplicada = ' + full + ' tanque(s) cheio(s)' + (rest > 0.005 ? ' + ' + fmt(rest) + ' L no último' : '') + '</span></div>';
+    }
+    var ratio = (vazao > 0 && areaEf > 0) ? cReal / vazao : 0;
+    k += '<div class="kpi"><b>' + fmt(ratio) + 'x</b><span>Dose real em relação à receita, se toda a calda for aplicada na área considerada</span></div>';
+    document.getElementById('kpis').innerHTML = k;
+  }
+
+  document.getElementById('lanc').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-copy]');
+    if (!b) return;
+    var text = b.getAttribute('data-copy');
+    function done(msg){ var old = 'Copiar número'; b.textContent = msg; setTimeout(function(){ b.textContent = old; }, 1400); }
+    function pick(){
+      var el = b.parentNode.querySelector('b');
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg);
+      done('Selecionado');
+    }
+    try { navigator.clipboard.writeText(text).then(function(){ done('Copiado'); }, pick); } catch (e) { pick(); }
+  });
+
+  document.getElementById('findForm').addEventListener('submit', function(ev){ ev.preventDefault(); buscar(); });
+  document.getElementById('rec').addEventListener('change', function(){ if (this.value.trim()) buscar(); });
+  document.getElementById('talSel').addEventListener('change', fill);
+  ids.forEach(function(k){ document.getElementById(k).addEventListener('input', function(){ calc(); }); });
+  document.getElementById('modo').addEventListener('change', calc);
+  document.getElementById('custom').addEventListener('input', calc);
+  document.getElementById('add').addEventListener('click', function(){ addItem('', 'L', ''); calc(); });
+  document.getElementById('clear').addEventListener('click', function(){
+    cur = null; showMsg('');
+    ['rec'].concat(ids).forEach(function(k){ document.getElementById(k).value = ''; });
+    document.getElementById('meta').innerHTML = ''; document.getElementById('talTable').innerHTML = '';
+    document.getElementById('talBox').hidden = true;
+    itemsEl.innerHTML = ''; calc();
+  });
+  calc();
+  document.getElementById('rec').focus();
+})();
+</script>
+
+<a href="index.html" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#1F3D2E;color:#C79A2E;border:1px solid #C79A2E;border-radius:999px;padding:6px 12px;font:600 12px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">‹ Painéis</a><div style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#C79A2E;color:#1F3D2E;border-radius:999px;padding:5px 10px;font:700 10.5px system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 2px 8px rgba(0,0,0,.2)">DADOS FICTÍCIOS</div><div style="max-width:760px;margin:18px auto 70px;padding:16px;background:#1F3D2E;color:#F7F3EC;border-radius:12px;font-family:system-ui,sans-serif"><div style="font-family:Georgia,serif;font-size:18px">Quer um painel assim na sua fazenda?</div><p style="margin:6px 0 10px;font-size:13px;opacity:.9;line-height:1.4">Este é um modelo com dados fictícios. Eu monto o seu com os dados reais da sua operação.</p><a target="_blank" rel="noopener" href="https://wa.me/5564999827669?text=Ol%C3%A1%2C%20Daniela%21%20Vi%20o%20modelo%20%22Calculadora%20de%20Calda%22%20no%20seu%20site%20e%20quero%20saber%20mais." style="display:inline-block;background:#C79A2E;color:#1F3D2E;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:14px">Falar no WhatsApp</a></div></body></html>

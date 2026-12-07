@@ -1,0 +1,695 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Semeadura · Fazenda Modelo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@400&display=swap">
+<style>:root{--bg:#f3f4ef;--color-panel:#ffffff;--color-fg:#1d2418;--color-fg-muted:#5f6b57;--color-border-line:#dfe3d6;--color-ok:#2f7d32;--color-warn:#a8740a;--color-bad:#b3261e;
+--cds-chart-grid:#eef1e8;--cds-chart-axis:#b9c0ad;--cds-chart-muted:#a9b79a;--cds-chart-status-critical:#e0a100;--c1:#4e79a7;
+--cds-surface-popover:#ffffff;--cds-border:#dfe3d6;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.12);--cds-text-secondary:#5f6b57;
+--cds-radius:10px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-lg:18px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;
+--cds-font-size-caption:.8rem;--cds-font-size-body:.95rem;--cds-font-size-heading:1.05rem;--cds-font-size-title:1.9rem;--cds-font-weight-medium:600;--cds-dur-slow:.3s;
+--font-marca-sans:"Source Sans 3",system-ui,sans-serif;--font-marca-serif:"Source Serif 4",Georgia,serif;--brand:#6ba021}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151a12;--color-panel:#1e251a;--color-fg:#e9eee2;--color-fg-muted:#a3ae97;--color-border-line:#323c2b;--color-ok:#7bc67e;--color-warn:#e6b84a;--color-bad:#f08a80;--cds-chart-grid:#28311f;--cds-chart-axis:#4a5640;--cds-chart-muted:#5f704f;--cds-chart-status-critical:#f2b632;--c1:#7aa6d6;--cds-surface-popover:#252e20;--cds-border:#3a4532;--cds-text-secondary:#a3ae97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a12;--color-panel:#1e251a;--color-fg:#e9eee2;--color-fg-muted:#a3ae97;--color-border-line:#323c2b;--color-ok:#7bc67e;--color-warn:#e6b84a;--color-bad:#f08a80;--cds-chart-grid:#28311f;--cds-chart-axis:#4a5640;--cds-chart-muted:#5f704f;--cds-chart-status-critical:#f2b632;--c1:#7aa6d6;--cds-surface-popover:#252e20;--cds-border:#3a4532;--cds-text-secondary:#a3ae97;color-scheme:dark}
+body{background:var(--bg);color:var(--color-fg);font-family:var(--font-marca-sans)}
+.wrap{max-width:1200px;margin-inline:auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--brand);color:#fff;border-radius:var(--cds-radius);padding:12px 18px;font-weight:700;letter-spacing:.02em}
+.foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-align:right}
+.sb-head h1{color:var(--color-fg)}
+
+.sb{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-marca-sans)}
+.sb-head h1{font-family:var(--font-marca-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.sb-take{color:var(--color-fg-muted);margin:4px 0 0}
+.sb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:var(--cds-gap-md)}
+.sb-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.sb-kpi .lb{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sb-kpi .v{font-family:var(--font-marca-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:4px}
+.sb-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.sb-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:2px 0 var(--cds-gap-md)}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--cds-gap-md)}
+.sb-chart{position:relative;min-height:240px}
+.sb-chart svg{display:block}
+.sb-bar{cursor:pointer}
+.sb-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap}
+.sb-tip .d{color:var(--cds-text-secondary)}
+.sb-tw{max-height:26rem;overflow:auto}
+.sb table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.sb th{position:sticky;top:0;background:var(--color-panel);text-align:left;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.sb td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.sb .n{text-align:right}
+.sb-click tbody tr{cursor:pointer}
+.sb-click tbody tr:hover,.sb tr.sel{background:var(--cds-chart-grid)}
+.sb-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line)}
+.sb-pill.ok{color:var(--color-ok)}.sb-pill.warn{color:var(--color-warn)}.sb-pill.bad{color:var(--color-bad)}
+.sb-sum{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-md)}
+.sb-sum span{font-size:var(--cds-font-size-caption);padding:4px 10px;border-radius:999px;background:var(--cds-chart-grid)}
+.sb-com{color:var(--color-fg-muted);font-style:italic}
+.sb-clear{font:inherit;font-size:var(--cds-font-size-caption);background:none;border:1px solid var(--color-border-line);border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--color-fg)}
+.sb-dh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sb-v{display:flex;flex-direction:column;gap:6px}
+.sb-vr{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:8px;align-items:center;cursor:pointer;font-size:var(--cds-font-size-caption)}
+.sb-vr .tr{display:flex;align-items:center;gap:6px}
+.sb-vr .b{height:16px;border-radius:4px;background:var(--cds-chart-muted)}
+.sb-vr.on .b,.sb-vr:hover .b{background:var(--cds-chart-status-critical)}
+.sb .n{white-space:nowrap}.sb-pill{white-space:nowrap;font-size:.72rem;padding:1px 6px}
+[data-dash-source-state=empty]{color:transparent}
+[data-dash-source-state=refreshing]{opacity:.5;transition:opacity var(--cds-dur-slow)}
+.sb-nav{display:flex;gap:6px;flex-wrap:wrap}
+.sb-nav button{font:inherit;font-size:var(--cds-font-size-body);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:999px;padding:6px 14px;cursor:pointer}
+.sb-nav button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.sb-nav button:focus-visible,.sb-dbtn:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.view[hidden]{display:none!important}
+.view{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.sb-big{display:flex;align-items:center;gap:var(--cds-gap-lg);flex-wrap:wrap}
+.sb-big .kv{display:flex;flex-direction:column;gap:2px}
+.sb-big .kv b{font-family:var(--font-marca-serif);font-weight:400;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.sb-big .kv span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.sb-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:6px}
+.sb-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.sb-dnav{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:var(--cds-gap-md)}
+.sb-dbtn{font:inherit;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);padding:6px 14px;cursor:pointer}
+.sb-dbtn:first-child{border-radius:8px 0 0 8px}.sb-dbtn:last-child{border-radius:0 8px 8px 0}
+.sb-dbtn[disabled]{opacity:.4;cursor:default}
+.sb-dlab{border-block:1px solid var(--color-border-line);padding:6px 18px;background:var(--color-panel);font-variant-numeric:tabular-nums;min-width:7.5rem;text-align:center}
+.sb-coms{display:flex;flex-direction:column;gap:8px;font-size:var(--cds-font-size-caption)}
+.sb-coms div b{display:block;font-weight:600}
+.sb-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.sb-vs{display:flex;height:16px;border-radius:4px;overflow:hidden}
+.sb-vs span{height:100%;border-right:1px solid var(--color-panel)}
+.sb-va{grid-template-columns:minmax(8rem,12rem) 1fr;row-gap:2px;padding-block:4px;border-bottom:1px solid var(--color-border-line)}
+.sb-va .trk{height:14px;border-radius:4px;background:var(--cds-chart-grid);overflow:hidden;flex:none}
+.sb-va .b{height:100%;border-radius:0;background:var(--brand)!important}
+.sb-va.on .b,.sb-va:hover .b{background:var(--cds-chart-status-critical)!important}
+.sb-va .vl{font-variant-numeric:tabular-nums;min-width:0}
+.sb-va .tr{flex-wrap:wrap}
+.sb-va .vc{color:var(--color-fg-muted);font-size:.75rem}
+
+.ac-wrap{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.ac-row{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media(max-width:760px){.ac-row{grid-template-columns:1fr}}
+.ac-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.ac-chips span{background:#6BA021;color:#fff;font-size:12px;padding:4px 10px;border-radius:12px}
+.ac-lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px -1px 0}
+.ac-card svg{display:block;width:100%;height:auto}
+.ac-card svg .hit{cursor:pointer}
+.ac-card svg .sel{stroke:#222;stroke-width:2}
+.ac-tb{width:100%;border-collapse:collapse;font-size:13px}
+.ac-tb th,.ac-tb td{padding:6px 8px;border-bottom:1px solid var(--color-border-line,#e5e5e5);text-align:left;white-space:nowrap}
+.ac-tb .n{text-align:right}
+.ac-click tbody tr{cursor:pointer}
+.ac-click tbody tr:hover,.ac-click tbody tr.on{background:#f3f8ea}
+.ac-pl{background:#fbe7a1;border-radius:10px;padding:1px 8px;font-weight:600}
+.ac-more{margin:8px 0 0;font-size:16px}
+
+.ch-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:10px}.ch-par label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}.ch-par input{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-panel);color:var(--color-fg)}.ch-mode{display:flex;gap:6px}.ch-mode button{font:inherit;font-size:var(--cds-font-size-body);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:999px;padding:6px 14px;cursor:pointer}.ch-mode button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}.band{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap}.band-by{font-weight:600;font-size:.85rem;opacity:.95;letter-spacing:0}</style>
+
+<div class="sb wrap"><div class="band"><span>SEMEADURA – FAZENDA MODELO · SOJA 2026/2027</span><span class="band-by">Daniela Carrijo · Assessoria Estratégica em Gestão do Agronegócio</span></div>
+<nav class="sb-nav" aria-label="Painéis"><button type="button" data-v="painel">Acompanhamento</button><button type="button" data-v="progresso">Progresso</button><button type="button" data-v="operacoes">Frentes e rendimento</button><button type="button" data-v="diario">Resultados diários</button><button type="button" data-v="colheita">Colheita e safrinha</button></nav>
+<section class="view" id="painel">
+  <div class="sb-head" id="topo">
+    <h1>Semeadura Fazenda Modelo – Soja 2026/2027</h1>
+    <p class="sb-take" id="sb-take">—</p>
+  </div>
+  <div class="sb-kpis">
+    <div class="sb-card sb-kpi"><div class="lb">Área planejada</div><div class="v" data-source="resumo" data-field="ha" data-where="indicador=Área total">—</div></div>
+    <div class="sb-card sb-kpi"><div class="lb">Área semeada</div><div class="v" data-source="resumo" data-field="ha" data-where="indicador=Área semeada">—</div><div class="lb" style="margin-top:6px">Considera só a área original de cada talhão</div></div>
+    <div class="sb-card sb-kpi"><div class="lb">Falta semear</div><div class="v" data-source="resumo" data-field="ha" data-where="indicador=Falta semear">—</div></div>
+    <div class="sb-card sb-kpi"><div class="lb">% semeado</div><div class="v" id="sb-pct" data-source="pct" data-field="pct">—</div></div>
+  </div>
+  <p class="sb-note" style="margin:0">Área semeada considerando só a área original de cada talhão. Nos talhões concluídos foram lançados 112 ha acima da área (bordadura, repasse ou possível duplicidade em conferência), que não entram na conta. Falta semear = área planejada − área semeada.</p>
+
+<div class="ac-wrap" id="ac">
+  <p class="ac-chips" id="ac-chips"></p>
+  <div class="sb-card ac-card"><h2>Talhões finalizados · área semeada (ha)</h2><p class="sb-note">Talhões concluídos, do maior para o menor. Toque numa barra para ver o histórico do talhão.</p><div id="ac-fin"></div></div>
+  <div class="ac-row">
+    <div class="sb-card ac-card"><h2>Talhões em andamento · semeado x a semear (ha)</h2><p class="sb-note"><span class="ac-lg" style="background:#1F9D3A"></span>Semeado <span class="ac-lg" style="background:#F2C200"></span>A semear · ordenados pelo % semeado. Toque num talhão.</p><div id="ac-and"></div></div>
+    <div class="sb-card ac-card"><h2>Evolução da área semeada (ha)</h2><p class="sb-note">Semeado sobre a área total da safra.</p><div id="ac-gauge"></div></div>
+  </div>
+  <div class="sb-card ac-card" id="ac-hist" hidden><div class="sb-dh"><h2 id="ac-ht">Talhão</h2><button class="sb-clear" id="ac-hx" type="button">Fechar</button></div><p class="sb-note" id="ac-hn"></p><div class="sb-tw"><table class="ac-tb" id="ac-htb"><thead><tr><th>Dia</th><th class="n">ha</th><th>Frente</th><th>Operador</th><th>Comentário</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="sb-card ac-card"><h2>Detalhe dos talhões em andamento</h2><p class="sb-note">Término previsto no ritmo atual (— quando o talhão não começou). Dias de atraso contados do fim da janela planejada. Toque numa linha para ver o histórico.</p><div class="sb-tw"><table class="ac-tb ac-click" id="ac-det"><thead><tr><th>Talhão</th><th class="n">Área</th><th class="n">Semeado</th><th class="n">A semear</th><th class="n">%</th><th class="n">Ritmo</th><th>Término</th><th class="n">Atraso</th></tr></thead><tbody></tbody></table></div></div>
+  <h2 class="ac-more">Plantio por dia, variedades e todos os talhões</h2>
+</div>
+  <div class="sb-grid">
+    <div class="sb-card" id="por-dia">
+      <h2>Área semeada por dia</h2>
+      <p class="sb-note">Toque numa barra para ver talhões, frentes e operadores do dia.</p>
+      <div class="sb-chart " id="sb-dia" data-source="por_dia"></div>
+    </div>
+    <div class="sb-card" id="detalhe">
+      <div class="sb-dh"><h2 id="sb-dt">Plantio do dia</h2><button class="sb-clear" id="sb-back" type="button" hidden>Voltar ao último dia</button></div>
+      <p class="sb-note" id="sb-dn">Registros lançados no Farmbox.</p>
+      <div class="sb-sum" id="sb-sum"></div>
+      <div class="sb-tw"><table data-source="plantio" data-row-key="id" id="sb-det">
+        <thead><tr><th data-field="talhao">Talhão</th><th data-field="dia">Dia</th><th class="n" data-field="ha">ha</th><th data-field="frente">Frente</th><th data-field="operador">Operador</th><th data-field="comentario">Comentário</th></tr></thead>
+        <tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="sb-grid">
+    <div class="sb-card" id="variedades">
+      <h2>Andamento por variedade</h2>
+      <p class="sb-note">Barra cinza: área dos talhões da variedade. Parte colorida: já semeado. Toque numa variedade para filtrar os talhões.</p>
+      <div class="sb-v" id="sb-var" data-source="por_variedade"></div>
+    </div>
+    <div class="sb-card" id="talhoes">
+      <div class="sb-dh"><h2 id="sb-tt">Talhões</h2><button class="sb-clear" id="sb-vclr" type="button" hidden></button></div>
+      <p class="sb-note">Áreas conforme Operações &gt; Semeadura. Toque num talhão para ver o histórico de plantio.</p>
+      <div class="sb-tw"><table class="sb-click" data-source="talhoes" data-row-key="talhao" id="sb-tal">
+        <thead><tr><th data-field="talhao">Talhão</th><th data-field="variedade">Variedade</th><th class="n" data-field="area_ha">Área</th><th class="n" data-field="semeado_ha">Semeado</th><th class="n" data-field="pct">%</th><th data-field="status">Status</th></tr></thead>
+        <tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="progresso" hidden>
+  <div class="sb-card">
+    <h2>Progresso da semeadura</h2>
+    <p class="sb-note">Barras: hectares semeados em cada dia. Linha: área acumulada da safra. Toque numa barra para ver o plantio do dia.</p>
+    <div class="sb-big" id="pg-big"></div>
+    <div class="sb-chart" id="pg-chart"></div>
+  </div>
+  <div class="sb-grid">
+    <div class="sb-card"><div class="sb-dh"><h2 id="pg-dt">Plantio do dia</h2></div><p class="sb-note">Talhões, frentes e operadores do dia escolhido.</p><div class="sb-sum" id="pg-sum"></div><div class="sb-tw"><table id="pg-det"><thead><tr><th>Talhão</th><th class="n">ha</th><th>Frente</th><th>Operador</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="sb-card"><h2>Área semeada por variedade</h2><p class="sb-note">Cada cor é um talhão. Toque numa variedade para ver os talhões dela.</p><div class="sb-v" id="pg-var"></div><div id="pg-vt" style="margin-top:12px"></div></div>
+  </div>
+</section>
+<section class="view" id="operacoes" hidden>
+  <div class="sb-grid">
+    <div class="sb-card"><h2>Área plantada</h2><p class="sb-note">Realizado sobre o planejado da semeadura S1 (01/10 a 30/10).</p><div class="sb-big" id="op-area"></div></div>
+    <div class="sb-card"><h2>Rendimento</h2><p class="sb-note">Média de hectares por dia.</p><div class="sb-big" id="op-rend"></div></div>
+  </div>
+  <div class="sb-card">
+    <h2>Hectares realizados nos últimos 7 dias</h2>
+    <p class="sb-note">Cada cor é uma frente. Toque numa barra para ver as frentes e operadores do dia.</p>
+    <div class="sb-legend" id="op-leg"></div>
+    <div class="sb-chart" id="op-chart"></div>
+  </div>
+  <div class="sb-card"><h2 id="op-tt">Talhões plantados no dia</h2><p class="sb-note">Hectares plantados em cada talhão no dia escolhido, % da área do talhão e quem plantou.</p><div class="sb-sum" id="op-tsum"></div><div class="sb-tw"><table id="op-tal"><thead><tr><th>Talhão</th><th class="n">Plantado</th><th class="n">% do talhão</th><th class="n">Área</th><th>Frentes</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="sb-card"><h2 id="op-dt">Frentes do dia</h2><p class="sb-note">Plantado por frente comparado à capacidade de 100 ha/dia de cada frente.</p><div class="sb-tw"><table id="op-det"><thead><tr><th>Frente</th><th>Operador</th><th>Talhões</th><th class="n">Plantado</th><th class="n">Capacidade</th><th class="n">Desvio</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+<section class="view" id="diario" hidden>
+  <div class="sb-card">
+    <h2>Resultados diários</h2>
+    <p class="sb-note">Escolha o dia nas setas ou toque numa data.</p>
+    <div class="sb-dnav"><button class="sb-dbtn" id="rd-prev" type="button" aria-label="Dia anterior">‹</button><span class="sb-dlab" id="rd-lab">—</span><button class="sb-dbtn" id="rd-next" type="button" aria-label="Dia seguinte">›</button></div>
+    <div class="sb-sum" id="rd-sum"></div>
+  </div>
+  <div class="sb-grid">
+    <div class="sb-card"><h2>Talhões</h2><p class="sb-note">Plantado no dia, % da área do talhão e área total.</p><div class="sb-tw"><table id="rd-tal"><thead><tr><th>Talhão</th><th class="n">Plantado</th><th class="n">% do total</th><th class="n">Total</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="sb-card"><h2>Frentes e operadores</h2><p class="sb-note">Hectares de cada frente e operador no dia.</p><div class="sb-tw"><table id="rd-op"><thead><tr><th>Frente</th><th>Operador</th><th class="n">Plantado</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="sb-card"><h2>Comentários</h2><p class="sb-note">Observações lançadas pelos operadores no dia.</p><div class="sb-coms" id="rd-com"></div></div>
+</section>
+<section class="view" id="colheita" hidden>
+  <div class="sb-card">
+    <h2>Colheita da soja × plantio do milho safrinha</h2>
+    <p class="sb-note">Ciclo de cada variedade conforme Farmbox (Talhões e Cultivos). Plantio de soja real pelos lançamentos; o que falta plantar é projetado no ritmo dos últimos 7 dias. A colheita é simulada dia a dia pela capacidade das colheitadeiras (colhe primeiro o que amadurece primeiro) e o milho pela capacidade das plantadeiras, só em área já colhida. Ajuste os parâmetros e tudo é recalculado.</p>
+    <div class="ch-par">
+      <label>Colheitadeiras<input type="number" id="ch-n" min="1" max="30" step="1"></label>
+      <label>ha/dia por colheitadeira<input type="number" id="ch-r" min="5" max="100" step="1"></label>
+      <label>Plantadeiras de milho<input type="number" id="ch-pn" min="1" max="30" step="1"></label>
+      <label>ha/dia por plantadeira<input type="number" id="ch-pr" min="5" max="200" step="1"></label>
+      <label>Dias mínimos entre colheita e milho<input type="number" id="ch-i" min="0" max="15" step="1"></label>
+      <label>Limite da janela do milho<input type="date" id="ch-l"></label>
+      <label>Ritmo do plantio de soja que falta (ha/dia)<input type="number" id="ch-p" min="10" max="1000" step="5"></label>
+    </div>
+    <p class="sb-note" id="ch-fr" style="margin-top:10px"></p>
+  </div>
+  <div class="sb-kpis" id="ch-kpi"></div>
+  <div class="sb-card"><h2>1. Soja disponível para colher × capacidade das colheitadeiras (ha)</h2><p class="sb-note"><span class="ac-lg" style="background:#1F9D3A"></span>área madura disponível no dia que a frota consegue colher <span class="ac-lg" style="background:#F2C200"></span>excedente acima da capacidade (fica esperando) · linha vermelha = capacidade da frota por dia. Toque numa data para ver os talhões disponíveis. Arraste para o lado no celular.</p><div id="ch-gd"></div><div id="ch-gd-det" style="margin-top:10px"></div></div>
+  <div class="sb-card"><h2>2. Andamento da colheita com a frota atual (ha acumulados)</h2><p class="sb-note"><span class="ac-lg" style="background:#F2C200"></span>soja que já atingiu o ponto de colheita <span class="ac-lg" style="background:#1F9D3A"></span>soja colhida pelas colheitadeiras. A distância entre as linhas é a área madura esperando colheita. Os marcos mostram quando a colheita chega a 25%, 50%, 75% e 100%. Toque num dia para ver os números.</p><div class="sb-sum" id="ch-gr-s"></div><div id="ch-gr"></div><div class="sb-sum" id="ch-gr-d" style="margin-top:8px"></div></div>
+  <div class="sb-card"><div class="sb-dh"><h2>Comparativo: colheita × plantio de milho</h2><div class="ch-mode"><button type="button" data-m="sem">Por semana</button><button type="button" data-m="dia">Por dia</button></div></div><p class="sb-note">Toque numa barra ou ponto de qualquer gráfico para ver os talhões daquele período. No modo por dia, arraste o gráfico para o lado.</p><div class="sb-sum" id="ch-day"></div></div>
+  <div class="sb-card"><h2>3. Colheita da soja × plantio do milho (ha)</h2><p class="sb-note"><span class="ac-lg" style="background:#c9a227"></span>soja colhida <span class="ac-lg" style="background:#1F9D3A"></span>milho plantado dentro da janela <span class="ac-lg" style="background:#d64545"></span>milho plantado depois da janela</p><div id="ch-g1"></div></div>
+  <div class="sb-grid">
+    <div class="sb-card"><h2>4. Acumulado: colhido × milho plantado (ha)</h2><p class="sb-note"><span class="ac-lg" style="background:#c9a227"></span>soja colhida <span class="ac-lg" style="background:#1F9D3A"></span>milho plantado. A distância entre as linhas é a área colhida ainda sem milho.</p><div id="ch-g3"></div></div>
+    <div class="sb-card"><h2>5. Gargalos: área esperando máquina (ha)</h2><p class="sb-note"><span class="ac-lg" style="background:#e08a00"></span>soja madura esperando colheitadeira <span class="ac-lg" style="background:#2f6fb5"></span>área colhida esperando plantadeira (pico da semana)</p><div id="ch-g4"></div></div>
+  </div>
+  <div class="sb-card"><h2>Tabela diária</h2><p class="sb-note">Capacidade usada de cada frota e saldos acumulados.</p><div class="sb-tw"><table class="sb-click" id="ch-dt"><thead><tr><th>Dia</th><th class="n">Colhido</th><th class="n">% colheitadeiras</th><th class="n">Milho plantado</th><th class="n">% plantadeiras</th><th class="n">Colhido acum.</th><th class="n">Milho acum.</th><th class="n">Esperando colheita</th><th class="n">Esperando milho</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="sb-card" style="border-left:5px solid #1F9D3A"><h2>Talhões dentro da janela do milho safrinha</h2><p class="sb-note">Todo o milho do talhão plantado até o limite da janela. * plantio de soja projetado. Toque numa linha para ver o detalhe.</p><div class="sb-sum" id="ch-in-s"></div><div class="sb-legend"><span><i style="background:#c9a227"></i>Colheita da soja</span><span><i style="background:#1F9D3A"></i>Plantio do milho</span><span>número à direita = dias de folga até o fim da janela</span></div><div id="ch-gin" style="margin-bottom:14px"></div><div class="sb-tw"><table class="sb-click ch-tt" id="ch-tb-in"><thead><tr><th>Talhão</th><th>Variedade</th><th class="n">Ciclo</th><th class="n">Área</th><th>Plantio soja</th><th>Ponto de colheita</th><th>Colheita prevista</th><th>Plantio milho</th><th>Janela</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="sb-card" style="border-left:5px solid #d64545"><h2>Talhões fora da janela do milho safrinha</h2><p class="sb-note">Talhões com todo ou parte do milho plantado depois do limite da janela, do mais atrasado para o menos.</p><div class="sb-sum" id="ch-out-s"></div><div class="sb-tw"><table class="sb-click ch-tt" id="ch-tb-out"><thead><tr><th>Talhão</th><th>Variedade</th><th class="n">Ciclo</th><th class="n">Área</th><th>Plantio soja</th><th>Ponto de colheita</th><th>Colheita prevista</th><th>Plantio milho</th><th>Janela</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="sb-sum" id="ch-det"></div>
+</section>
+<p class="foot">Fonte: Farmbox – Operações &gt; Semeadura · atualizado em 04/11/2026 16:08 · Daniela Carrijo – Assessoria Estratégica em Agronegócio</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>window.DATA={"plantio": [{"id": "r001", "dia": "2026-10-02", "talhao": "T12", "ha": 4.7, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r002", "dia": "2026-10-02", "talhao": "T12", "ha": 10.38, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Plantio normal."}, {"id": "r003", "dia": "2026-10-02", "talhao": "T03", "ha": 22.09, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r004", "dia": "2026-10-02", "talhao": "T03", "ha": 4.07, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r005", "dia": "2026-10-02", "talhao": "T03", "ha": 6.22, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r006", "dia": "2026-10-02", "talhao": "T03", "ha": 31.76, "frente": "151", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r007", "dia": "2026-10-03", "talhao": "T12", "ha": 21.22, "frente": "151", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r008", "dia": "2026-10-03", "talhao": "T12", "ha": 17.48, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r009", "dia": "2026-10-03", "talhao": "T12", "ha": 54.96, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r010", "dia": "2026-10-03", "talhao": "T03", "ha": 33.66, "frente": "151", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r011", "dia": "2026-10-03", "talhao": "T03", "ha": 97.24, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r012", "dia": "2026-10-04", "talhao": "T12", "ha": 5.02, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r013", "dia": "2026-10-04", "talhao": "T12", "ha": 15.71, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r014", "dia": "2026-10-04", "talhao": "T12", "ha": 6.57, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r015", "dia": "2026-10-04", "talhao": "T03", "ha": 9.77, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r016", "dia": "2026-10-06", "talhao": "T02", "ha": 8.3, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r017", "dia": "2026-10-06", "talhao": "T02", "ha": 12.27, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r018", "dia": "2026-10-06", "talhao": "T12", "ha": 13.82, "frente": "151", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Plantio normal."}, {"id": "r019", "dia": "2026-10-06", "talhao": "T12", "ha": 2.1, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Plantio normal."}, {"id": "r020", "dia": "2026-10-06", "talhao": "T05", "ha": 21.9, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r021", "dia": "2026-10-06", "talhao": "T05", "ha": 28.81, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Troca de área."}, {"id": "r022", "dia": "2026-10-07", "talhao": "T02", "ha": 54.77, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Plantio normal."}, {"id": "r023", "dia": "2026-10-07", "talhao": "T02", "ha": 48.01, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r024", "dia": "2026-10-07", "talhao": "T05", "ha": 41.68, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r025", "dia": "2026-10-07", "talhao": "T05", "ha": 30.5, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Troca de área."}, {"id": "r026", "dia": "2026-10-08", "talhao": "T16", "ha": 60.6, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r027", "dia": "2026-10-08", "talhao": "T05", "ha": 19.95, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Troca de área."}, {"id": "r028", "dia": "2026-10-08", "talhao": "T05", "ha": 11.09, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r029", "dia": "2026-10-08", "talhao": "T22", "ha": 96.09, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r030", "dia": "2026-10-08", "talhao": "T27", "ha": 106.29, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r031", "dia": "2026-10-09", "talhao": "T04", "ha": 19.8, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r032", "dia": "2026-10-09", "talhao": "T40", "ha": 20.24, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r033", "dia": "2026-10-09", "talhao": "T16", "ha": 12.61, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r034", "dia": "2026-10-09", "talhao": "T16", "ha": 4.69, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Regulagem da plantadeira."}, {"id": "r035", "dia": "2026-10-09", "talhao": "T16", "ha": 9.29, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r036", "dia": "2026-10-09", "talhao": "T16", "ha": 0.71, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r037", "dia": "2026-10-09", "talhao": "T32", "ha": 9.53, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r038", "dia": "2026-10-09", "talhao": "T39", "ha": 32.01, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r039", "dia": "2026-10-10", "talhao": "T04", "ha": 3.47, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r040", "dia": "2026-10-10", "talhao": "T04", "ha": 19.31, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Plantio normal."}, {"id": "r041", "dia": "2026-10-11", "talhao": "T04", "ha": 51.58, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r042", "dia": "2026-10-11", "talhao": "T04", "ha": 90.66, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Regulagem da plantadeira."}, {"id": "r043", "dia": "2026-10-11", "talhao": "T33", "ha": 25.04, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Plantio normal."}, {"id": "r044", "dia": "2026-10-12", "talhao": "T04", "ha": 3.36, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r045", "dia": "2026-10-12", "talhao": "T34", "ha": 52.17, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r046", "dia": "2026-10-12", "talhao": "T15", "ha": 13.55, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r047", "dia": "2026-10-12", "talhao": "T01", "ha": 31.26, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r048", "dia": "2026-10-12", "talhao": "T01", "ha": 97.33, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r049", "dia": "2026-10-12", "talhao": "T01", "ha": 55.14, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r050", "dia": "2026-10-12", "talhao": "T32", "ha": 42.99, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Plantio normal."}, {"id": "r051", "dia": "2026-10-12", "talhao": "T32", "ha": 12.58, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r052", "dia": "2026-10-13", "talhao": "T28", "ha": 40.98, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Regulagem da plantadeira."}, {"id": "r053", "dia": "2026-10-13", "talhao": "T28", "ha": 20.95, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r054", "dia": "2026-10-13", "talhao": "T36", "ha": 19.87, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r055", "dia": "2026-10-13", "talhao": "T36", "ha": 21.85, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r056", "dia": "2026-10-13", "talhao": "T21", "ha": 107.81, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Troca de área."}, {"id": "r057", "dia": "2026-10-13", "talhao": "T15", "ha": 47.0, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Plantio normal."}, {"id": "r058", "dia": "2026-10-13", "talhao": "T15", "ha": 70.91, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r059", "dia": "2026-10-13", "talhao": "T23", "ha": 12.99, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r060", "dia": "2026-10-13", "talhao": "T01", "ha": 99.89, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r061", "dia": "2026-10-13", "talhao": "T35", "ha": 7.67, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Troca de área."}, {"id": "r062", "dia": "2026-10-13", "talhao": "T26", "ha": 4.85, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r063", "dia": "2026-10-14", "talhao": "T28", "ha": 5.82, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r064", "dia": "2026-10-14", "talhao": "T23", "ha": 53.39, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r065", "dia": "2026-10-14", "talhao": "T41", "ha": 19.12, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r066", "dia": "2026-10-14", "talhao": "T35", "ha": 37.78, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Regulagem da plantadeira."}, {"id": "r067", "dia": "2026-10-14", "talhao": "T26", "ha": 3.23, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Plantio normal."}, {"id": "r068", "dia": "2026-10-14", "talhao": "T38", "ha": 16.91, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Troca de área."}, {"id": "r069", "dia": "2026-10-15", "talhao": "T06", "ha": 22.28, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Plantio normal."}, {"id": "r070", "dia": "2026-10-15", "talhao": "T06", "ha": 34.94, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r071", "dia": "2026-10-15", "talhao": "T26", "ha": 59.98, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r072", "dia": "2026-10-15", "talhao": "T38", "ha": 4.91, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r073", "dia": "2026-10-16", "talhao": "T06", "ha": 39.09, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r074", "dia": "2026-10-16", "talhao": "T06", "ha": 35.71, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r075", "dia": "2026-10-16", "talhao": "T24", "ha": 30.28, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r076", "dia": "2026-10-16", "talhao": "T09", "ha": 19.19, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r077", "dia": "2026-10-17", "talhao": "T06", "ha": 32.41, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r078", "dia": "2026-10-17", "talhao": "T06", "ha": 25.32, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Plantio normal."}, {"id": "r079", "dia": "2026-10-17", "talhao": "T24", "ha": 48.89, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r080", "dia": "2026-10-17", "talhao": "T09", "ha": 55.44, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r081", "dia": "2026-10-17", "talhao": "T09", "ha": 16.15, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r082", "dia": "2026-10-18", "talhao": "T07", "ha": 124.9, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r083", "dia": "2026-10-18", "talhao": "T17", "ha": 13.87, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r084", "dia": "2026-10-18", "talhao": "T25", "ha": 82.92, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r085", "dia": "2026-10-18", "talhao": "T09", "ha": 35.84, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Troca de área."}, {"id": "r086", "dia": "2026-10-18", "talhao": "T09", "ha": 33.48, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r087", "dia": "2026-10-19", "talhao": "T31", "ha": 46.21, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r088", "dia": "2026-10-19", "talhao": "T07", "ha": 25.93, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r089", "dia": "2026-10-19", "talhao": "T17", "ha": 13.47, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Plantio normal."}, {"id": "r090", "dia": "2026-10-19", "talhao": "T17", "ha": 66.43, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r091", "dia": "2026-10-20", "talhao": "T31", "ha": 8.18, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Plantio normal."}, {"id": "r092", "dia": "2026-10-20", "talhao": "T29", "ha": 38.33, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r093", "dia": "2026-10-20", "talhao": "T29", "ha": 19.74, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Troca de área."}, {"id": "r094", "dia": "2026-10-20", "talhao": "T14", "ha": 17.47, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Troca de área."}, {"id": "r095", "dia": "2026-10-20", "talhao": "T14", "ha": 63.85, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r096", "dia": "2026-10-20", "talhao": "T14", "ha": 18.56, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r097", "dia": "2026-10-20", "talhao": "T37", "ha": 28.76, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Regulagem da plantadeira."}, {"id": "r098", "dia": "2026-10-20", "talhao": "T18", "ha": 22.47, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r099", "dia": "2026-10-20", "talhao": "T17", "ha": 8.09, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r100", "dia": "2026-10-21", "talhao": "T18", "ha": 56.93, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r101", "dia": "2026-10-21", "talhao": "T13", "ha": 85.91, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Plantio normal."}, {"id": "r102", "dia": "2026-10-21", "talhao": "T13", "ha": 1.91, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r103", "dia": "2026-10-21", "talhao": "T13", "ha": 46.38, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Plantio normal."}, {"id": "r104", "dia": "2026-10-21", "talhao": "T19", "ha": 73.85, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": ""}, {"id": "r105", "dia": "2026-10-21", "talhao": "T19", "ha": 44.98, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r106", "dia": "2026-10-26", "talhao": "T42", "ha": 9.19, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r107", "dia": "2026-10-26", "talhao": "T43", "ha": 4.89, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Plantio normal."}, {"id": "r108", "dia": "2026-10-26", "talhao": "T07", "ha": 15.89, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r109", "dia": "2026-10-26", "talhao": "T07", "ha": 19.62, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r110", "dia": "2026-10-26", "talhao": "T20", "ha": 46.68, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Troca de área."}, {"id": "r111", "dia": "2026-10-26", "talhao": "T20", "ha": 63.84, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Plantio normal."}, {"id": "r112", "dia": "2026-10-26", "talhao": "T08", "ha": 68.52, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Plantio normal."}, {"id": "r113", "dia": "2026-10-27", "talhao": "T43", "ha": 3.47, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Troca de área."}, {"id": "r114", "dia": "2026-10-27", "talhao": "T02", "ha": 66.59, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": ""}, {"id": "r115", "dia": "2026-10-27", "talhao": "T02", "ha": 32.4, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r116", "dia": "2026-10-27", "talhao": "T10", "ha": 89.18, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Parou por chuva à tarde."}, {"id": "r117", "dia": "2026-10-27", "talhao": "T10", "ha": 35.62, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Regulagem da plantadeira."}, {"id": "r118", "dia": "2026-10-27", "talhao": "T30", "ha": 27.76, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Solo úmido, ritmo menor."}, {"id": "r119", "dia": "2026-10-27", "talhao": "T30", "ha": 46.39, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Plantio normal."}, {"id": "r120", "dia": "2026-10-27", "talhao": "T08", "ha": 72.5, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Troca de área."}, {"id": "r121", "dia": "2026-10-27", "talhao": "T08", "ha": 31.27, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": ""}, {"id": "r122", "dia": "2026-10-28", "talhao": "T02", "ha": 19.44, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r123", "dia": "2026-10-28", "talhao": "T02", "ha": 33.79, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Plantio normal."}, {"id": "r124", "dia": "2026-10-28", "talhao": "T10", "ha": 10.7, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": ""}, {"id": "r125", "dia": "2026-10-28", "talhao": "T33", "ha": 29.48, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Regulagem da plantadeira."}, {"id": "r126", "dia": "2026-10-28", "talhao": "T11", "ha": 46.06, "frente": "151", "operador": "Operador 4 – trator 321, plantadeira", "comentario": "Terminou o talhão."}, {"id": "r127", "dia": "2026-10-28", "talhao": "T11", "ha": 27.4, "frente": "136", "operador": "Operador 1 – trator 300, plantadeira", "comentario": "Troca de área."}, {"id": "r128", "dia": "2026-10-28", "talhao": "T11", "ha": 21.18, "frente": "TESTE", "operador": "Operador 3 – trator 314, plantadeira", "comentario": "Plantio normal."}, {"id": "r129", "dia": "2026-10-28", "talhao": "T11", "ha": 24.83, "frente": "135", "operador": "Operador 2 – trator 307, plantadeira", "comentario": "Terminou o talhão."}], "talhoes": [{"talhao": "T01", "area_ha": 270.95, "semeado_ha": 283.61, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar I", "ritmo_ha_dia": 15.756, "termino_previsto": null, "fim_janela": "2026-10-11"}, {"talhao": "T02", "area_ha": 268.19, "semeado_ha": 275.57, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar D", "ritmo_ha_dia": 11.482, "termino_previsto": null, "fim_janela": "2026-10-01"}, {"talhao": "T03", "area_ha": 201.35, "semeado_ha": 204.8, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar A", "ritmo_ha_dia": 7.314, "termino_previsto": null, "fim_janela": "2026-10-05"}, {"talhao": "T04", "area_ha": 181.49, "semeado_ha": 188.17, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar C", "ritmo_ha_dia": 8.961, "termino_previsto": null, "fim_janela": "2026-10-04"}, {"talhao": "T05", "area_ha": 153.32, "semeado_ha": 153.93, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar B", "ritmo_ha_dia": 6.414, "termino_previsto": null, "fim_janela": "2026-10-13"}, {"talhao": "T06", "area_ha": 188.25, "semeado_ha": 189.74, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar E", "ritmo_ha_dia": 12.65, "termino_previsto": null, "fim_janela": "2026-10-03"}, {"talhao": "T07", "area_ha": 183.92, "semeado_ha": 186.34, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar N", "ritmo_ha_dia": 15.528, "termino_previsto": null, "fim_janela": "2026-10-09"}, {"talhao": "T08", "area_ha": 162.34, "semeado_ha": 172.29, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar J", "ritmo_ha_dia": 43.072, "termino_previsto": null, "fim_janela": "2026-10-15"}, {"talhao": "T09", "area_ha": 157.65, "semeado_ha": 160.11, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar H", "ritmo_ha_dia": 11.437, "termino_previsto": null, "fim_janela": "2026-10-13"}, {"talhao": "T10", "area_ha": 136.87, "semeado_ha": 135.51, "pct": 0.9901, "status": "Em andamento", "variedade": "Cultivar A", "ritmo_ha_dia": 45.168, "termino_previsto": "2026-10-30", "fim_janela": "2026-10-06"}, {"talhao": "T11", "area_ha": 119.27, "semeado_ha": 119.46, "pct": 1, "status": "Em andamento", "variedade": "Cultivar J", "ritmo_ha_dia": 47.314, "termino_previsto": "2026-10-30", "fim_janela": "2026-10-12"}, {"talhao": "T12", "area_ha": 140.78, "semeado_ha": 151.97, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar A", "ritmo_ha_dia": 5.428, "termino_previsto": null, "fim_janela": "2026-10-05"}, {"talhao": "T13", "area_ha": 140.37, "semeado_ha": 134.2, "pct": 0.956, "status": "Em andamento", "variedade": "Cultivar C", "ritmo_ha_dia": 14.911, "termino_previsto": "2026-10-30", "fim_janela": "2026-10-08"}, {"talhao": "T14", "area_ha": 99.04, "semeado_ha": 99.88, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar D", "ritmo_ha_dia": 9.988, "termino_previsto": null, "fim_janela": "2026-10-03"}, {"talhao": "T15", "area_ha": 130.07, "semeado_ha": 131.46, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar A", "ritmo_ha_dia": 7.303, "termino_previsto": null, "fim_janela": "2026-10-07"}, {"talhao": "T16", "area_ha": 84.35, "semeado_ha": 87.89, "pct": 1, "status": "Em andamento", "variedade": "Cultivar H", "ritmo_ha_dia": 3.995, "termino_previsto": "2026-10-31", "fim_janela": "2026-10-11"}, {"talhao": "T17", "area_ha": 94.71, "semeado_ha": 101.87, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar B", "ritmo_ha_dia": 8.489, "termino_previsto": null, "fim_janela": "2026-10-09"}, {"talhao": "T18", "area_ha": 78.51, "semeado_ha": 79.4, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar C", "ritmo_ha_dia": 7.94, "termino_previsto": null, "fim_janela": "2026-10-07"}, {"talhao": "T19", "area_ha": 116.66, "semeado_ha": 118.83, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar N", "ritmo_ha_dia": 13.203, "termino_previsto": null, "fim_janela": "2026-10-08"}, {"talhao": "T20", "area_ha": 103.71, "semeado_ha": 110.51, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar D", "ritmo_ha_dia": 27.629, "termino_previsto": null, "fim_janela": "2026-10-10"}, {"talhao": "T21", "area_ha": 105.01, "semeado_ha": 107.81, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar N", "ritmo_ha_dia": 6.342, "termino_previsto": null, "fim_janela": "2026-10-06"}, {"talhao": "T22", "area_ha": 92.56, "semeado_ha": 96.09, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar H", "ritmo_ha_dia": 4.368, "termino_previsto": null, "fim_janela": "2026-10-13"}, {"talhao": "T23", "area_ha": 66.26, "semeado_ha": 66.38, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar A", "ritmo_ha_dia": 3.905, "termino_previsto": null, "fim_janela": "2026-10-07"}, {"talhao": "T24", "area_ha": 75.99, "semeado_ha": 79.18, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar C", "ritmo_ha_dia": 5.656, "termino_previsto": null, "fim_janela": "2026-10-03"}, {"talhao": "T25", "area_ha": 81.3, "semeado_ha": 82.92, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar C", "ritmo_ha_dia": 6.911, "termino_previsto": null, "fim_janela": "2026-10-12"}, {"talhao": "T26", "area_ha": 63.38, "semeado_ha": 68.06, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar G", "ritmo_ha_dia": 4.004, "termino_previsto": null, "fim_janela": "2026-10-14"}, {"talhao": "T27", "area_ha": 105.8, "semeado_ha": 106.29, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar H", "ritmo_ha_dia": 4.831, "termino_previsto": null, "fim_janela": "2026-10-14"}, {"talhao": "T28", "area_ha": 65.77, "semeado_ha": 67.76, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar A", "ritmo_ha_dia": 3.986, "termino_previsto": null, "fim_janela": "2026-10-02"}, {"talhao": "T29", "area_ha": 57.83, "semeado_ha": 58.08, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar D", "ritmo_ha_dia": 5.808, "termino_previsto": null, "fim_janela": "2026-10-02"}, {"talhao": "T30", "area_ha": 73.13, "semeado_ha": 74.15, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar D", "ritmo_ha_dia": 24.717, "termino_previsto": null, "fim_janela": "2026-10-07"}, {"talhao": "T31", "area_ha": 52.85, "semeado_ha": 54.4, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar A", "ritmo_ha_dia": 4.945, "termino_previsto": null, "fim_janela": "2026-10-02"}, {"talhao": "T32", "area_ha": 64.58, "semeado_ha": 65.11, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar J", "ritmo_ha_dia": 3.1, "termino_previsto": null, "fim_janela": "2026-10-11"}, {"talhao": "T33", "area_ha": 53.08, "semeado_ha": 54.52, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar J", "ritmo_ha_dia": 2.87, "termino_previsto": null, "fim_janela": "2026-10-11"}, {"talhao": "T34", "area_ha": 50.15, "semeado_ha": 52.17, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar K", "ritmo_ha_dia": 2.898, "termino_previsto": null, "fim_janela": "2026-10-04"}, {"talhao": "T35", "area_ha": 44.87, "semeado_ha": 45.46, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar G", "ritmo_ha_dia": 2.674, "termino_previsto": null, "fim_janela": "2026-10-14"}, {"talhao": "T36", "area_ha": 41.23, "semeado_ha": 41.72, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar N", "ritmo_ha_dia": 2.454, "termino_previsto": null, "fim_janela": "2026-10-06"}, {"talhao": "T37", "area_ha": 27.3, "semeado_ha": 28.76, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar L", "ritmo_ha_dia": 2.876, "termino_previsto": null, "fim_janela": "2026-10-07"}, {"talhao": "T38", "area_ha": 21.81, "semeado_ha": 21.83, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar J", "ritmo_ha_dia": 1.364, "termino_previsto": null, "fim_janela": "2026-10-15"}, {"talhao": "T39", "area_ha": 31.35, "semeado_ha": 32.01, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar F", "ritmo_ha_dia": 1.524, "termino_previsto": null, "fim_janela": "2026-10-14"}, {"talhao": "T40", "area_ha": 19.99, "semeado_ha": 20.24, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar J", "ritmo_ha_dia": 0.964, "termino_previsto": null, "fim_janela": "2026-10-08"}, {"talhao": "T41", "area_ha": 18.96, "semeado_ha": 19.12, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar G", "ritmo_ha_dia": 1.195, "termino_previsto": null, "fim_janela": "2026-10-14"}, {"talhao": "T42", "area_ha": 8.61, "semeado_ha": 9.19, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar M", "ritmo_ha_dia": 2.297, "termino_previsto": null, "fim_janela": "2026-10-01"}, {"talhao": "T43", "area_ha": 7.38, "semeado_ha": 8.36, "pct": 1.0, "status": "Concluído", "variedade": "Cultivar M", "ritmo_ha_dia": 2.089, "termino_previsto": null, "fim_janela": "2026-10-01"}], "resumo": [{"indicador": "Área total", "ha": 4240.99}, {"indicador": "Área semeada", "ha": 4233.46}, {"indicador": "Falta semear", "ha": 7.53}]};
+(function(){const calcs={},fns=[];const get=(id)=>{if(DATA[id])return DATA[id];const c=calcs[id];return c.fn(...c.inputs.map(get));};
+window.dash={colors:['var(--c1)'],calc:(id,o)=>{calcs[id]=o;},data:(id)=>({status:'ok',data:get(id)}),onData:(fn)=>{fns.push(fn);}};
+window.__run=()=>fns.forEach(f=>f());})();</script>
+<script>
+dash.calc('por_dia',{inputs:['plantio'],title:'Hectares por dia',description:'Soma dos hectares lançados em cada dia.',
+  fn:(plantio)=>{const m=new Map();for(const r of plantio){m.set(r.dia,(m.get(r.dia)||0)+Number(r.ha));}return [...m].sort((a,b)=>a[0]<b[0]?-1:1).map(([dia,ha])=>({dia,ha:Math.round(ha*100)/100}));}});
+dash.calc('pct',{inputs:['resumo'],title:'% semeado',description:'Área semeada dividida pela área total de Operações.',
+  fn:(resumo)=>{const g=(k)=>Number((resumo.find(r=>r.indicador===k)||{}).ha);return [{pct:g('Área semeada')/g('Área total')}];}});
+dash.calc('por_variedade',{inputs:['talhoes'],title:'Andamento por variedade',description:'Semeado e área dos talhões de cada variedade.',
+  fn:(talhoes)=>{const m=new Map();for(const r of talhoes){const k=r.variedade==='—'?'Sem variedade definida':r.variedade;const o=m.get(k)||{variedade:k,ha:0,area:0,n:0,conc:0};o.ha+=Number(r.semeado_ha);o.area+=Number(r.area_ha);o.n++;if(r.status==='Concluído')o.conc++;m.set(k,o);}return [...m.values()].map(o=>({...o,ha:Math.round(o.ha*100)/100,area:Math.round(o.area*100)/100,pct:o.area?Math.min(1,o.ha/o.area):0})).sort((a,b)=>(a.variedade==='Sem variedade definida')-(b.variedade==='Sem variedade definida')||b.area-a.area);}});
+
+window.sbState={dia:null,talhao:null,variedade:null};
+const fHa=(v)=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2})+' ha';
+const f0s=(v)=>Math.round(Number(v)).toLocaleString('pt-BR');const fHa0=(v)=>Math.round(Number(v)).toLocaleString('pt-BR')+' ha';
+const fDia=(s)=>s.slice(8,10)+'/'+s.slice(5,7);
+const fPct=(v)=>(Number(v)*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+
+function drawDia(){
+  const box=document.getElementById('sb-dia');const d=dash.data('por_dia');
+  box.replaceChildren();
+  if(d.status!=='ok'){box.classList.toggle('dash-skeleton',d.status==='loading');return;}
+  box.classList.remove('dash-skeleton');
+  const rows=d.data;const W=Math.max(280,box.clientWidth),H=240,m={t:18,r:8,b:26,l:8};
+  const x=d3.scaleBand(rows.map(r=>r.dia),[m.l,W-m.r]).padding(.18);
+  const y=d3.scaleLinear([0,d3.max(rows,r=>r.ha)*1.12],[H-m.b,m.t]);
+  const svg=d3.select(box).append('svg').attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`);
+  const sel=sbState.dia||rows[rows.length-1].dia;
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',r=>x(r.dia)-x.step()*x.paddingInner()/2).attr('width',x.step()).attr('y',m.t).attr('height',H-m.b-m.t).attr('fill','transparent').style('cursor','pointer').on('click',(e,r)=>{sbState.dia=r.dia;sbState.talhao=null;drawAll();document.getElementById('detalhe').scrollIntoView({block:'nearest',behavior:'smooth'});});
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('class','sb-bar')
+    .attr('x',r=>x(r.dia)).attr('width',x.bandwidth()).attr('y',r=>y(r.ha)).attr('height',r=>y(0)-y(r.ha)).attr('rx',4)
+    .attr('fill',r=>r.dia===sel&&!sbState.talhao?'var(--cds-chart-status-critical)':dash.colors[0])
+    .on('click',(e,r)=>{sbState.dia=r.dia;sbState.talhao=null;drawAll();document.getElementById('detalhe').scrollIntoView({block:'nearest',behavior:'smooth'});})
+    .on('mousemove',(e,r)=>{tip.hidden=false;tip.replaceChildren();const a=document.createElement('div');a.className='d';a.textContent=fDia(r.dia);const b=document.createElement('div');b.textContent=fHa(r.ha);tip.append(a,b);const p=d3.pointer(e,box);tip.style.left=Math.min(p[0]+10,W-110)+'px';tip.style.top=(p[1]-40)+'px';})
+    .on('mouseleave',()=>{tip.hidden=true;});
+  if(x.bandwidth()>=18){svg.append('g').selectAll('text').data(rows).join('text').attr('x',r=>x(r.dia)+x.bandwidth()/2).attr('y',r=>y(r.ha)-4).attr('text-anchor','middle').attr('font-size',10).attr('fill','var(--color-fg-muted)').text(r=>Math.round(r.ha));}
+  const step=Math.ceil(rows.length/Math.max(1,Math.floor(W/42)));
+  svg.append('g').selectAll('text').data(rows.filter((r,i)=>i%step===0||i===rows.length-1)).join('text').attr('x',r=>x(r.dia)+x.bandwidth()/2).attr('y',H-8).attr('text-anchor','middle').attr('font-size',10).attr('fill','var(--color-fg-muted)').text(r=>fDia(r.dia));
+  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','var(--cds-chart-axis)');
+  const tip=document.createElement('div');tip.className='sb-tip';tip.hidden=true;box.append(tip);
+}
+
+function drawDet(){
+  const p=dash.data('plantio');const tb=document.querySelector('#sb-det tbody');tb.replaceChildren();
+  const sum=document.getElementById('sb-sum');sum.replaceChildren();
+  const back=document.getElementById('sb-back');
+  if(p.status!=='ok')return;
+  const all=p.data;const last=all.reduce((a,r)=>r.dia>a?r.dia:a,'');
+  let rows,title,note;
+  if(sbState.talhao){rows=all.filter(r=>r.talhao===sbState.talhao);title='Histórico do talhão '+sbState.talhao;note='Todos os lançamentos de plantio deste talhão.';}
+  else{const dia=sbState.dia||last;rows=all.filter(r=>r.dia===dia);title='Plantio de '+fDia(dia);note='Registros lançados no Farmbox neste dia.';}
+  back.hidden=!(sbState.talhao||(sbState.dia&&sbState.dia!==last));
+  document.getElementById('sb-dt').textContent=title;document.getElementById('sb-dn').textContent=note;
+  const tot=rows.reduce((a,r)=>a+Number(r.ha),0);
+  const chips=['Total: '+fHa(tot)];
+  const byF=d3.rollups(rows,v=>d3.sum(v,r=>r.ha),r=>r.frente).sort((a,b)=>b[1]-a[1]);
+  for(const [f,h] of byF)chips.push('Frente '+f+': '+fHa(h));
+  for(const c of chips){const s=document.createElement('span');s.textContent=c;sum.append(s);}
+  for(const r of rows.slice().sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:b.ha-a.ha)){
+    const tr=document.createElement('tr');tr.dataset.key=r.id;
+    const cells=[r.talhao,fDia(r.dia),fHa(r.ha),r.frente,r.operador,r.comentario||''];
+    cells.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className='n';if(i===5)td.className='sb-com';tr.append(td);});
+    tb.append(tr);
+  }
+}
+
+function drawVar(){
+  const box=document.getElementById('sb-var');box.replaceChildren();const d=dash.data('por_variedade');
+  if(d.status!=='ok')return;const mx=d3.max(d.data,r=>r.area);
+  for(const r of d.data){
+    const row=document.createElement('div');row.className='sb-vr sb-va'+(sbState.variedade===r.variedade?' on':'');
+    const n=document.createElement('span');n.textContent=r.variedade;
+    const t=document.createElement('div');t.className='tr';
+    const trk=document.createElement('div');trk.className='trk';trk.style.width=(r.area/mx*62)+'%';
+    const b=document.createElement('div');b.className='b';b.style.width=(r.pct*100)+'%';trk.append(b);
+    const v=document.createElement('span');v.className='vl';v.textContent=fPct(r.pct)+' ('+f0s(r.ha)+' / '+fHa0(r.area)+')';
+    const c=document.createElement('span');c.className='vc';c.textContent=r.conc+' de '+r.n+' talhões concluídos';
+    t.append(trk,v);row.append(n,t,document.createElement('span'),c);
+    row.addEventListener('click',()=>{sbState.variedade=sbState.variedade===r.variedade?null:r.variedade;drawAll();});
+    box.append(row);
+  }
+}
+
+function drawTal(){
+  const t=dash.data('talhoes');const tb=document.querySelector('#sb-tal tbody');tb.replaceChildren();
+  const clr=document.getElementById('sb-vclr');clr.hidden=!sbState.variedade;clr.textContent=sbState.variedade?sbState.variedade+' ×':'';
+  document.getElementById('sb-tt').textContent=sbState.variedade?'Talhões – '+sbState.variedade:'Talhões';
+  if(t.status!=='ok')return;
+  const rows=t.data.filter(r=>!sbState.variedade||r.variedade===sbState.variedade||(sbState.variedade==='Sem variedade definida'&&r.variedade==='—')).slice().sort((a,b)=>{const o={'Em andamento':0,'Concluído':1,'Não iniciado':2};return (o[a.status]-o[b.status])||(a.status==='Em andamento'?b.pct-a.pct:0)||b.area_ha-a.area_ha;});
+  for(const r of rows){
+    const tr=document.createElement('tr');tr.dataset.key=r.talhao;if(sbState.talhao===r.talhao)tr.className='sel';
+    const vals=[r.talhao,r.variedade,fHa(r.area_ha),fHa(r.semeado_ha),fPct(r.pct)];
+    vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i>=2)td.className='n';tr.append(td);});
+    const td=document.createElement('td');const s=document.createElement('span');s.className='sb-pill '+(r.status==='Concluído'?'ok':r.status==='Em andamento'?'warn':'bad');s.textContent=r.status;td.append(s);tr.append(td);
+    tb.append(tr);
+  }
+}
+
+function drawHead(){
+  const p=dash.data('pct');const r=dash.data('resumo');
+  const fmt=(k)=>{const x=(r.data||[]).find(z=>z.indicador===k);return x?fHa0(x.ha):'—';};
+  document.querySelectorAll('[data-source="resumo"]').forEach(el=>{const k=el.dataset.where.split('=')[1];el.textContent=r.status==='ok'?fmt(k):'—';});
+  const v=p.status==='ok'?fPct(p.data[0].pct):'—';document.getElementById('sb-pct').textContent=v;
+  document.getElementById('sb-take').textContent=p.status==='ok'&&r.status==='ok'?v+' da área semeada, faltando '+fmt('Falta semear')+'.':'—';
+}
+
+function drawAll(){drawHead();drawDia();drawDet();drawVar();drawTal();}
+document.getElementById('sb-tal').addEventListener('click',(e)=>{const tr=e.target.closest('tr[data-key]');if(!tr)return;sbState.talhao=tr.dataset.key;drawAll();document.getElementById('detalhe').scrollIntoView({block:'nearest',behavior:'smooth'});});
+document.getElementById('sb-back').addEventListener('click',()=>{sbState.dia=null;sbState.talhao=null;drawAll();});
+document.getElementById('sb-vclr').addEventListener('click',()=>{sbState.variedade=null;drawAll();});
+dash.onData(drawAll);
+</script>
+<script>(function(){
+const INI='2026-10-01',FIM='2026-10-30',CAP=400,CAPF=100;
+const P=DATA.plantio,T=DATA.talhoes,R=DATA.resumo;
+const gR=(k)=>Number((R.find(r=>r.indicador===k)||{}).ha);
+const fHa=(v)=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2})+' ha';
+const f0=(v)=>Math.round(Number(v)).toLocaleString('pt-BR');
+const fD=(s)=>s.slice(8,10)+'/'+s.slice(5,7);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const days=[...new Set(P.map(r=>r.dia))].sort();
+const last=days[days.length-1];
+const byDay=d3.rollups(P,v=>d3.sum(v,r=>r.ha),r=>r.dia).sort((a,b)=>a[0]<b[0]?-1:1).map(([dia,ha])=>({dia,ha}));
+const frentes=[...new Set(P.map(r=>r.frente))].sort();
+const fcol=d3.scaleOrdinal(frentes,['#5b3a6e','#3f7d89','#8fb5a7','#c9e59a','#e0a100','#b3261e']);
+const area=new Map(T.map(t=>[t.talhao,t.area_ha]));
+let pgDay=last,opDay=last,rdDay=last,pgVar=null;
+const scrollTo=(id)=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top>innerHeight*0.6)e.scrollIntoView({behavior:'smooth',block:'start'});};
+function tipFor(box){const t=el('div','sb-tip');t.hidden=true;box.append(t);return t;}
+function kv(box,items){box.replaceChildren();for(const [lab,val] of items){const d=el('div','kv');d.append(el('span',null,lab),el('b',null,val));box.append(d);}}
+
+/* PROGRESSO */
+function drawPg(){
+  const tot=gR('Área semeada'),pl=gR('Área total');
+  kv(document.getElementById('pg-big'),[['Total semeado',fHa(tot)],['Total programado',fHa(pl)],['% semeado',(tot/pl*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%']]);
+  const box=document.getElementById('pg-chart');box.replaceChildren();
+  const W=Math.max(300,box.clientWidth),H=280,m={t:22,r:8,b:28,l:8};
+  const x=d3.scaleBand(byDay.map(r=>r.dia),[m.l,W-m.r]).padding(.2);
+  const y=d3.scaleLinear([0,d3.max(byDay,r=>r.ha)*1.15],[H-m.b,m.t]);
+  let c=0;const cum=byDay.map(r=>({dia:r.dia,v:(c+=r.ha)}));
+  const yc=d3.scaleLinear([0,gR('Área total')],[H-m.b,m.t]);
+  const svg=d3.select(box).append('svg').attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`);
+  svg.append('path').datum(cum).attr('fill','var(--c1)').attr('opacity',.15).attr('d',d3.area().x(d=>x(d.dia)+x.bandwidth()/2).y0(H-m.b).y1(d=>yc(d.v)));
+  const tip=tipFor(box);
+  svg.append('g').selectAll('rect').data(byDay).join('rect').attr('x',d=>x(d.dia)-x.step()*x.paddingInner()/2).attr('width',x.step()).attr('y',m.t).attr('height',H-m.b-m.t).attr('fill','transparent').style('cursor','pointer').on('click',(e,d)=>{pgDay=d.dia;drawPg();scrollTo('pg-dt');});
+  svg.append('g').selectAll('rect').data(byDay).join('rect').attr('class','sb-bar').attr('x',d=>x(d.dia)).attr('width',x.bandwidth()).attr('y',d=>y(d.ha)).attr('height',d=>y(0)-y(d.ha)).attr('rx',4)
+    .attr('fill',d=>d.dia===pgDay?'var(--cds-chart-status-critical)':'var(--c1)')
+    .on('click',(e,d)=>{pgDay=d.dia;drawPg();scrollTo('pg-dt');})
+    .on('mousemove',(e,d)=>{const i=cum.findIndex(z=>z.dia===d.dia);tip.hidden=false;tip.replaceChildren(el('div','d',fD(d.dia)),el('div',null,fHa(d.ha)+' no dia'),el('div',null,fHa(cum[i].v)+' acumulado'));const p=d3.pointer(e,box);tip.style.left=Math.min(p[0]+10,W-150)+'px';tip.style.top=(p[1]-56)+'px';})
+    .on('mouseleave',()=>{tip.hidden=true;});
+  svg.append('path').datum(cum).attr('fill','none').attr('stroke','var(--c1)').attr('stroke-width',2).attr('stroke-linejoin','round').attr('d',d3.line().x(d=>x(d.dia)+x.bandwidth()/2).y(d=>yc(d.v)));
+  if(x.bandwidth()>=16)svg.append('g').selectAll('text').data(byDay).join('text').attr('x',d=>x(d.dia)+x.bandwidth()/2).attr('y',d=>y(d.ha)-4).attr('text-anchor','middle').attr('font-size',10).attr('fill','var(--color-fg-muted)').text(d=>f0(d.ha));
+  const step=Math.ceil(byDay.length/Math.max(1,Math.floor(W/42)));
+  svg.append('g').selectAll('text').data(byDay.filter((d,i)=>i%step===0||i===byDay.length-1)).join('text').attr('x',d=>x(d.dia)+x.bandwidth()/2).attr('y',H-8).attr('text-anchor','middle').attr('font-size',10).attr('fill','var(--color-fg-muted)').text(d=>fD(d.dia));
+  const lc=cum[cum.length-1];svg.append('text').attr('x',x(lc.dia)+x.bandwidth()/2).attr('y',yc(lc.v)-8).attr('text-anchor','end').attr('font-size',11).attr('font-weight',600).attr('fill','var(--color-fg)').text(f0(lc.v)+' ha acumulado');
+  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','var(--cds-chart-axis)');
+  const rows=P.filter(r=>r.dia===pgDay);
+  document.getElementById('pg-dt').textContent='Plantio de '+fD(pgDay);
+  const sum=document.getElementById('pg-sum');sum.replaceChildren(el('span',null,'Total: '+fHa(d3.sum(rows,r=>r.ha))));
+  for(const [t,h] of d3.rollups(rows,v=>d3.sum(v,r=>r.ha),r=>r.talhao).sort((a,b)=>b[1]-a[1]))sum.append(el('span',null,t+': '+fHa(h)));
+  const tb=document.querySelector('#pg-det tbody');tb.replaceChildren();
+  for(const r of rows.slice().sort((a,b)=>b.ha-a.ha)){const tr=el('tr');tr.append(el('td',null,r.talhao),el('td','n',fHa(r.ha)),el('td',null,r.frente),el('td',null,r.operador));tb.append(tr);}
+  const vb=document.getElementById('pg-var');vb.replaceChildren();
+  const vars=d3.rollups(T.filter(t=>t.variedade!=='—'),v=>v,t=>t.variedade).map(([v,ts])=>({v,ts:ts.sort((a,b)=>b.semeado_ha-a.semeado_ha),ha:d3.sum(ts,t=>t.semeado_ha)})).sort((a,b)=>b.ha-a.ha);
+  const mx=d3.max(vars,d=>d.ha);const pal=['#4e79a7','#59a14f','#e0a100','#b07aa1','#e15759','#76b7b2','#9c755f','#edc948','#ff9da7','#86bcb6'];
+  for(const d of vars){const ar=d3.sum(d.ts,t=>t.area_ha),pc=Math.min(1,d.ha/ar);const row=el('div','sb-vr'+(pgVar===d.v?' on':''));const tr=el('div','tr');const bar=el('div','sb-vs');bar.style.width=(d.ha/mx*62)+'%';d.ts.forEach((t,i)=>{const s=el('span');s.style.width=(t.semeado_ha/d.ha*100)+'%';s.style.background=pal[i%pal.length];s.title=t.talhao;bar.append(s);});tr.append(bar,el('span',null,f0(d.ha)+' de '+f0(ar)+' ha · '+(pc*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'));row.append(el('span',null,d.v),tr);row.addEventListener('click',()=>{pgVar=pgVar===d.v?null:d.v;drawPg();});vb.append(row);}
+  const vt=document.getElementById('pg-vt');vt.replaceChildren();
+  if(pgVar){const d=vars.find(z=>z.v===pgVar);const s=el('div','sb-sum');d.ts.forEach((t,i)=>{const c=el('span',null,t.talhao+': '+fHa(t.semeado_ha));c.style.borderLeft='6px solid '+pal[i%pal.length];s.append(c);});vt.append(el('div','sb-note',pgVar+' – talhões'),s);}
+}
+
+/* OPERACOES */
+function drawOp(){
+  const real=gR('Área semeada'),plan=gR('Área total'),pct=real/plan;
+  const ab=document.getElementById('op-area');ab.replaceChildren();
+  const r=46,C=2*Math.PI*r;const svg=d3.select(ab).append('svg').attr('width',120).attr('height',120).attr('viewBox','0 0 120 120');
+  svg.append('circle').attr('cx',60).attr('cy',60).attr('r',r).attr('fill','none').attr('stroke','var(--cds-chart-grid)').attr('stroke-width',12);
+  svg.append('circle').attr('cx',60).attr('cy',60).attr('r',r).attr('fill','none').attr('stroke','var(--brand)').attr('stroke-width',12).attr('stroke-dasharray',`${C*pct} ${C}`).attr('transform','rotate(-90 60 60)');
+  svg.append('text').attr('x',60).attr('y',66).attr('text-anchor','middle').attr('font-size',20).attr('fill','var(--color-fg)').text((pct*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%');
+  const k=el('div');k.style.display='flex';k.style.gap='18px';k.style.flexWrap='wrap';ab.append(k);kv(k,[['Realizado',fHa(real)],['Planejado',fHa(plan)]]);
+  const nd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+  const passados=nd(INI,last)+1,rest=Math.max(1,nd(last,FIM));
+  const last7=byDay.filter(d=>nd(d.dia,last)<7);
+  kv(document.getElementById('op-rend'),[['Médio total',f0(real/passados)+' ha/dia'],['Últimos 7 dias',f0(d3.sum(last7,d=>d.ha)/7)+' ha/dia'],['Necessário até 30/10',f0((plan-real)/rest)+' ha/dia'],['Dias restantes',String(rest)]]);
+  const leg=document.getElementById('op-leg');leg.replaceChildren();for(const f of frentes){const s=el('span');const i=el('i');i.style.background=fcol(f);s.append(i,document.createTextNode('Frente '+f));leg.append(s);}
+  const d7=days.filter(d=>nd(d,last)<7);
+  const stack=d7.map(d=>{const o={dia:d};for(const f of frentes)o[f]=d3.sum(P.filter(r=>r.dia===d&&r.frente===f),r=>r.ha);return o;});
+  const box=document.getElementById('op-chart');box.replaceChildren();
+  const W=Math.max(300,box.clientWidth),H=260,m={t:22,r:8,b:28,l:36};
+  const x=d3.scaleBand(d7,[m.l,W-m.r]).padding(.25);const y=d3.scaleLinear([0,Math.max(CAP,d3.max(stack,s=>d3.sum(frentes,f=>s[f])))*1.1],[H-m.b,m.t]);
+  const svg2=d3.select(box).append('svg').attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`);
+  for(const v of y.ticks(4)){svg2.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v)).attr('stroke','var(--cds-chart-grid)');svg2.append('text').attr('x',m.l-4).attr('y',y(v)+3).attr('text-anchor','end').attr('font-size',10).attr('fill','var(--color-fg-muted)').text(v);}
+  svg2.append('g').selectAll('rect').data(d7).join('rect').attr('x',d=>x(d)).attr('width',x.bandwidth()).attr('y',y(CAP)).attr('height',y(0)-y(CAP)).attr('rx',4).attr('fill','none').attr('stroke',d=>d===opDay?'var(--cds-chart-status-critical)':'var(--cds-chart-axis)').attr('stroke-width',d=>d===opDay?2:1).attr('stroke-dasharray','4 3');
+  const series=d3.stack().keys(frentes)(stack);const tip=tipFor(box);
+  svg2.append('g').selectAll('g').data(series).join('g').attr('fill',s=>fcol(s.key)).selectAll('rect').data(s=>s).join('rect').attr('class','sb-bar').attr('x',d=>x(d.data.dia)).attr('width',x.bandwidth()).attr('y',d=>y(d[1])).attr('height',d=>y(d[0])-y(d[1]))
+    .on('click',(e,d)=>{opDay=d.data.dia;drawOp();scrollTo('op-tt');})
+    .on('mousemove',(e,d)=>{tip.hidden=false;tip.replaceChildren(el('div','d',fD(d.data.dia)));for(const f of frentes)if(d.data[f]>0)tip.append(el('div',null,'Frente '+f+': '+fHa(d.data[f])));tip.append(el('div','d','Talhões: '+[...new Set(P.filter(r=>r.dia===d.data.dia).map(r=>r.talhao))].join(', ')));const p=d3.pointer(e,box);tip.style.left=Math.min(p[0]+10,W-150)+'px';tip.style.top=(p[1]-70)+'px';})
+    .on('mouseleave',()=>{tip.hidden=true;});
+  svg2.append('g').selectAll('rect').data(d7).join('rect').attr('x',d=>x(d)).attr('width',x.bandwidth()).attr('y',m.t).attr('height',H-m.b-m.t).attr('fill','transparent').style('cursor','pointer').on('click',(e,d)=>{opDay=d;drawOp();scrollTo('op-tt');}).lower();
+  svg2.append('g').selectAll('text').data(stack).join('text').attr('x',d=>x(d.dia)+x.bandwidth()/2).attr('y',d=>y(d3.sum(frentes,f=>d[f]))-4).attr('text-anchor','middle').attr('font-size',10).attr('fill','var(--color-fg-muted)').text(d=>f0(d3.sum(frentes,f=>d[f])));
+  svg2.append('g').selectAll('text').data(d7).join('text').attr('x',d=>x(d)+x.bandwidth()/2).attr('y',H-8).attr('text-anchor','middle').attr('font-size',10).attr('fill','var(--color-fg-muted)').text(d=>d===last?'Hoje':fD(d));
+  document.getElementById('op-dt').textContent='Frentes de '+fD(opDay)+' – planejado '+CAP+' ha';
+  {const rows=P.filter(r=>r.dia===opDay);document.getElementById('op-tt').textContent='Talhões plantados em '+fD(opDay);
+   const ts=d3.rollups(rows,v=>({ha:d3.sum(v,r=>r.ha),fr:[...new Set(v.map(r=>r.frente))].join(', ')}),r=>r.talhao).sort((a,b)=>b[1].ha-a[1].ha);
+   const sm=document.getElementById('op-tsum');sm.replaceChildren(el('span',null,ts.length+(ts.length===1?' talhão':' talhões')),el('span',null,'Total: '+fHa(d3.sum(rows,r=>r.ha))));
+   const tb=document.querySelector('#op-tal tbody');tb.replaceChildren();
+   if(!ts.length){const tr=el('tr');const td=el('td','sb-empty','Nenhum plantio lançado nesse dia.');td.colSpan=5;tr.append(td);tb.append(tr);}
+   for(const [t,o] of ts){const a=area.get(t);const tr=el('tr');tr.append(el('td',null,t),el('td','n',fHa(o.ha)),el('td','n',a?(o.ha/a*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—'),el('td','n',a?fHa(a):'—'),el('td',null,o.fr));tb.append(tr);}}
+  const tb=document.querySelector('#op-det tbody');tb.replaceChildren();
+  const rows=P.filter(r=>r.dia===opDay);
+  for(const f of frentes){const rs=rows.filter(r=>r.frente===f);const h=d3.sum(rs,r=>r.ha);const tr=el('tr');const ops=[...new Set(rs.map(r=>r.operador))].join(', ')||'—';const tal=[...new Set(rs.map(r=>r.talhao))].join(', ')||'—';const dv=el('td','n',(h-CAPF).toLocaleString('pt-BR',{maximumFractionDigits:2})+' ha');dv.style.color=h>=CAPF?'var(--color-ok)':'var(--color-bad)';tr.append(el('td',null,f),el('td',null,ops),el('td',null,tal),el('td','n',fHa(h)),el('td','n',CAPF+' ha'),dv);tb.append(tr);}
+}
+
+/* DIARIO */
+function drawRd(){
+  const i=days.indexOf(rdDay);
+  document.getElementById('rd-lab').textContent=fD(rdDay)+'/'+rdDay.slice(0,4);
+  document.getElementById('rd-prev').disabled=i<=0;document.getElementById('rd-next').disabled=i>=days.length-1;
+  const rows=P.filter(r=>r.dia===rdDay);const tot=d3.sum(rows,r=>r.ha);
+  const sum=document.getElementById('rd-sum');sum.replaceChildren(el('span',null,'Plantado no dia: '+fHa(tot)),el('span',null,((tot/gR('Área total'))*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'% da área total'),el('span',null,'Lançamentos: '+rows.length));
+  const tb=document.querySelector('#rd-tal tbody');tb.replaceChildren();
+  for(const [t,h] of d3.rollups(rows,v=>d3.sum(v,r=>r.ha),r=>r.talhao).sort((a,b)=>b[1]-a[1])){const a=area.get(t);const tr=el('tr');tr.append(el('td',null,t),el('td','n',fHa(h)),el('td','n',a?(h/a*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—'),el('td','n',a?fHa(a):'—'));tb.append(tr);}
+  const to=document.querySelector('#rd-op tbody');to.replaceChildren();
+  for(const [k,h] of d3.rollups(rows,v=>d3.sum(v,r=>r.ha),r=>r.frente+'|'+r.operador).sort((a,b)=>b[1]-a[1])){const [f,o]=k.split('|');const tr=el('tr');tr.append(el('td',null,f),el('td',null,o),el('td','n',fHa(h)));to.append(tr);}
+  const cm=document.getElementById('rd-com');cm.replaceChildren();
+  const cs=rows.filter(r=>r.comentario);
+  if(!cs.length)cm.append(el('div','sb-empty','Não há comentários nesse dia.'));
+  for(const r of cs){const d=el('div');d.append(el('b',null,r.operador+' – '+r.talhao),el('span','sb-com',r.comentario));cm.append(d);}
+}
+document.getElementById('rd-prev').addEventListener('click',()=>{const i=days.indexOf(rdDay);if(i>0){rdDay=days[i-1];drawRd();}});
+document.getElementById('rd-next').addEventListener('click',()=>{const i=days.indexOf(rdDay);if(i<days.length-1){rdDay=days[i+1];drawRd();}});
+
+/* ABAS */
+const views=['painel','progresso','operacoes','diario','colheita'];
+const draw={painel:()=>window.__run(),progresso:drawPg,operacoes:drawOp,diario:drawRd,colheita:()=>{if(window.__drawColheita)window.__drawColheita();}};
+let cur='painel';
+function show(v){if(!views.includes(v))v='painel';cur=v;for(const id of views){document.getElementById(id).hidden=id!==v;const b=document.querySelector(`.sb-nav [data-v="${id}"]`);b.setAttribute('aria-selected',String(id===v));}draw[v]();}
+document.querySelectorAll('.sb-nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+window.__show=show;
+let w0=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-w0)>20){w0=innerWidth;draw[cur]();}});
+show(location.hash.slice(1));
+})();
+</script>
+<script>
+(function(){
+const D=window.DATA,T=D.talhoes,P=D.plantio;const NS='http://www.w3.org/2000/svg';
+const nf=(x,d=0)=>x==null?'—':x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fd=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'—';
+const G='#1F9D3A',Y='#F2C200';
+const R=k=>(D.resumo.find(r=>r.indicador===k)||{}).ha||0;
+const TA=R('Área total'),TS=R('Área semeada');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const last=P.reduce((a,r)=>r.dia>a?r.dia:a,'');const first=P.reduce((a,r)=>!a||r.dia<a?r.dia:a,'');
+const ch=document.getElementById('ac-chips');
+const fz=(document.querySelector('h1')||{}).textContent||'';
+ch.innerHTML=[['Fazenda',fz.replace(/^Semeadura\s+/,'').replace(/\s+–.*$/,'')],['Safra','2026/2027'],['Cultura','Soja'],['Período',fd(first).slice(0,5)+' a '+fd(last).slice(0,5)],['Última semeadura',fd(last)]].map(([a,b])=>`<span>${a}: <b>${b}</b></span>`).join('');
+let sel=null;
+function hist(t){sel=t;const box=document.getElementById('ac-hist');const rs=P.filter(r=>r.talhao===t).sort((a,b)=>a.dia<b.dia?-1:1);const tt=T.find(x=>x.talhao===t)||{};
+ document.getElementById('ac-ht').textContent='Talhão '+t;
+ document.getElementById('ac-hn').textContent=`${tt.variedade||'—'} · área ${nf(tt.area_ha,2)} ha · semeado ${nf(tt.semeado_ha,2)} ha (${nf((tt.pct||0)*100,1)}%) · ${tt.status||''} · ${rs.length} lançamento(s)`;
+ const tb=document.querySelector('#ac-htb tbody');tb.innerHTML=rs.length?rs.map(r=>`<tr><td>${fd(r.dia)}</td><td class="n">${nf(r.ha,2)}</td><td>${r.frente||'—'}</td><td>${r.operador||'—'}</td><td>${r.comentario||''}</td></tr>`).join(''):'<tr><td colspan="5">Nenhum plantio lançado neste talhão.</td></tr>';
+ box.hidden=false;document.querySelectorAll('#ac .sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll(`#ac [data-t="${CSS.escape(t)}"] .bar`).forEach(e=>e.classList.add('sel'));
+ document.querySelectorAll('#ac-det tbody tr').forEach(tr=>tr.classList.toggle('on',tr.dataset.t===t));
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+document.getElementById('ac-hx').onclick=()=>{document.getElementById('ac-hist').hidden=true;document.querySelectorAll('#ac .sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll('#ac-det tr.on').forEach(e=>e.classList.remove('on'))};
+// finalizados
+const fin=T.filter(t=>t.status==='Concluído').sort((a,b)=>b.semeado_ha-a.semeado_ha);
+{const W=Math.max(500,fin.length*70),H=300,n=Math.max(1,fin.length),bw=W/n,mx=Math.max(1,...fin.map(t=>t.semeado_ha))*1.08;const s=el('svg',{viewBox:`0 -20 ${W} ${H+60}`},document.getElementById('ac-fin'));
+ fin.forEach((t,i)=>{const g=el('g',{'data-t':t.talhao,class:'hit'},s);const h=t.semeado_ha/mx*H,x=i*bw;
+  el('rect',{x:x,y:-20,width:bw,height:H+60,fill:'transparent'},g);el('rect',{class:'bar',x:x+bw*.1,y:H-h,width:bw*.8,height:h,fill:G,rx:2},g);
+  const fs=Math.min(20,Math.max(13,bw/4));el('text',{x:x+bw/2,y:H-h-5,'text-anchor':'middle','font-size':fs,fill:'#333'},g).textContent=nf(t.semeado_ha);
+  el('text',{x:x+bw/2,y:H+18,'text-anchor':'middle','font-size':fs,fill:'#555'},g).textContent=t.talhao;g.addEventListener('click',()=>hist(t.talhao));});
+ el('line',{x1:0,y1:H,x2:W,y2:H,stroke:'#ccc'},s);if(!fin.length)el('text',{x:W/2,y:H/2,'text-anchor':'middle','font-size':18,fill:'#777'},s).textContent='Nenhum talhão concluído';}
+// em andamento
+const and=T.filter(t=>t.status!=='Concluído').sort((a,b)=>(b.pct-a.pct)||(b.area_ha-a.area_ha));
+{const W=620,rh=42,H=and.length*rh,mx=Math.max(1,...and.map(t=>t.area_ha)),LW=105,BW=290;const s=el('svg',{viewBox:`0 0 ${W} ${H+4}`},document.getElementById('ac-and'));
+ and.forEach((t,i)=>{const y=i*rh;const g=el('g',{'data-t':t.talhao,class:'hit'},s);el('rect',{x:0,y:y,width:W,height:rh,fill:'transparent'},g);
+  el('text',{x:0,y:y+rh/2+7,'font-size':20,fill:'#222'},g).textContent=t.talhao;const w=t.area_ha/mx*BW;
+  el('rect',{class:'bar',x:LW,y:y+8,width:w,height:rh-16,fill:Y,rx:2},g);el('rect',{x:LW,y:y+8,width:w*Math.min(1,t.pct),height:rh-16,fill:G,rx:2},g);
+  el('text',{x:LW+w+8,y:y+rh/2+6,'font-size':17,fill:'#444'},g).textContent=`${nf(t.semeado_ha)} / ${nf(t.area_ha)} ha · ${nf(t.pct*100,1)}%`;g.addEventListener('click',()=>hist(t.talhao));});}
+// gauge
+{const p=TA?Math.min(1,TS/TA):0,r=110,cx=150,cy=140,a=Math.PI*(1-p),ex=cx+r*Math.cos(a),ey=cy-r*Math.sin(a);const s=el('svg',{viewBox:'0 0 300 200'},document.getElementById('ac-gauge'));
+ el('path',{d:`M${cx-r},${cy} A${r},${r} 0 0 1 ${cx+r},${cy}`,stroke:'#f6e08a','stroke-width':44,fill:'none'},s);el('path',{d:`M${cx-r},${cy} A${r},${r} 0 0 1 ${ex},${ey}`,stroke:G,'stroke-width':44,fill:'none'},s);
+ el('text',{x:cx,y:cy-8,'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#222'},s).textContent=nf(p*100,1)+'%';
+ el('text',{x:cx,y:cy+16,'text-anchor':'middle','font-size':13,fill:'#666'},s).textContent=`${nf(TS)} de ${nf(TA)} ha`;
+ el('text',{x:cx-r,y:cy+42,'text-anchor':'middle','font-size':12,fill:'#666'},s).textContent='0';el('text',{x:cx+r,y:cy+42,'text-anchor':'middle','font-size':12,fill:'#666'},s).textContent=nf(TA);}
+// tabela
+{const hoje=new Date();hoje.setHours(0,0,0,0);const tb=document.querySelector('#ac-det tbody');
+ tb.innerHTML=and.map(t=>{const fj=t.fim_janela?new Date(t.fim_janela+'T00:00:00'):null;const at=fj?Math.round((hoje-fj)/864e5):null;
+ return `<tr data-t="${t.talhao}"><td>${t.talhao}</td><td class="n">${nf(t.area_ha)}</td><td class="n">${nf(t.semeado_ha)}</td><td class="n">${nf(Math.max(0,t.area_ha-t.semeado_ha))}</td><td class="n"><span class="ac-pl">${nf(t.pct*100,1)}%</span></td><td class="n">${t.ritmo_ha_dia?nf(t.ritmo_ha_dia,1):'—'}</td><td>${t.semeado_ha>0?fd(t.termino_previsto):'—'}</td><td class="n">${at==null?'—':at>0?at:'—'}</td></tr>`}).join('');
+ tb.querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>hist(tr.dataset.t)));}
+})();
+</script>
+<script>window.CICLOS={"t42": {"talhao": "T42", "variedade": "Cultivar M", "ciclo": 125, "dm": 128, "plantio_fb": "2026-10-02", "colheita_fb": "2027-02-07", "plantado": false}, "t43": {"talhao": "T43", "variedade": "Cultivar M", "ciclo": 125, "dm": 128, "plantio_fb": "2026-10-02", "colheita_fb": "2027-02-07", "plantado": false}, "t02": {"talhao": "T02", "variedade": "Cultivar D", "ciclo": 125, "dm": 129, "plantio_fb": "2026-10-06", "colheita_fb": "2027-02-12", "plantado": true}, "t31": {"talhao": "T31", "variedade": "Cultivar A", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-19", "colheita_fb": "2027-02-15", "plantado": true}, "t29": {"talhao": "T29", "variedade": "Cultivar D", "ciclo": 125, "dm": 129, "plantio_fb": "2026-10-20", "colheita_fb": "2027-02-26", "plantado": true}, "t28": {"talhao": "T28", "variedade": "Cultivar A", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-13", "colheita_fb": "2027-02-09", "plantado": true}, "t06": {"talhao": "T06", "variedade": "Cultivar E", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-15", "colheita_fb": "2027-02-01", "plantado": true}, "t24": {"talhao": "T24", "variedade": "Cultivar C", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-16", "colheita_fb": "2027-02-02", "plantado": true}, "t14": {"talhao": "T14", "variedade": "Cultivar D", "ciclo": 125, "dm": 129, "plantio_fb": "2026-10-20", "colheita_fb": "2027-02-26", "plantado": true}, "t04": {"talhao": "T04", "variedade": "Cultivar C", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-09", "colheita_fb": "2027-01-26", "plantado": true}, "t34": {"talhao": "T34", "variedade": "Cultivar K", "ciclo": 113, "dm": 117, "plantio_fb": "2026-10-12", "colheita_fb": "2027-02-06", "plantado": true}, "t12": {"talhao": "T12", "variedade": "Cultivar A", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-02", "colheita_fb": "2027-01-29", "plantado": true}, "t03": {"talhao": "T03", "variedade": "Cultivar A", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-02", "colheita_fb": "2027-01-29", "plantado": true}, "t10": {"talhao": "T10", "variedade": "Cultivar A", "ciclo": 115, "dm": 118, "plantio_fb": "2026-10-06", "colheita_fb": "2027-02-01", "plantado": false}, "t36": {"talhao": "T36", "variedade": "Cultivar N", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-13", "colheita_fb": "2027-02-09", "plantado": true}, "t21": {"talhao": "T21", "variedade": "Cultivar N", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-13", "colheita_fb": "2027-02-09", "plantado": true}, "t15": {"talhao": "T15", "variedade": "Cultivar A", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-12", "colheita_fb": "2027-02-08", "plantado": true}, "t37": {"talhao": "T37", "variedade": "Cultivar L", "ciclo": 125, "dm": 129, "plantio_fb": "2026-10-20", "colheita_fb": "2027-02-26", "plantado": true}, "t30": {"talhao": "T30", "variedade": "Cultivar D", "ciclo": 125, "dm": 128, "plantio_fb": "2026-10-08", "colheita_fb": "2027-02-13", "plantado": false}, "t23": {"talhao": "T23", "variedade": "Cultivar A", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-13", "colheita_fb": "2027-02-09", "plantado": true}, "t18": {"talhao": "T18", "variedade": "Cultivar C", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-20", "colheita_fb": "2027-02-06", "plantado": true}, "t13": {"talhao": "T13", "variedade": "Cultivar C", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-21", "colheita_fb": "2027-02-07", "plantado": true}, "t40": {"talhao": "T40", "variedade": "Cultivar J", "ciclo": 116, "dm": 120, "plantio_fb": "2026-10-09", "colheita_fb": "2027-02-06", "plantado": true}, "t19": {"talhao": "T19", "variedade": "Cultivar N", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-21", "colheita_fb": "2027-02-17", "plantado": true}, "t07": {"talhao": "T07", "variedade": "Cultivar N", "ciclo": 115, "dm": 119, "plantio_fb": "2026-10-18", "colheita_fb": "2027-02-14", "plantado": true}, "t17": {"talhao": "T17", "variedade": "Cultivar B", "ciclo": 118, "dm": 122, "plantio_fb": "2026-10-18", "colheita_fb": "2027-02-17", "plantado": true}, "t20": {"talhao": "T20", "variedade": "Cultivar D", "ciclo": 125, "dm": 128, "plantio_fb": "2026-10-10", "colheita_fb": "2027-02-15", "plantado": false}, "t01": {"talhao": "T01", "variedade": "Cultivar I", "ciclo": 113, "dm": 117, "plantio_fb": "2026-10-12", "colheita_fb": "2027-02-06", "plantado": true}, "t16": {"talhao": "T16", "variedade": "Cultivar H", "ciclo": 108, "dm": 112, "plantio_fb": "2026-10-09", "colheita_fb": "2027-01-29", "plantado": true}, "t32": {"talhao": "T32", "variedade": "Cultivar J", "ciclo": 116, "dm": 120, "plantio_fb": "2026-10-09", "colheita_fb": "2027-02-06", "plantado": true}, "t33": {"talhao": "T33", "variedade": "Cultivar J", "ciclo": 116, "dm": 120, "plantio_fb": "2026-10-11", "colheita_fb": "2027-02-08", "plantado": true}, "t11": {"talhao": "T11", "variedade": "Cultivar J", "ciclo": 116, "dm": 119, "plantio_fb": "2026-10-12", "colheita_fb": "2027-02-08", "plantado": false}, "t25": {"talhao": "T25", "variedade": "Cultivar C", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-18", "colheita_fb": "2027-02-04", "plantado": true}, "t09": {"talhao": "T09", "variedade": "Cultivar H", "ciclo": 108, "dm": 112, "plantio_fb": "2026-10-16", "colheita_fb": "2027-02-05", "plantado": true}, "t05": {"talhao": "T05", "variedade": "Cultivar B", "ciclo": 118, "dm": 122, "plantio_fb": "2026-10-06", "colheita_fb": "2027-02-05", "plantado": true}, "t22": {"talhao": "T22", "variedade": "Cultivar H", "ciclo": 108, "dm": 112, "plantio_fb": "2026-10-08", "colheita_fb": "2027-01-28", "plantado": true}, "t27": {"talhao": "T27", "variedade": "Cultivar H", "ciclo": 108, "dm": 112, "plantio_fb": "2026-10-08", "colheita_fb": "2027-01-28", "plantado": true}, "t39": {"talhao": "T39", "variedade": "Cultivar F", "ciclo": 125, "dm": 129, "plantio_fb": "2026-10-09", "colheita_fb": "2027-02-15", "plantado": true}, "t41": {"talhao": "T41", "variedade": "Cultivar G", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-14", "colheita_fb": "2027-01-31", "plantado": true}, "t35": {"talhao": "T35", "variedade": "Cultivar G", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-14", "colheita_fb": "2027-01-31", "plantado": true}, "t26": {"talhao": "T26", "variedade": "Cultivar G", "ciclo": 105, "dm": 109, "plantio_fb": "2026-10-13", "colheita_fb": "2027-01-30", "plantado": true}, "t08": {"talhao": "T08", "variedade": "Cultivar J", "ciclo": 116, "dm": 119, "plantio_fb": "2026-10-15", "colheita_fb": "2027-02-11", "plantado": false}, "t38": {"talhao": "T38", "variedade": "Cultivar J", "ciclo": 116, "dm": 120, "plantio_fb": "2026-10-14", "colheita_fb": "2027-02-11", "plantado": true}};window.CH_CFG={"n": 6, "r": 35, "i": 1, "l": "2027-02-20"};</script>
+<script>
+(function(){
+const D=window.DATA,CI=window.CICLOS||{},CFG=window.CH_CFG||{};
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const DAY=864e5,toD=s=>new Date(s+'T12:00:00'),iso=d=>d.toISOString().slice(0,10);
+const add=(s,n)=>iso(new Date(toD(s).getTime()+n*DAY));
+const fd=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'—';const fdy=s=>s?fd(s)+'/'+s.slice(2,4):'—';
+const nf=(x,d=0)=>Number(x).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const t0=new Date();const hoje=iso(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate(),12));
+const lastDia=D.plantio.reduce((a,r)=>r.dia>a?r.dia:a,'');
+const r7=D.plantio.filter(r=>r.dia>add(lastDia,-7)).reduce((a,r)=>a+r.ha,0)/7;
+// frotas de plantio: média por dia trabalhado de cada frente
+const fr={};for(const p of D.plantio){const f=fr[p.frente]||(fr[p.frente]={ha:0,dias:new Set()});f.ha+=p.ha;f.dias.add(p.dia);}
+const frs=Object.entries(fr).map(([k,v])=>({k,m:v.ha/v.dias.size,d:v.dias.size})).sort((a,b)=>b.m-a.m);
+const frMed=frs.length?frs.reduce((a,f)=>a+f.m,0)/frs.length:40;
+$('ch-fr').textContent='Frotas de plantio (média por dia trabalhado na soja): '+frs.map(f=>`frente ${f.k}: ${nf(f.m)} ha/dia (${f.d} dias)`).join(' · ')+'. Usado como padrão para o milho.';
+const inp={n:$('ch-n'),r:$('ch-r'),pn:$('ch-pn'),pr:$('ch-pr'),i:$('ch-i'),l:$('ch-l'),p:$('ch-p')};
+inp.n.value=CFG.n||6;inp.r.value=CFG.r||35;inp.pn.value=CFG.pn||frs.length||3;inp.pr.value=CFG.pr||Math.round(frMed);inp.i.value=CFG.i!=null?CFG.i:1;inp.l.value=CFG.l||'2027-02-20';inp.p.value=Math.max(10,Math.round(r7/5)*5);
+let RES=null,selDay=null,MODE='sem',selDisp=null,selGr=null;
+document.querySelectorAll('.ch-mode button').forEach(b=>b.addEventListener('click',()=>{MODE=b.dataset.m;selDay=null;render();}));
+function calc(){
+ const N=+inp.n.value||1,R=+inp.r.value||1,PN=+inp.pn.value||1,PRm=+inp.pr.value||1,I=+inp.i.value||0,L=inp.l.value,PR=+inp.p.value||1,CAP=N*R,CAPM=PN*PRm;
+ const lots=[],info={};
+ for(const t of D.talhoes){const k=norm(t.talhao),c=CI[k]||{};const dm=c.dm||((c.ciclo||115)+4);
+  info[t.talhao]={t,c,dm,lots:[],colh:[],milho:[]};
+  for(const p of D.plantio.filter(p=>norm(p.talhao)===k))info[t.talhao].lots.push({talhao:t.talhao,dia:p.dia,ha:p.ha,proj:false});}
+ const fila=D.talhoes.filter(t=>t.status!=='Concluído'&&t.area_ha-t.semeado_ha>0.5).map(t=>({t,falta:t.area_ha-t.semeado_ha,ord:(t.semeado_ha>0?'0':'1')+((CI[norm(t.talhao)]||{}).plantio_fb||'9')}));
+ fila.sort((a,b)=>a.ord<b.ord?-1:1);
+ let dia=lastDia>=hoje?add(lastDia,1):hoje,cap=PR;
+ for(const f of fila){let falta=f.falta;while(falta>0.01){const x=Math.min(falta,cap);info[f.t.talhao].lots.push({talhao:f.t.talhao,dia,ha:x,proj:true});falta-=x;cap-=x;if(cap<=0.01){dia=add(dia,1);cap=PR;}}}
+ for(const k in info){const o=info[k];for(const l of o.lots){l.mat=add(l.dia,o.dm);lots.push(l);}}
+ lots.sort((a,b)=>a.mat<b.mat?-1:a.mat>b.mat?1:0);
+ const days=[];let i=0,pool=[],mpool=[];let d=lots.length?lots[0].mat:hoje,guard=0,acC=0,acM=0;
+ while((i<lots.length||pool.length||mpool.length)&&guard++<500){
+  while(i<lots.length&&lots[i].mat<=d){pool.push({talhao:lots[i].talhao,rest:lots[i].ha});i++;}
+  const novo=lots.filter(l=>l.mat===d).reduce((a,l)=>a+l.ha,0);
+  const dispT={};pool.forEach(p=>{dispT[p.talhao]=(dispT[p.talhao]||0)+p.rest});const disp=pool.reduce((a,p)=>a+p.rest,0);
+  let c=CAP;const colh=[];
+  while(c>0.01&&pool.length){const p=pool[0];const x=Math.min(c,p.rest);p.rest-=x;c-=x;colh.push({talhao:p.talhao,ha:x});info[p.talhao].colh.push({dia:d,ha:x});mpool.push({talhao:p.talhao,rest:x,pronto:add(d,I)});if(p.rest<=0.01)pool.shift();}
+  let cm=CAPM;const mil=[];
+  for(const q of mpool){if(cm<=0.01)break;if(q.pronto>d||q.rest<=0.01)continue;const x=Math.min(cm,q.rest);q.rest-=x;cm-=x;mil.push({talhao:q.talhao,ha:x});info[q.talhao].milho.push({dia:d,ha:x});}
+  mpool=mpool.filter(q=>q.rest>0.01);
+  const hc=CAP-c,hm=CAPM-cm;acC+=hc;acM+=hm;
+  days.push({dia:d,novo,disp,dispT,ha:hc,hm,colh,mil,fila:pool.reduce((a,p)=>a+p.rest,0),esp:mpool.reduce((a,q)=>a+q.rest,0),acC,acM});
+  d=add(d,1);
+ }
+ const rows=[];
+ for(const k in info){const o=info[k];if(!o.lots.length)continue;const pl=o.lots.map(l=>l.dia).sort(),mt=o.lots.map(l=>l.mat).sort(),hd=o.colh.map(h=>h.dia).sort(),md=o.milho.map(h=>h.dia).sort();
+  const dentro=o.milho.filter(h=>h.dia<=L).reduce((a,h)=>a+h.ha,0),tot=o.milho.reduce((a,h)=>a+h.ha,0);
+  rows.push({talhao:k,o,pi:pl[0],pf:pl[pl.length-1],proj:o.lots.some(l=>l.proj),mi:mt[0],mf:mt[mt.length-1],ci:hd[0],cf:hd[hd.length-1],mii:md[0],mif:md[md.length-1],dentro,tot});}
+ rows.sort((a,b)=>a.ci<b.ci?-1:1);
+ RES={days,rows,L,CAP,CAPM,N,R,PN,PRm,info};
+}
+function render(){
+ calc();const {days,rows,L,CAP,CAPM,N,R,PN,PRm,info}=RES;
+ const totM=days.reduce((a,d)=>a+d.hm,0),dentro=days.filter(d=>d.dia<=L).reduce((a,d)=>a+d.hm,0);
+ const pico=days.reduce((a,d)=>d.fila>a.fila?d:a,{fila:0}),picoM=days.reduce((a,d)=>d.esp>a.esp?d:a,{esp:0});
+ const lastC=[...days].reverse().find(d=>d.ha>0.01),lastM=[...days].reverse().find(d=>d.hm>0.01),firstM=days.find(d=>d.hm>0.01);
+ const k=[['Colheita',fdy(days[0]&&days[0].dia)+' a '+fdy(lastC&&lastC.dia)],['Plantio do milho',fdy(firstM&&firstM.dia)+' a '+fdy(lastM&&lastM.dia)],['Colheitadeiras',nf(CAP)+' ha/dia ('+N+'×'+R+')'],['Plantadeiras',nf(CAPM)+' ha/dia ('+PN+'×'+PRm+')'],['Milho na janela',nf(dentro)+' ha ('+nf(totM?dentro/totM*100:0)+'%)'],['Milho fora da janela',nf(totM-dentro)+' ha'],['Pico esperando colheita',nf(pico.fila)+' ha'+(pico.dia?' em '+fd(pico.dia):'')],['Pico esperando plantadeira',nf(picoM.esp)+' ha'+(picoM.dia?' em '+fd(picoM.dia):'')]];
+ $('ch-kpi').innerHTML=k.map(([a,b])=>`<div class="sb-card sb-kpi"><div class="lb">${a}</div><div class="v" style="font-size:1.2rem">${b}</div></div>`).join('');
+ let ser=days.map((d,j)=>({ini:d.dia,fim:d.dia,lab:fd(d.dia),ha:d.ha,hm:d.hm,hmF:d.dia>L?d.hm:0,fila:d.fila,esp:d.esp,acC:d.acC,acM:d.acM,idx:[j]}));
+ if(MODE==='sem'){const g={};days.forEach((d,j)=>{const wd=(toD(d.dia).getDay()+6)%7,k=add(d.dia,-wd);const o=g[k]||(g[k]={ini:k,fim:add(k,6),lab:fd(k),ha:0,hm:0,hmF:0,fila:0,esp:0,acC:0,acM:0,idx:[]});o.ha+=d.ha;o.hm+=d.hm;if(d.dia>L)o.hmF+=d.hm;o.fila=Math.max(o.fila,d.fila);o.esp=Math.max(o.esp,d.esp);o.acC=d.acC;o.acM=d.acM;o.idx.push(j);});ser=Object.values(g).sort((a,b)=>a.ini<b.ini?-1:1);}
+ const draw1=(id,cfg)=>{const box=$(id);const CW=Math.max(300,box.clientWidth||600);const n=ser.length||1,W=MODE==='sem'?CW:Math.max(CW,n*(id==='ch-g1'?40:30)+50),H=230,m={t:22,r:10,b:30,l:44},bw=(W-m.l-m.r)/n;
+  const vals=ser.flatMap(cfg.vals);const mx=Math.max(...vals,1)*1.15;const y=v=>H-m.b-(v/mx)*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block">`;
+  for(let g=0;g<=3;g++){const v=mx/3*g;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--cds-chart-grid)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--color-fg-muted)">${nf(v)}</text>`;}
+  const jl=ser.findIndex(d=>d.fim>L);if(jl>=0){const x=m.l+jl*bw+(MODE==='sem'?bw*Math.max(0,(toD(L)-toD(ser[jl].ini))/DAY+1)/7:0);s+=`<rect x="${x}" y="${m.t}" width="${W-m.r-x}" height="${H-m.t-m.b}" fill="#d64545" opacity=".06"/><line x1="${x}" x2="${x}" y1="${m.t}" y2="${H-m.b}" stroke="#d64545" stroke-dasharray="5 4"/><text x="${x-4}" y="${m.t-7}" text-anchor="end" font-size="12" fill="#d64545">fim da janela ${fd(L)} ▸</text>`;}
+  ser.forEach((d,j)=>{const x=m.l+j*bw;s+=`<rect data-j="${j}" x="${x}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="${selDay===j?'var(--cds-chart-grid)':'transparent'}" style="cursor:pointer"/><text x="${x+bw/2}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--color-fg-muted)">${(MODE==='dia'&&n>20&&j%2)?'':d.lab}</text>`;});
+  s+=cfg.marks(ser,{x:j=>m.l+j*bw,bw,y});s+='</svg>';
+  box.innerHTML=`<div style="overflow-x:auto;-webkit-overflow-scrolling:touch">${s}</div>`;
+  box.querySelectorAll('[data-j]').forEach(e=>e.addEventListener('click',()=>{selDay=+e.dataset.j;render();}));};
+ const lbl=(x,yv,v,c)=>MODE==='sem'&&v>0.5?`<text x="${x}" y="${yv-5}" text-anchor="middle" font-size="12" font-weight="600" fill="${c}">${nf(v)}</text>`:'';
+ const bars=(f,col,lc)=>(S,g)=>S.map((d,j)=>{const v=f(d),w=g.bw*.6,x=g.x(j)+g.bw*.2;return `<rect data-j="${j}" x="${x}" y="${g.y(v)}" width="${w}" height="${g.y(0)-g.y(v)}" rx="3" fill="${typeof col==='function'?col(d):col}" style="cursor:pointer"/>`+lbl(x+w/2,g.y(v),v,lc)}).join('');
+ draw1('ch-g1',{vals:d=>[d.ha,d.hm],marks:(S,g)=>S.map((d,j)=>{const w=g.bw*.36,x1=g.x(j)+g.bw*.1,x2=g.x(j)+g.bw*.54,hin=d.hm-d.hmF;
+   return `<rect data-j="${j}" x="${x1}" y="${g.y(d.ha)}" width="${w}" height="${g.y(0)-g.y(d.ha)}" rx="2" fill="#c9a227" style="cursor:pointer"/>`+lbl(x1+w/2,g.y(d.ha),d.ha,'#7a6210')
+   +`<rect data-j="${j}" x="${x2}" y="${g.y(hin)}" width="${w}" height="${g.y(0)-g.y(hin)}" rx="2" fill="#1F9D3A" style="cursor:pointer"/><rect data-j="${j}" x="${x2}" y="${g.y(d.hm)}" width="${w}" height="${g.y(hin)-g.y(d.hm)}" rx="2" fill="#d64545" style="cursor:pointer"/>`+lbl(x2+w/2,g.y(d.hm),d.hm,d.hmF>0?'#a12f2f':'#14692a')}).join('')});
+ const line=(f,c)=>(S,g)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${S.map((d,j)=>(g.x(j)+g.bw/2)+','+g.y(f(d))).join(' ')}"/>`+S.map((d,j)=>`<circle cx="${g.x(j)+g.bw/2}" cy="${g.y(f(d))}" r="${MODE==='sem'?4:2.5}" fill="${c}"/>`).join('');
+ {const box=$('ch-gd');const CW=Math.max(300,box.clientWidth||600);const DD=days.filter(d=>d.disp>0.01||d.ha>0.01);const n=DD.length||1;
+  const W=Math.max(CW,n*30+56),H=260,m={t:24,r:12,b:30,l:46},bw=(W-m.l-m.r)/n;const mx=Math.max(CAP,...DD.map(d=>d.disp),1)*1.12;const y=v=>H-m.b-(v/mx)*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block">`;
+  for(let g=0;g<=4;g++){const v=mx/4*g;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--cds-chart-grid)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--color-fg-muted)">${nf(v)}</text>`;}
+  DD.forEach((d,j)=>{const x=m.l+j*bw,w=bw*.7,xb=x+bw*.15,a=Math.min(d.disp,CAP),sel=selDisp===d.dia;
+   s+=`<g data-d="${d.dia}" style="cursor:pointer"><rect x="${x}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="${sel?'var(--cds-chart-grid)':'transparent'}"/>`;
+   s+=`<rect x="${xb}" y="${y(a)}" width="${w}" height="${y(0)-y(a)}" rx="2" fill="#1F9D3A"/>`;
+   if(d.disp>CAP)s+=`<rect x="${xb}" y="${y(d.disp)}" width="${w}" height="${y(CAP)-y(d.disp)}" rx="2" fill="#F2C200"/>`;
+   if(n<=45&&bw>=24)s+=`<text x="${xb+w/2}" y="${y(d.disp)-4}" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">${nf(d.disp)}</text>`;
+   s+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">${(j%2&&n>20)?'':fd(d.dia)}</text></g>`;});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(CAP)}" y2="${y(CAP)}" stroke="#d64545" stroke-width="2" stroke-dasharray="6 4"/><text x="${m.l}" y="${m.t-8}" font-size="12" font-weight="600" fill="#d64545">- - - capacidade da frota: ${nf(CAP)} ha/dia (${N} colheitadeiras)</text>`;
+  s+='</svg>';box.innerHTML=`<div style="overflow-x:auto;-webkit-overflow-scrolling:touch">${s}</div>`;
+  box.querySelectorAll('g[data-d]').forEach(g=>g.addEventListener('click',()=>{selDisp=g.dataset.d;render();}));
+  const sd=DD.find(d=>d.dia===selDisp);const out=$('ch-gd-det');
+  if(!sd){out.innerHTML='<p class="sb-note">Toque numa data para ver os talhões disponíveis para colher.</p>';}else{
+   const ts=Object.entries(sd.dispT).filter(([,h])=>h>0.01).sort((a,b)=>b[1]-a[1]);const ct=sd.colh.reduce((o,c)=>(o[c.talhao]=(o[c.talhao]||0)+c.ha,o),{});
+   const dias=sd.disp/CAP;
+   out.innerHTML=`<div class="sb-sum"><span><b>${fdy(sd.dia)}</b></span><span>Disponível: ${nf(sd.disp)} ha</span><span>Frota colhe: ${nf(sd.ha)} ha</span><span>${sd.disp>CAP?'Sobra para os próximos dias: '+nf(sd.disp-sd.ha)+' ha (≈ '+nf(dias,1)+' dias de colheita)':'Frota com folga de '+nf(CAP-sd.ha)+' ha'}</span></div>`+
+   `<div class="sb-tw"><table><thead><tr><th>Talhão</th><th>Variedade</th><th class="n">Disponível (ha)</th><th class="n">Colhe no dia (ha)</th><th class="n">Fica para depois (ha)</th></tr></thead><tbody>`+
+   ts.map(([t,h])=>{const c=ct[t]||0;const ci=(info[t]||{}).c||{};return `<tr><td>${t}</td><td>${ci.variedade||'—'}</td><td class="n">${nf(h,1)}</td><td class="n">${nf(c,1)}</td><td class="n">${nf(Math.max(0,h-c),1)}</td></tr>`}).join('')+`</tbody></table></div>`;}}
+ {const box=$('ch-gr');const CW=Math.max(300,box.clientWidth||600);let am=0,ac=0;const P=days.map(d=>{am+=d.novo;ac+=d.ha;return {dia:d.dia,am,ac,ha:d.ha,fila:d.fila}});
+  const T=ac||1;const n=P.length||1;const W=Math.max(CW,n*16+70),H=280,m={t:26,r:16,b:30,l:52},bw=(W-m.l-m.r)/n;const mx=Math.max(am,ac,1)*1.06;const y=v=>H-m.b-(v/mx)*(H-m.t-m.b);const X=j=>m.l+j*bw+bw/2;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block">`;
+  for(let g=0;g<=4;g++){const v=mx/4*g;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--cds-chart-grid)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--color-fg-muted)">${nf(v)}</text>`;}
+  const area=(f,c,o)=>`<path d="M${X(0)},${y(0)} `+P.map((p,j)=>`L${X(j)},${y(f(p))}`).join(' ')+` L${X(n-1)},${y(0)} Z" fill="${c}" opacity="${o}"/>`;
+  s+=area(p=>p.am,'#F2C200',.25)+area(p=>p.ac,'#1F9D3A',.25);
+  const pl=(f,c,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="3" ${dash?'stroke-dasharray="6 4"':''} points="${P.map((p,j)=>X(j)+','+y(f(p))).join(' ')}"/>`;
+  s+=pl(p=>p.am,'#d9a400',true)+pl(p=>p.ac,'#1F9D3A');
+  const marks=[.25,.5,.75,1].map(q=>{const j=P.findIndex(p=>p.ac>=T*q-0.5);return {q,j,p:P[j]}}).filter(o=>o.j>=0);
+  marks.forEach(o=>{const x=X(o.j),yy=y(o.p.ac);s+=`<line x1="${x}" x2="${x}" y1="${yy}" y2="${y(0)}" stroke="#1F9D3A" stroke-dasharray="2 3"/><circle cx="${x}" cy="${yy}" r="5" fill="#1F9D3A" stroke="#fff" stroke-width="2"/><text x="${x}" y="${yy-10}" text-anchor="${o.q===1?'end':'middle'}" font-size="12" font-weight="700" fill="#14692a">${o.q*100}% · ${fd(o.p.dia)}</text>`;});
+  P.forEach((p,j)=>{s+=`<rect data-k="${j}" x="${m.l+j*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="${selGr===j?'rgba(0,0,0,.06)':'transparent'}" style="cursor:pointer"/>`;if(j%Math.max(1,Math.ceil(n/Math.max(1,Math.floor(W/52))))===0)s+=`<text x="${X(j)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">${fd(p.dia)}</text>`;});
+  s+='</svg>';box.innerHTML=`<div style="overflow-x:auto;-webkit-overflow-scrolling:touch">${s}</div>`;
+  box.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('click',()=>{selGr=+e.dataset.k;render();}));
+  const Pl=[...P].reverse().find(p=>p.ha>0.5)||P[n-1];const dur=Math.round((toD(Pl.dia)-toD(P[0].dia))/DAY)+1;const worked=P.filter(p=>p.ha>0.5).length;
+  $('ch-gr-s').innerHTML=`<span>Início: <b>${fdy(P[0].dia)}</b></span><span>Fim: <b>${fdy(Pl.dia)}</b></span><span>${dur} dias corridos · ${worked} dias com colheita</span><span>Média: ${nf(T/Math.max(1,worked))} ha/dia (capacidade ${nf(CAP)} ha/dia · ${N} colheitadeiras × ${R} ha)</span>`;
+  const sp=selGr!=null?P[selGr]:null;$('ch-gr-d').innerHTML=sp?`<span><b>${fdy(sp.dia)}</b></span><span>Colhido no dia: ${nf(sp.ha)} ha</span><span>Colhido acumulado: ${nf(sp.ac)} ha (${nf(sp.ac/T*100)}%)</span><span>Já maduro: ${nf(sp.am)} ha</span><span>Esperando colheitadeira: ${nf(sp.fila)} ha</span>`+(()=>{const dd=days[selGr];const ct=dd.colh.reduce((o,c)=>(o[c.talhao]=(o[c.talhao]||0)+c.ha,o),{});const all=Object.keys({...dd.dispT,...ct});
+   if(!all.length)return '<p class="sb-note" style="width:100%">Nenhum talhão maduro neste dia.</p>';
+   const rowsT=all.map(t=>({t,disp:dd.dispT[t]||0,c:ct[t]||0})).sort((a,b)=>b.c-a.c||b.disp-a.disp);
+   return `<div class="sb-tw" style="width:100%"><table><thead><tr><th>Talhão</th><th>Variedade</th><th class="n">Disponível (ha)</th><th class="n">Colhido no dia (ha)</th><th class="n">Fica esperando (ha)</th></tr></thead><tbody>`+rowsT.map(r=>`<tr><td>${r.t}</td><td>${((info[r.t]||{}).c||{}).variedade||'—'}</td><td class="n">${nf(r.disp,1)}</td><td class="n">${nf(r.c,1)}</td><td class="n">${nf(Math.max(0,r.disp-r.c),1)}</td></tr>`).join('')+`</tbody></table></div>`})():'';}
+ draw1('ch-g3',{vals:d=>[d.acC,d.acM],marks:(S,g)=>line(d=>d.acC,'#c9a227')(S,g)+line(d=>d.acM,'#1F9D3A')(S,g)});
+ draw1('ch-g4',{vals:d=>[d.fila,d.esp],marks:(S,g)=>line(d=>d.fila,'#e08a00')(S,g)+line(d=>d.esp,'#2f6fb5')(S,g)});
+ document.querySelectorAll('.ch-mode button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===MODE)));
+ const sumT=a=>Object.entries(a.reduce((o,c)=>(o[c.talhao]=(o[c.talhao]||0)+c.ha,o),{})).map(([t,h])=>t+' '+nf(h)+' ha').join(', ')||'—';
+ const sel=selDay!=null?ser[selDay]:null;const dd=sel?{dia:sel.ini,fim:sel.fim,ha:sel.ha,hm:sel.hm,fila:sel.fila,esp:sel.esp,colh:sel.idx.flatMap(i=>days[i].colh),mil:sel.idx.flatMap(i=>days[i].mil)}:null;
+ $('ch-day').innerHTML=dd?`<span><b>${MODE==='sem'?'Semana '+fd(dd.dia)+' a '+fd(dd.fim):fdy(dd.dia)}</b></span><span>Colheita: ${nf(dd.ha)} ha (${sumT(dd.colh)})</span><span>Milho: ${nf(dd.hm)} ha${dd.fim>L&&dd.hm>0?' – parte fora da janela':''} (${sumT(dd.mil)})</span><span>Esperando colheita: ${nf(dd.fila)} ha · esperando plantadeira: ${nf(dd.esp)} ha</span>`:'';
+ const dt=document.querySelector('#ch-dt tbody');
+ dt.innerHTML=days.map((d,j)=>`<tr data-j="${j}"${MODE==='dia'&&selDay===j?' class="sel"':''}><td>${fd(d.dia)}</td><td class="n">${nf(d.ha)}</td><td class="n">${nf(d.ha/CAP*100)}%</td><td class="n"${d.dia>L&&d.hm>0?' style="color:#d64545"':''}>${nf(d.hm)}</td><td class="n">${nf(d.hm/CAPM*100)}%</td><td class="n">${nf(d.acC)}</td><td class="n">${nf(d.acM)}</td><td class="n">${nf(d.fila)}</td><td class="n">${nf(d.esp)}</td></tr>`).join('');
+ dt.querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>{MODE='dia';selDay=+tr.dataset.j;render();$('ch-chart').scrollIntoView({behavior:'smooth',block:'nearest'});}));
+ const rg=(a,b)=>!a?'—':a===b?fd(a):fd(a)+' a '+fd(b);
+ const row=r=>{const p=r.tot?r.dentro/r.tot:1;const st=p>=.999?'<span class="sb-pill ok">Na janela</span>':p<=.001?'<span class="sb-pill bad">Fora</span>':`<span class="sb-pill warn">${nf(p*100)}% na janela</span>`;
+  return `<tr data-t="${r.talhao}"><td>${r.talhao}</td><td>${r.o.c.variedade||r.o.t.variedade||'—'}</td><td class="n">${r.o.c.ciclo||'—'} d</td><td class="n">${nf(r.o.t.area_ha)}</td><td>${rg(r.pi,r.pf)}${r.proj?' *':''}</td><td>${rg(r.mi,r.mf)}</td><td>${rg(r.ci,r.cf)}</td><td>${rg(r.mii,r.mif)}</td><td>${st}</td></tr>`};
+ const ins=rows.filter(r=>r.tot-r.dentro<=0.5),outs=rows.filter(r=>r.tot-r.dentro>0.5).sort((a,b)=>(b.mif||'')<(a.mif||'')?-1:1);
+ document.querySelector('#ch-tb-in tbody').innerHTML=ins.map(row).join('')||'<tr><td colspan="9">Nenhum talhão</td></tr>';
+ document.querySelector('#ch-tb-out tbody').innerHTML=outs.map(row).join('')||'<tr><td colspan="9">Nenhum talhão fora da janela 🎉</td></tr>';
+ {const box=$('ch-gin');const CW=Math.max(300,box.clientWidth||600);const R=ins.filter(r=>r.ci).sort((a,b)=>a.ci<b.ci?-1:a.ci>b.ci?1:0);
+  if(!R.length){box.innerHTML='';}else{
+  const LW=88,RW=58,rh=26,top=24,H=top+R.length*rh+8,W=CW;const d0=R.reduce((a,r)=>r.ci<a?r.ci:a,R[0].ci),d1=L;
+  const span=Math.max(1,(toD(d1)-toD(d0))/DAY+1);const X=s=>LW+((toD(s)-toD(d0))/DAY)/span*(W-LW-RW);const dw=(W-LW-RW)/span;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  for(let k=0;k<span;k+=7){const dd=add(d0,k);s+=`<line x1="${X(dd)}" x2="${X(dd)}" y1="${top-4}" y2="${H-6}" stroke="var(--cds-chart-grid)"/><text x="${X(dd)}" y="${top-10}" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">${fd(dd)}</text>`;}
+  const xl=X(L)+dw;s+=`<line x1="${xl}" x2="${xl}" y1="${top-4}" y2="${H-6}" stroke="#d64545" stroke-dasharray="5 4"/><text x="${xl}" y="${top-10}" text-anchor="end" font-size="11" fill="#d64545">janela ${fd(L)}</text>`;
+  R.forEach((r,i)=>{const y=top+i*rh,cy=y+rh/2;const fol=Math.round((toD(L)-toD(r.mif))/DAY);
+   s+=`<g data-t="${r.talhao}" style="cursor:pointer"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="${i%2?'transparent':'var(--cds-chart-grid)'}" opacity=".5"/>`;
+   s+=`<text x="${LW-8}" y="${cy+4}" text-anchor="end" font-size="12" fill="var(--color-fg)">${r.talhao}</text>`;
+   s+=`<rect x="${X(r.ci)}" y="${cy-8}" width="${Math.max(3,X(r.cf)-X(r.ci)+dw)}" height="7" rx="2" fill="#c9a227"/>`;
+   s+=`<rect x="${X(r.mii)}" y="${cy+1}" width="${Math.max(3,X(r.mif)-X(r.mii)+dw)}" height="7" rx="2" fill="#1F9D3A"/>`;
+   s+=`<text x="${W-4}" y="${cy+4}" text-anchor="end" font-size="12" font-weight="600" fill="${fol<=3?'#a8740a':'#2f7d32'}">${fol} d</text></g>`;});
+  s+='</svg>';box.innerHTML=s;
+  box.querySelectorAll('g[data-t]').forEach(g=>g.addEventListener('click',()=>{const tr=document.querySelector(`#ch-tb-in tbody tr[data-t="${CSS.escape(g.dataset.t)}"]`);if(tr){tr.click();tr.scrollIntoView({behavior:'smooth',block:'nearest'});}}));}}
+ const sa=a=>a.reduce((s,r)=>s+r.o.t.area_ha,0);
+ $('ch-in-s').innerHTML=`<span><b>${ins.length}</b> talhões</span><span>${nf(sa(ins))} ha</span><span>Milho até ${fdy(L)}</span>`;
+ $('ch-out-s').innerHTML=`<span><b>${outs.length}</b> talhões</span><span>${nf(sa(outs))} ha de área</span><span>${nf(outs.reduce((s,r)=>s+r.tot-r.dentro,0))} ha de milho fora da janela</span>`+(outs.length?`<span>Último milho em ${fdy(outs.reduce((a,r)=>r.mif>a?r.mif:a,''))}</span>`:'');
+ document.querySelectorAll('.ch-tt tbody tr[data-t]').forEach(tr=>tr.addEventListener('click',()=>{const r=rows.find(x=>x.talhao===tr.dataset.t);document.querySelectorAll('.ch-tt tbody tr').forEach(x=>x.classList.toggle('sel',x===tr));
+  const e1=r.ci&&r.mi?Math.max(0,Math.round((toD(r.ci)-toD(r.mi))/DAY)):0,e2=r.mii&&r.ci?Math.max(0,Math.round((toD(r.mii)-toD(r.ci))/DAY)):0;
+  const det=$('ch-det');tr.closest('.sb-card').appendChild(det);
+  det.innerHTML=`<span><b>${r.talhao}</b> · ${r.o.c.variedade||'—'} · ciclo ${r.o.c.ciclo||'—'} dias</span><span>Plantio soja ${fdy(r.pi)} a ${fdy(r.pf)}${r.proj?' (parte projetada)':''}</span><span>Ponto de colheita ${fdy(r.mi)} a ${fdy(r.mf)}</span><span>Colheita ${fdy(r.ci)} a ${fdy(r.cf)}${e1?' · espera '+e1+' dia(s) por colheitadeira':''}</span><span>Milho ${fdy(r.mii)} a ${fdy(r.mif)}${e2?' · começa '+e2+' dia(s) após a colheita':''} · ${nf(r.dentro)} de ${nf(r.tot)} ha na janela</span>`;det.style.marginTop='10px';closers();}));
+ closers();
+}
+function addClose(id,fn){const el=$(id);if(!el||!el.innerHTML.trim()||el.querySelector('.ch-x'))return;const b=document.createElement('button');b.type='button';b.className='sb-clear ch-x';b.textContent='Fechar ✕';b.style.cssText='margin-left:auto;font-weight:600';b.addEventListener('click',e=>{e.stopPropagation();fn();});
+ const wrap=document.createElement('div');wrap.style.cssText='display:flex;justify-content:flex-end;width:100%;margin-bottom:4px';wrap.appendChild(b);el.prepend(wrap);}
+function closers(){
+ if(selDisp)addClose('ch-gd-det',()=>{selDisp=null;render();});
+ if(selGr!=null)addClose('ch-gr-d',()=>{selGr=null;render();});
+ if(selDay!=null)addClose('ch-day',()=>{selDay=null;render();});
+ const det=$('ch-det');if(det&&det.innerHTML.trim()&&!det.querySelector('.ch-x'))addClose('ch-det',()=>{det.innerHTML='';document.querySelectorAll('.ch-tt tbody tr.sel').forEach(x=>x.classList.remove('sel'));});
+}
+Object.values(inp).forEach(e=>e.addEventListener('change',()=>{selDay=null;render();}));
+window.__drawColheita=render;
+if(location.hash==='#colheita'&&window.__show)window.__show('colheita');
+})();
+</script>
+
+<a href="index.html" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#1F3D2E;color:#C79A2E;border:1px solid #C79A2E;border-radius:999px;padding:6px 12px;font:600 12px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">‹ Painéis</a><div style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#C79A2E;color:#1F3D2E;border-radius:999px;padding:5px 10px;font:700 10.5px system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 2px 8px rgba(0,0,0,.2)">DADOS FICTÍCIOS</div><div style="max-width:760px;margin:18px auto 70px;padding:16px;background:#1F3D2E;color:#F7F3EC;border-radius:12px;font-family:system-ui,sans-serif"><div style="font-family:Georgia,serif;font-size:18px">Quer um painel assim na sua fazenda?</div><p style="margin:6px 0 10px;font-size:13px;opacity:.9;line-height:1.4">Este é um modelo com dados fictícios. Eu monto o seu com os dados reais da sua operação.</p><a target="_blank" rel="noopener" href="https://wa.me/5564999827669?text=Ol%C3%A1%2C%20Daniela%21%20Vi%20o%20modelo%20%22Acompanhamento%20de%20Semeadura%22%20no%20seu%20site%20e%20quero%20saber%20mais." style="display:inline-block;background:#C79A2E;color:#1F3D2E;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:14px">Falar no WhatsApp</a></div></body></html>

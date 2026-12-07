@@ -1,0 +1,674 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Talhões da Fazenda Modelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --ground:#F5F3EC; --surface:#FFFFFF; --ink:#1B2620; --ink-2:#55605A; --muted:#7F8780;
+  --hair:#E3DFD3; --axis:#C8C3B4; --zone-1:#F1EEE6; --zone-2:#E6E1D4; --zone-3:#D6D0C0;
+  --band:#1F3D2E; --band-ink:#F4F0E6; --band-ink-2:#BCC9BF; --band-hair:rgba(244,240,230,.16);
+  --gold:#C79A2E; --gold-ink:#86661A;
+  --s-green:#1E7148; --s-att:#E0874F; --att-wash:rgba(224,135,79,.16); --att-ink:#9A4A1F;
+  --hover:rgba(30,113,72,.06);
+  --serif:"Georgia Pro", Georgia, "Times New Roman", serif;
+  --sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#0D1611; --surface:#13201A; --ink:#ECEFE9; --ink-2:#AAB5AD; --muted:#7C877F;
+    --hair:#22332A; --axis:#334539; --zone-1:#1A2A21; --zone-2:#223429; --zone-3:#2D4234;
+    --band:#15291F; --band-ink:#F1EEE4; --band-ink-2:#9DB0A3; --band-hair:rgba(241,238,228,.12);
+    --gold:#D6AE4C; --gold-ink:#D6AE4C;
+    --s-green:#35A066; --s-att:#DB6F35; --att-wash:rgba(219,111,53,.20); --att-ink:#F0A77C;
+    --hover:rgba(53,160,102,.10);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#0D1611; --surface:#13201A; --ink:#ECEFE9; --ink-2:#AAB5AD; --muted:#7C877F;
+  --hair:#22332A; --axis:#334539; --zone-1:#1A2A21; --zone-2:#223429; --zone-3:#2D4234;
+  --band:#15291F; --band-ink:#F1EEE4; --band-ink-2:#9DB0A3; --band-hair:rgba(241,238,228,.12);
+  --gold:#D6AE4C; --gold-ink:#D6AE4C;
+  --s-green:#35A066; --s-att:#DB6F35; --att-wash:rgba(219,111,53,.20); --att-ink:#F0A77C;
+  --hover:rgba(53,160,102,.10);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
+@media (max-width:560px){.wrap{padding-inline:16px}}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header band */
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{padding-block:40px 32px;display:grid;gap:28px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.band h1{font-size:clamp(34px,5vw,48px);line-height:1.08;letter-spacing:-.01em}
+.band .lede{color:var(--band-ink-2);max-width:62ch;margin-top:10px;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--band-ink-2)}
+.meta b{color:var(--band-ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--band-hair)}
+.kpi{padding:18px 20px 4px 0;display:grid;gap:2px;align-content:start}
+.kpi + .kpi{padding-left:20px;border-left:1px solid var(--band-hair)}
+.kpi .k-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--band-ink-2);font-weight:500}
+.kpi .k-val{font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.kpi .k-val small{font-size:14px;font-weight:500;color:var(--band-ink-2);margin-left:4px}
+.kpi .k-sub{font-size:13px;color:var(--band-ink-2)}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(3){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--band-hair)}}
+@media (max-width:440px){.kpis{grid-template-columns:1fr}.kpi,.kpi + .kpi{padding-left:0;border-left:0}.kpi + .kpi{border-top:1px solid var(--band-hair)}}
+
+/* Sections */
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-block:40px 64px}
+main > section{min-width:0}
+.sec-head{display:grid;gap:6px;margin-bottom:20px;max-width:760px}
+.sec-head .eyebrow{color:var(--gold-ink)}
+.sec-head h2{font-size:28px;line-height:1.2}
+.sec-head p{color:var(--ink-2)}
+.panel{background:var(--surface);border:1px solid var(--hair);border-radius:10px}
+
+/* Correlation readout */
+.corr{display:grid;grid-template-columns:repeat(3,1fr)}
+.corr > div{padding:22px 24px 24px;display:grid;gap:10px;align-content:start}
+.corr > div + div{border-left:1px solid var(--hair)}
+@media (max-width:900px){.corr{grid-template-columns:1fr}.corr > div + div{border-left:0;border-top:1px solid var(--hair)}}
+.c-pair{font-size:13px;font-weight:600;color:var(--ink-2)}
+.c-r{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.c-r .r{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.c-r .r i{font-family:var(--serif);font-weight:400;font-size:28px;margin-right:4px;color:var(--ink-2)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--axis);color:var(--ink-2);white-space:nowrap}
+.chip.strong{border-color:var(--s-green);color:var(--ink)}
+.chip.strong::before,.chip.mid::before,.chip.none::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--s-green)}
+.chip.mid::before{background:linear-gradient(90deg,var(--s-green) 50%,transparent 50%);box-shadow:inset 0 0 0 1px var(--s-green)}
+.chip.none::before{background:transparent;box-shadow:inset 0 0 0 1px var(--muted)}
+.c-text{font-size:14px;color:var(--ink-2)}
+.c-text b{color:var(--ink);font-weight:600}
+.meter{width:100%;height:auto;max-width:360px;display:block}
+.meter .z1{fill:var(--zone-1)} .meter .z2{fill:var(--zone-2)} .meter .z3{fill:var(--zone-3)}
+.meter .m-dot{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+.meter .m-zero{stroke:var(--muted);stroke-width:1}
+.meter text{font-size:11px;fill:var(--muted);font-family:var(--sans)}
+
+/* Layout grids */
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.split.wide{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+@media (max-width:900px){.split,.split.wide{grid-template-columns:1fr}}
+.panel-pad{padding:20px 20px 16px}
+.p-title{font-size:15px;font-weight:600;margin-bottom:2px}
+.p-sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+.stack{display:grid;gap:20px}
+
+/* Legends */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin-bottom:10px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:12px;height:12px;border-radius:3px;background:var(--s-green);display:inline-block}
+.sw.att{background:var(--s-att)}
+.sw.dot{border-radius:50%}
+.sw.dia{border-radius:1px;transform:rotate(45deg) scale(.82)}
+.sw.line{width:18px;height:2px;border-radius:1px;background:var(--gold)}
+.sw.size{background:transparent;border:1.5px solid var(--muted);border-radius:50%;width:8px;height:8px;box-shadow:10px 0 0 -0.5px transparent}
+
+/* Charts */
+.chart{width:100%;position:relative}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--sans)}
+.grid{stroke:var(--hair);stroke-width:1}
+.axis{stroke:var(--axis);stroke-width:1}
+.tick{font-size:11px;fill:var(--muted)}
+.ax-title{font-size:11.5px;fill:var(--ink-2);font-weight:500}
+.lbl{font-size:12px;fill:var(--ink-2)}
+.val{font-size:11px;fill:var(--ink-2);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.bar{fill:var(--s-green)} .bar.att{fill:var(--s-att)}
+.col{fill:var(--s-green)}
+.hit{fill:transparent}
+.mark .hit{cursor:default}
+.ref{stroke:var(--gold);stroke-width:1.5}
+.ref-lbl{font-size:11px;fill:var(--gold-ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.fit{stroke:var(--gold);stroke-width:2;fill:none;stroke-linecap:round}
+.pt{fill:var(--s-green);stroke:var(--surface);stroke-width:2}
+.pt.att{fill:var(--s-att)}
+.pt-lbl{font-size:11px;fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.q-lbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;fill:var(--muted);font-weight:600}
+.q-lbl.att{fill:var(--att-ink)}
+.q-zone{fill:var(--att-wash)}
+.focusing .mark{transition:opacity .12s}
+.focusing .mark:not(.on){opacity:.22}
+.mark.on .pt{stroke:var(--ink);stroke-width:2}
+@media (prefers-reduced-motion:reduce){.focusing .mark{transition:none}}
+
+/* Lists */
+.ranks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ranks h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.ranks ol{list-style:none;margin:0;padding:0;display:grid}
+.ranks li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.ranks li span:last-child{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+@media (max-width:420px){.ranks{grid-template-columns:1fr}}
+.note{font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--hair);padding-top:12px;margin-top:4px}
+.note b{color:var(--ink)}
+
+/* Quadrant table */
+.qt{width:100%;border-collapse:collapse;font-size:13.5px}
+.qt th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:right;padding:0 0 8px 8px}
+.qt th:first-child{text-align:left;padding-left:0}
+.qt td{padding:9px 0 9px 8px;border-top:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+.qt td:first-child{text-align:left;padding-left:0;font-variant-numeric:normal}
+.qt .qn{font-weight:600;color:var(--ink);display:block}
+.qt .qd{font-size:12px;color:var(--muted);display:block}
+.qt tr.att .qn{color:var(--att-ink)}
+.callout{background:var(--att-wash);border-radius:8px;padding:14px 16px;font-size:14px;color:var(--ink)}
+.callout b{font-weight:600}
+.aside-text{display:grid;gap:12px;font-size:14px;color:var(--ink-2)}
+.aside-text b{color:var(--ink);font-weight:600}
+.big{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1.1}
+
+/* Segmented toggle */
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;padding:2px;gap:2px;background:var(--ground)}
+.seg button{font:inherit;font-size:13px;font-weight:500;color:var(--ink-2);background:transparent;border:0;border-radius:6px;padding:5px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--hair)}
+.seg button:focus-visible,.th-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+
+/* Data table */
+.tbl-wrap{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:13.5px;min-width:900px}
+table.data th{position:sticky;top:0;background:var(--surface);text-align:right;padding:0;border-bottom:1px solid var(--axis);white-space:nowrap}
+table.data th:first-child,table.data th:nth-child(2){text-align:left}
+.th-btn{font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:none;border:0;padding:12px 10px;cursor:pointer;width:100%;text-align:inherit;white-space:nowrap}
+.th-btn[aria-sort]{color:var(--ink)}
+.th-btn .arr{display:inline-block;width:10px;margin-left:3px}
+table.data td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data td:first-child{text-align:left;font-weight:600}
+table.data td:nth-child(2){text-align:left}
+table.data tr.mark:hover td,table.data tr.mark.on td{background:var(--hover)}
+table.data tfoot td{font-weight:600;border-top:1px solid var(--axis);border-bottom:0;color:var(--ink)}
+.qchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)}
+.qchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--s-green)}
+.qchip.att{color:var(--att-ink);font-weight:600}
+.qchip.att::before{background:var(--s-att);border-radius:1px;transform:rotate(45deg) scale(.85)}
+
+/* Notes + footer */
+.notes{display:grid;gap:10px;font-size:13.5px;color:var(--ink-2);max-width:78ch;padding-left:18px;margin:0}
+.notes b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--hair)}
+footer .wrap{padding-block:20px 28px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* Tooltip */
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:8px;box-shadow:0 6px 24px rgba(15,30,20,.16);padding:10px 12px;font-size:12.5px;min-width:210px}
+#tip .t-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+#tip .t-h b{font-size:14px}
+#tip dl{display:grid;grid-template-columns:auto auto;gap:3px 14px;margin:0}
+#tip dt{color:var(--muted)}
+#tip dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div style="display:grid;gap:8px">
+      <div class="eyebrow">Panorama de talhões · Soja safra 2025/26</div>
+      <h1>Fazenda Modelo</h1>
+      <p class="lede">Produtividade dos 44 talhões e o quanto ela se relaciona com o custo por hectare e com a margem líquida.</p>
+    </div>
+    <div class="meta">
+      <span><b>44</b> talhões</span>
+      <span><b>4.085,76</b> ha</span>
+      <span>Premissa de preço <b>R$ 115,84/sc</b></span>
+      <span>Atualizado em <b>10/09/2026</b></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="h-leitura">
+    <div class="sec-head">
+      <div class="eyebrow">Leitura rápida</div>
+      <h2 id="h-leitura">Produtividade explica a margem; o custo não explica a produtividade</h2>
+      <p>Coeficiente de correlação de Pearson (r), de −1 a +1, entre os 44 talhões. Quanto mais perto de ±1, mais forte a relação.</p>
+    </div>
+    <div class="panel corr" id="corr"></div>
+  </section>
+
+  <section aria-labelledby="h-panorama">
+    <div class="sec-head">
+      <div class="eyebrow">Panorama</div>
+      <h2 id="h-panorama">Produtividade por talhão</h2>
+      <p id="panorama-lede"></p>
+    </div>
+    <div class="split">
+      <div class="panel panel-pad">
+        <div class="p-title">Ranking de produtividade (sc/ha)</div>
+        <div class="p-sub">Linha dourada: média da fazenda ponderada por área</div>
+        <div class="legend">
+          <span><i class="sw"></i>Demais talhões</span>
+          <span><i class="sw att"></i>Custo acima e produtividade abaixo da média</span>
+        </div>
+        <div class="chart" id="rank"></div>
+      </div>
+      <div class="stack">
+        <div class="panel panel-pad">
+          <div class="p-title">Área por faixa de produtividade</div>
+          <div class="p-sub">Hectares em cada faixa · número de talhões abaixo</div>
+          <div class="chart" id="dist"></div>
+        </div>
+        <div class="panel panel-pad">
+          <div class="ranks" id="ranks"></div>
+          <p class="note" id="spread" style="margin-top:14px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-custo">
+    <div class="sec-head">
+      <div class="eyebrow">Correlação 1</div>
+      <h2 id="h-custo">Custo por hectare × produtividade</h2>
+      <p>Cada ponto é um talhão; o tamanho indica a área. As linhas douradas marcam as médias da fazenda e dividem os talhões em quatro grupos.</p>
+    </div>
+    <div class="split wide">
+      <div class="panel panel-pad">
+        <div class="legend">
+          <span><i class="sw dot"></i>Demais talhões</span>
+          <span><i class="sw att dia"></i>Atenção: custo acima e produtividade abaixo da média</span>
+          <span><i class="sw line"></i>Médias da fazenda</span>
+          <span style="color:var(--muted)">Tamanho do ponto = área (ha)</span>
+        </div>
+        <div class="chart" id="sc1"></div>
+      </div>
+      <div class="stack">
+        <div class="panel panel-pad">
+          <div class="p-title">Os quatro grupos</div>
+          <div class="p-sub">Médias ponderadas por área</div>
+          <table class="qt" id="qt"></table>
+        </div>
+        <div class="callout" id="callout"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-margem">
+    <div class="sec-head">
+      <div class="eyebrow">Correlação 2</div>
+      <h2 id="h-margem">Produtividade × margem líquida</h2>
+      <p>A mesma relação vista de dois jeitos: em reais por hectare e em percentual da receita.</p>
+    </div>
+    <div class="split wide">
+      <div class="panel panel-pad">
+        <div class="p-head">
+          <div class="legend" style="margin-bottom:0">
+            <span><i class="sw dot"></i>Demais talhões</span>
+            <span><i class="sw att dia"></i>Atenção</span>
+            <span><i class="sw line"></i><span id="fit-lbl"></span></span>
+          </div>
+          <div class="seg" role="group" aria-label="Unidade da margem">
+            <button type="button" id="m-rs" aria-pressed="true">R$/ha</button>
+            <button type="button" id="m-pct" aria-pressed="false">% da receita</button>
+          </div>
+        </div>
+        <div class="chart" id="sc2" style="margin-top:12px"></div>
+      </div>
+      <div class="panel panel-pad aside-text" id="aside2"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tabela">
+    <div class="sec-head">
+      <div class="eyebrow">Base</div>
+      <h2 id="h-tabela">Todos os talhões</h2>
+      <p>Clique no título de uma coluna para ordenar.</p>
+    </div>
+    <div class="panel tbl-wrap">
+      <table class="data" id="tbl"></table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-notas">
+    <div class="sec-head" style="margin-bottom:12px">
+      <div class="eyebrow">Notas</div>
+      <h2 id="h-notas" style="font-size:22px">Como ler estes números</h2>
+    </div>
+    <ul class="notes" id="notes"></ul>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Daniela Carrijo · Assessoria estratégica em gestão do agronegócio</span><span>Fonte: planilha “produtividade fazenda modelo”</span></div></footer>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = [{"t": "T01", "area": 123.38, "prod": 70.9, "sc": 8747.64, "custo": 593048.754, "cha": 4806.6847, "csc": 67.7953, "rec": 8213.056, "mrg": 3406.3713, "mpct": 0.4148}, {"t": "T02", "area": 74.97, "prod": 89.77, "sc": 6730.06, "custo": 349235.603, "cha": 4658.338, "csc": 51.8919, "rec": 10398.9568, "mrg": 5740.6188, "mpct": 0.552}, {"t": "T03", "area": 95.87, "prod": 78.73, "sc": 7547.85, "custo": 409917.068, "cha": 4275.7596, "csc": 54.3092, "rec": 9120.0832, "mrg": 4844.3236, "mpct": 0.5312}, {"t": "T04", "area": 91.6, "prod": 68.07, "sc": 6235.21, "custo": 402640.451, "cha": 4395.6381, "csc": 64.5753, "rec": 7885.2288, "mrg": 3489.5907, "mpct": 0.4425}, {"t": "T05", "area": 66.09, "prod": 62.23, "sc": 4112.78, "custo": 281759.984, "cha": 4263.2771, "csc": 68.5084, "rec": 7208.7232, "mrg": 2945.4461, "mpct": 0.4086}, {"t": "T06", "area": 99.52, "prod": 58.65, "sc": 5836.85, "custo": 390432.281, "cha": 3923.154, "csc": 66.8909, "rec": 6794.016, "mrg": 2870.862, "mpct": 0.4226}, {"t": "T07", "area": 182.51, "prod": 77.57, "sc": 14157.3, "custo": 739003.857, "cha": 4049.1143, "csc": 52.1995, "rec": 8985.7088, "mrg": 4936.5945, "mpct": 0.5494}, {"t": "T08", "area": 76.55, "prod": 64.46, "sc": 4934.41, "custo": 316355.789, "cha": 4132.6687, "csc": 64.1121, "rec": 7467.0464, "mrg": 3334.3777, "mpct": 0.4465}, {"t": "T09", "area": 80.11, "prod": 67.08, "sc": 5373.78, "custo": 322848.749, "cha": 4030.068, "csc": 60.0785, "rec": 7770.5472, "mrg": 3740.4792, "mpct": 0.4814}, {"t": "T10", "area": 69.11, "prod": 69.49, "sc": 4802.45, "custo": 283996.583, "cha": 4109.3414, "csc": 59.1357, "rec": 8049.7216, "mrg": 3940.3802, "mpct": 0.4895}, {"t": "T11", "area": 49.89, "prod": 60.07, "sc": 2996.89, "custo": 186912.025, "cha": 3746.4828, "csc": 62.3686, "rec": 6958.5088, "mrg": 3212.026, "mpct": 0.4616}, {"t": "T12", "area": 69.3, "prod": 74.43, "sc": 5158.0, "custo": 237628.916, "cha": 3428.9887, "csc": 46.07, "rec": 8621.9712, "mrg": 5192.9825, "mpct": 0.6023}, {"t": "T13", "area": 88.45, "prod": 81.48, "sc": 7206.91, "custo": 290035.011, "cha": 3279.0843, "csc": 40.244, "rec": 9438.6432, "mrg": 6159.5589, "mpct": 0.6526}, {"t": "T14", "area": 3.28, "prod": 56.91, "sc": 186.66, "custo": 10942.705, "cha": 3336.1905, "csc": 58.6222, "rec": 6592.4544, "mrg": 3256.2639, "mpct": 0.4939}, {"t": "T15", "area": 144.24, "prod": 74.87, "sc": 10799.25, "custo": 447064.948, "cha": 3099.4519, "csc": 41.3978, "rec": 8672.9408, "mrg": 5573.4889, "mpct": 0.6426}, {"t": "T16", "area": 19.42, "prod": 68.02, "sc": 1320.95, "custo": 63412.501, "cha": 3265.3193, "csc": 48.0053, "rec": 7879.4368, "mrg": 4614.1175, "mpct": 0.5856}, {"t": "T17", "area": 67.54, "prod": 60.51, "sc": 4086.85, "custo": 203722.855, "cha": 3016.3289, "csc": 49.8484, "rec": 7009.4784, "mrg": 3993.1495, "mpct": 0.5697}, {"t": "T18", "area": 45.13, "prod": 46.12, "sc": 2081.4, "custo": 134550.073, "cha": 2981.3887, "csc": 64.6442, "rec": 5342.5408, "mrg": 2361.1521, "mpct": 0.442}, {"t": "T19", "area": 153.87, "prod": 69.63, "sc": 10713.97, "custo": 462826.192, "cha": 3007.904, "csc": 43.1984, "rec": 8065.9392, "mrg": 5058.0352, "mpct": 0.6271}, {"t": "T20", "area": 86.49, "prod": 70.09, "sc": 6062.08, "custo": 231708.736, "cha": 2679.0234, "csc": 38.2226, "rec": 8119.2256, "mrg": 5440.2022, "mpct": 0.67}, {"t": "T21", "area": 42.55, "prod": 83.15, "sc": 3538.03, "custo": 112599.614, "cha": 2646.2894, "csc": 31.8255, "rec": 9632.096, "mrg": 6985.8066, "mpct": 0.7253}, {"t": "T22", "area": 44.5, "prod": 67.91, "sc": 3021.99, "custo": 114125.932, "cha": 2564.6277, "csc": 37.7651, "rec": 7866.6944, "mrg": 5302.0667, "mpct": 0.674}, {"t": "T23", "area": 18.56, "prod": 52.32, "sc": 971.06, "custo": 49887.888, "cha": 2687.925, "csc": 51.3747, "rec": 6060.7488, "mrg": 3372.8238, "mpct": 0.5565}, {"t": "T24", "area": 22.08, "prod": 47.09, "sc": 1039.75, "custo": 56406.606, "cha": 2554.647, "csc": 54.2503, "rec": 5454.9056, "mrg": 2900.2586, "mpct": 0.5317}, {"t": "T25", "area": 141.7, "prod": 56.87, "sc": 8058.48, "custo": 363799.486, "cha": 2567.3923, "csc": 45.1449, "rec": 6587.8208, "mrg": 4020.4285, "mpct": 0.6103}, {"t": "T26", "area": 133.19, "prod": 81.41, "sc": 10843.0, "custo": 337783.563, "cha": 2536.103, "csc": 31.1522, "rec": 9430.5344, "mrg": 6894.4314, "mpct": 0.7311}, {"t": "T27", "area": 105.74, "prod": 82.06, "sc": 8677.02, "custo": 265913.41, "cha": 2514.7854, "csc": 30.6457, "rec": 9505.8304, "mrg": 6991.045, "mpct": 0.7354}, {"t": "T28", "area": 89.98, "prod": 64.71, "sc": 5822.61, "custo": 220975.59, "cha": 2455.8301, "csc": 37.9513, "rec": 7496.0064, "mrg": 5040.1763, "mpct": 0.6724}, {"t": "T29", "area": 32.59, "prod": 56.52, "sc": 1841.99, "custo": 82058.934, "cha": 2517.9176, "csc": 44.5491, "rec": 6547.2768, "mrg": 4029.3592, "mpct": 0.6154}, {"t": "T30", "area": 176.52, "prod": 82.49, "sc": 14561.13, "custo": 398754.67, "cha": 2258.9773, "csc": 27.3849, "rec": 9555.6416, "mrg": 7296.6643, "mpct": 0.7636}, {"t": "T31", "area": 111.51, "prod": 78.98, "sc": 8807.06, "custo": 261540.227, "cha": 2345.4419, "csc": 29.6967, "rec": 9149.0432, "mrg": 6803.6013, "mpct": 0.7436}, {"t": "T32", "area": 64.68, "prod": 73.42, "sc": 4748.81, "custo": 158048.273, "cha": 2443.5416, "csc": 33.2817, "rec": 8504.9728, "mrg": 6061.4312, "mpct": 0.7127}, {"t": "T33", "area": 99.43, "prod": 71.29, "sc": 7088.36, "custo": 240133.573, "cha": 2415.1018, "csc": 33.8771, "rec": 8258.2336, "mrg": 5843.1318, "mpct": 0.7076}, {"t": "T34", "area": 267.23, "prod": 79.61, "sc": 21274.18, "custo": 657554.952, "cha": 2460.633, "csc": 30.9086, "rec": 9222.0224, "mrg": 6761.3894, "mpct": 0.7332}, {"t": "T35", "area": 88.6, "prod": 85.34, "sc": 7561.12, "custo": 220250.17, "cha": 2485.8936, "csc": 29.1293, "rec": 9885.7856, "mrg": 7399.892, "mpct": 0.7485}, {"t": "T36", "area": 187.51, "prod": 76.88, "sc": 14415.77, "custo": 447171.22, "cha": 2384.786, "csc": 31.0196, "rec": 8905.7792, "mrg": 6520.9932, "mpct": 0.7322}, {"t": "T37", "area": 132.7, "prod": 68.85, "sc": 9136.39, "custo": 313561.583, "cha": 2362.9358, "csc": 34.3201, "rec": 7975.584, "mrg": 5612.6482, "mpct": 0.7037}, {"t": "T38", "area": 38.1, "prod": 57.98, "sc": 2209.04, "custo": 83754.27, "cha": 2198.2748, "csc": 37.9144, "rec": 6716.4032, "mrg": 4518.1284, "mpct": 0.6727}, {"t": "T39", "area": 46.27, "prod": 75.66, "sc": 3500.79, "custo": 106889.24, "cha": 2310.1197, "csc": 30.5329, "rec": 8764.4544, "mrg": 6454.3347, "mpct": 0.7364}, {"t": "T40", "area": 19.96, "prod": 58.02, "sc": 1158.08, "custo": 46897.722, "cha": 2349.5853, "csc": 40.4961, "rec": 6721.0368, "mrg": 4371.4515, "mpct": 0.6504}, {"t": "T41", "area": 62.81, "prod": 69.06, "sc": 4337.66, "custo": 139055.782, "cha": 2213.9115, "csc": 32.0578, "rec": 7999.9104, "mrg": 5785.9989, "mpct": 0.7233}, {"t": "T42", "area": 180.88, "prod": 73.14, "sc": 13229.56, "custo": 375355.707, "cha": 2075.1642, "csc": 28.3725, "rec": 8472.5376, "mrg": 6397.3734, "mpct": 0.7551}, {"t": "T43", "area": 152.52, "prod": 78.29, "sc": 11940.79, "custo": 296002.968, "cha": 1940.7485, "csc": 24.7892, "rec": 9069.1136, "mrg": 7128.3651, "mpct": 0.786}, {"t": "T44", "area": 138.83, "prod": 62.2, "sc": 8635.23, "custo": 197425.772, "cha": 1422.0685, "csc": 22.8628, "rec": 7205.248, "mrg": 5783.1795, "mpct": 0.8026}];
+const PRICE = 115.84;
+const TOTAL_AREA = DATA.reduce((s,d)=>s+d.area,0);
+const wavg = k => DATA.reduce((s,d)=>s+d[k]*d.area,0)/TOTAL_AREA;
+const FARM = {
+  prod: wavg('prod'), cha: wavg('cha'), mrg: wavg('mrg'),
+  sc: DATA.reduce((s,d)=>s+d.sc,0), custo: DATA.reduce((s,d)=>s+d.custo,0)
+};
+FARM.rec = FARM.prod*PRICE; FARM.mpct = FARM.mrg/FARM.rec; FARM.csc = FARM.custo/FARM.sc;
+
+const QDEF = {
+  Ab:{name:'Eficientes', desc:'Produtividade acima, custo abaixo da média'},
+  Ac:{name:'Investimento com retorno', desc:'Produtividade e custo acima da média'},
+  Bb:{name:'Potencial a explorar', desc:'Produtividade e custo abaixo da média'},
+  Bc:{name:'Atenção', desc:'Custo acima, produtividade abaixo da média'}
+};
+DATA.forEach(d=>{ d.q=(d.prod>=FARM.prod?'A':'B')+(d.cha>=FARM.cha?'c':'b'); d.att=d.q==='Bc'; });
+
+/* ---------- format ---------- */
+const nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=(v,d=0)=>'R$ '+nf(v,d);
+const pct=(v,d=1)=>nf(v*100,d)+'%';
+const rfmt=r=>(r<0?'−':'')+nf(Math.abs(r),2);
+
+/* ---------- stats ---------- */
+function pearson(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){const a=x[i]-mx,b=y[i]-my;sxy+=a*b;sxx+=a*a;syy+=b*b;}return sxy/Math.sqrt(sxx*syy);}
+function fit(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;}const m=sxy/sxx;return{m,b:my-m*mx};}
+const col=k=>DATA.map(d=>d[k]);
+const R = {
+  pc: pearson(col('prod'),col('cha')),
+  pm: pearson(col('prod'),col('mrg')),
+  pp: pearson(col('prod'),col('mpct')),
+  cp: pearson(col('cha'),col('mpct'))
+};
+const FIT_RS = fit(col('prod'),col('mrg'));
+const FIT_PCT = fit(col('prod'),col('mpct'));
+const strength=r=>{const a=Math.abs(r);return a<0.3?['none','Fraca / sem relação']:a<0.7?['mid','Moderada']:['strong','Forte'];};
+
+/* ---------- svg helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function hBar(x,y,w,h,r){r=Math.min(r,w,h/2);return `M${x},${y}H${x+w-r}A${r},${r} 0 0 1 ${x+w},${y+r}V${y+h-r}A${r},${r} 0 0 1 ${x+w-r},${y+h}H${x}Z`;}
+function vBar(x,y,w,h,r){r=Math.min(r,h,w/2);return `M${x},${y+h}V${y+r}A${r},${r} 0 0 1 ${x+r},${y}H${x+w-r}A${r},${r} 0 0 1 ${x+w},${y+r}V${y+h}Z`;}
+
+/* ---------- tooltip + cross highlight ---------- */
+const tip=document.getElementById('tip');
+function tipHTML(d){
+  return `<div class="t-h"><b>${d.t}</b><span class="qchip${d.att?' att':''}">${QDEF[d.q].name}</span></div>
+  <dl><dt>Área</dt><dd>${nf(d.area,2)} ha</dd>
+  <dt>Produtividade</dt><dd>${nf(d.prod,2)} sc/ha</dd>
+  <dt>Custo</dt><dd>${brl(d.cha)}/ha</dd>
+  <dt>Custo por saca</dt><dd>${brl(d.csc,2)}/sc</dd>
+  <dt>Margem líquida</dt><dd>${brl(d.mrg)}/ha</dd>
+  <dt>Margem %</dt><dd>${pct(d.mpct)}</dd></dl>`;
+}
+let focused=null;
+function focus(d,ev){
+  if(focused!==d){
+    focused=d;
+    document.querySelectorAll('.chart').forEach(c=>c.classList.toggle('focusing',!!d));
+    document.querySelectorAll('.mark.on').forEach(m=>m.classList.remove('on'));
+    if(d) document.querySelectorAll(`.mark[data-t="${CSS.escape(d.t)}"]`).forEach(m=>m.classList.add('on'));
+    if(d) tip.innerHTML=tipHTML(d);
+  }
+  if(!d){tip.hidden=true;return;}
+  tip.hidden=false;
+  if(ev){
+    const pad=14,tw=tip.offsetWidth,th=tip.offsetHeight;
+    let x=ev.clientX+pad,y=ev.clientY+pad;
+    if(x+tw>innerWidth-8)x=ev.clientX-tw-pad;
+    if(y+th>innerHeight-8)y=ev.clientY-th-pad;
+    tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';
+  }
+}
+
+/* ---------- KPIs ---------- */
+(function(){
+  const pmin=DATA.reduce((a,b)=>a.prod<b.prod?a:b), pmax=DATA.reduce((a,b)=>a.prod>b.prod?a:b);
+  const k=[
+    ['Produtividade média', nf(FARM.prod,1), 'sc/ha', `Ponderada por área · de ${nf(pmin.prod,1)} (${pmin.t}) a ${nf(pmax.prod,1)} (${pmax.t})`],
+    ['Custo médio', brl(FARM.cha), '/ha', `${brl(FARM.csc,2)}/sc · total ${brl(FARM.custo/1e6,2)} mi`],
+    ['Margem líquida média', brl(FARM.mrg), '/ha', `${pct(FARM.mpct)} da receita`],
+    ['Produção', nf(FARM.sc), 'sc', `${nf(FARM.sc*60/1000,0)} t · receita ${brl(FARM.sc*PRICE/1e6,2)} mi`]
+  ];
+  document.getElementById('kpis').innerHTML=k.map(([l,v,u,s])=>`<div class="kpi"><span class="k-label">${l}</span><span class="k-val">${v}<small>${u}</small></span><span class="k-sub">${s}</span></div>`).join('');
+})();
+
+/* ---------- correlation readout ---------- */
+function meter(r){
+  const W=300,H=40,x=v=>10+(v+1)/2*(W-20);
+  let s=`<svg class="meter" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  const zones=[[-1,-0.7,'z3'],[-0.7,-0.3,'z2'],[-0.3,0.3,'z1'],[0.3,0.7,'z2'],[0.7,1,'z3']];
+  zones.forEach(([a,b,c])=>{s+=`<rect class="${c}" x="${x(a)}" y="8" width="${x(b)-x(a)-1}" height="8" rx="1"/>`;});
+  s+=`<line class="m-zero" x1="${x(0)}" x2="${x(0)}" y1="4" y2="20"/>`;
+  s+=`<text x="${x(-1)}" y="34">−1</text><text x="${x(0)}" y="34" text-anchor="middle">0</text><text x="${x(1)}" y="34" text-anchor="end">+1</text>`;
+  s+=`<circle class="m-dot" cx="${x(r)}" cy="12" r="7"/>`;
+  s+=`</svg>`;
+  return s;
+}
+(function(){
+  const over4k=DATA.filter(d=>d.cha>4000).map(d=>d.prod);
+  const cards=[
+    {pair:'Custo/ha × Produtividade', r:R.pc, text:`Gastar mais por hectare não garantiu mais sacas: os talhões acima de R$ 4.000/ha colheram de <b>${nf(Math.min(...over4k),0)} a ${nf(Math.max(...over4k),0)} sc/ha</b>. O custo explica só ${nf(R.pc**2*100,1)}% da variação de produtividade.`},
+    {pair:'Produtividade × Margem (R$/ha)', r:R.pm, text:`Cada saca a mais por hectare somou, em média, <b>${brl(FARM_SLOPE())}/ha de margem</b>. Como o custo quase não sobe com a produtividade, quase todo o preço da saca vira margem.`},
+    {pair:'Produtividade × Margem (%)', r:R.pp, text:`É o valor que aparece na planilha. Em percentual, o custo pesa mais: <b>custo/ha × margem % tem r = ${rfmt(R.cp)}</b>. Para a margem %, controlar custo importa tanto quanto colher mais.`}
+  ];
+  document.getElementById('corr').innerHTML=cards.map(c=>{const [cls,lab]=strength(c.r);return `<div>
+    <div class="c-pair">${c.pair}</div>
+    <div class="c-r"><span class="r"><i>r</i>${rfmt(c.r)}</span><span class="chip ${cls}">${lab}</span></div>
+    ${meter(c.r)}
+    <p class="c-text">${c.text}</p></div>`;}).join('');
+})();
+function FARM_SLOPE(){return FIT_RS.m;}
+
+/* ---------- panorama text + lists ---------- */
+(function(){
+  const s=[...DATA].sort((a,b)=>b.prod-a.prod);
+  const above=DATA.filter(d=>d.prod>=FARM.prod), aArea=above.reduce((t,d)=>t+d.area,0);
+  document.getElementById('panorama-lede').innerHTML=`${above.length} dos 44 talhões (${nf(aArea,0)} ha, ${pct(aArea/TOTAL_AREA,0)} da área) ficaram acima da média de ${nf(FARM.prod,1)} sc/ha. A distância entre o melhor e o pior talhão é de ${nf(s[0].prod-s[s.length-1].prod,1)} sc/ha.`;
+  const li=a=>a.map(d=>`<li class="mark" data-t="${d.t}"><span>${d.t}</span><span>${nf(d.prod,2)}</span></li>`).join('');
+  document.getElementById('ranks').innerHTML=`<div><h3>Maiores (sc/ha)</h3><ol>${li(s.slice(0,5))}</ol></div><div><h3>Menores (sc/ha)</h3><ol>${li(s.slice(-5).reverse())}</ol></div>`;
+  const below=DATA.filter(d=>d.prod<FARM.prod);
+  const gap=below.reduce((t,d)=>t+(FARM.prod-d.prod)*d.area,0);
+  document.getElementById('spread').innerHTML=`Se os ${below.length} talhões abaixo da média chegassem a ${nf(FARM.prod,1)} sc/ha, seriam <b>+${nf(gap,0)} sc</b> (≈ ${brl(gap*PRICE/1e6,2)} mi de receita pela premissa de preço).`;
+})();
+
+/* ---------- ranking chart ---------- */
+function drawRank(){
+  const host=document.getElementById('rank');host.innerHTML='';
+  const W=host.clientWidth; if(!W) return;
+  const rows=[...DATA].sort((a,b)=>b.prod-a.prod);
+  const m={l:84,r:40,t:22,b:30},rh=17,bh=10,H=m.t+rows.length*rh+m.b;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Ranking de produtividade dos 44 talhões em sacas por hectare'},host);
+  const x=v=>m.l+v/90*(W-m.l-m.r);
+  [0,20,40,60,80].forEach(t=>{el('line',{class:t?'grid':'axis',x1:x(t),x2:x(t),y1:m.t-4,y2:H-m.b},svg);el('text',{class:'tick num',x:x(t),y:H-m.b+15,'text-anchor':'middle'},svg,nf(t));});
+  el('text',{class:'ax-title',x:W-m.r+30,y:H-m.b+15,'text-anchor':'end'},svg,'sc/ha');
+  el('line',{class:'ref',x1:x(FARM.prod),x2:x(FARM.prod),y1:m.t-8,y2:H-m.b},svg);
+  el('text',{class:'ref-lbl',x:x(FARM.prod),y:m.t-11,'text-anchor':'middle'},svg,`Média ${nf(FARM.prod,1)}`);
+  rows.forEach((d,i)=>{
+    const y=m.t+i*rh,g=el('g',{class:'mark','data-t':d.t},svg);
+    el('rect',{class:'hit',x:0,y,width:W,height:rh},g);
+    el('text',{class:'lbl',x:m.l-8,y:y+rh/2+4,'text-anchor':'end'},g,d.t);
+    el('path',{class:'bar'+(d.att?' att':''),d:hBar(x(0),y+(rh-bh)/2,x(d.prod)-x(0),bh,4)},g);
+    el('text',{class:'val num',x:x(d.prod)+5,y:y+rh/2+4},g,nf(d.prod,1));
+    g.addEventListener('mousemove',e=>focus(d,e));
+    g.addEventListener('mouseleave',()=>focus(null));
+  });
+}
+
+/* ---------- distribution chart ---------- */
+function drawDist(){
+  const host=document.getElementById('dist');host.innerHTML='';
+  const W=host.clientWidth; if(!W) return;
+  const bands=[[0,55,'< 55'],[55,65,'55–65'],[65,75,'65–75'],[75,85,'75–85'],[85,999,'≥ 85']].map(([a,b,l])=>{const s=DATA.filter(d=>d.prod>=a&&d.prod<b);return{l,n:s.length,area:s.reduce((t,d)=>t+d.area,0)};});
+  const m={l:40,r:8,t:22,b:44},H=230,ih=H-m.t-m.b,iw=W-m.l-m.r,bw=iw/bands.length,cw=Math.min(40,bw*.55);
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Área em hectares por faixa de produtividade'},host);
+  const y=v=>m.t+ih-v/2000*ih;
+  [0,500,1000,1500,2000].forEach(t=>{el('line',{class:t?'grid':'axis',x1:m.l,x2:W-m.r,y1:y(t),y2:y(t)},svg);el('text',{class:'tick num',x:m.l-6,y:y(t)+4,'text-anchor':'end'},svg,nf(t));});
+  bands.forEach((b,i)=>{
+    const cx=m.l+bw*i+bw/2;
+    if(b.area>0) el('path',{class:'col',d:vBar(cx-cw/2,y(b.area),cw,y(0)-y(b.area),4)},svg);
+    el('text',{class:'val num',x:cx,y:y(b.area)-6,'text-anchor':'middle'},svg,nf(b.area,0)+' ha');
+    el('text',{class:'lbl',x:cx,y:H-m.b+17,'text-anchor':'middle'},svg,b.l);
+    el('text',{class:'tick',x:cx,y:H-m.b+32,'text-anchor':'middle'},svg,b.n+(b.n===1?' talhão':' talhões'));
+  });
+}
+
+/* ---------- scatter ---------- */
+const rOf=(()=>{const a0=Math.sqrt(Math.min(...col('area'))),a1=Math.sqrt(Math.max(...col('area')));return a=>3.5+(Math.sqrt(a)-a0)/(a1-a0)*8.5;})();
+function drawScatter(host,cfg){
+  host.innerHTML='';
+  const W=host.clientWidth; if(!W) return;
+  const H=Math.max(320,Math.min(460,W*.62)),m={l:58,r:16,t:16,b:46};
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':cfg.aria},host);
+  const [x0,x1]=cfg.xd,[y0,y1]=cfg.yd;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>m.t+(1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+  if(cfg.attZone){el('rect',{class:'q-zone',x:X(cfg.refX),y:Y(cfg.refY),width:X(x1)-X(cfg.refX),height:Y(y0)-Y(cfg.refY)},svg);}
+  cfg.yt.forEach((t,i)=>{el('line',{class:i?'grid':'axis',x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t)},svg);el('text',{class:'tick num',x:m.l-8,y:Y(t)+4,'text-anchor':'end'},svg,cfg.yf(t));});
+  const narrow=W<520;
+  cfg.xt.forEach((t,i)=>{el('line',{class:'grid',x1:X(t),x2:X(t),y1:m.t,y2:H-m.b},svg);if(!narrow||i%2===0)el('text',{class:'tick num',x:X(t),y:H-m.b+16,'text-anchor':'middle'},svg,cfg.xf(t));});
+  el('text',{class:'ax-title',x:W-m.r,y:H-8,'text-anchor':'end'},svg,cfg.xTitle);
+  el('text',{class:'ax-title','text-anchor':'end',transform:`translate(${14},${m.t}) rotate(-90)`},svg,cfg.yTitle);
+  if(cfg.refX!=null){
+    el('line',{class:'ref',x1:X(cfg.refX),x2:X(cfg.refX),y1:m.t,y2:H-m.b},svg);
+    el('line',{class:'ref',x1:m.l,x2:W-m.r,y1:Y(cfg.refY),y2:Y(cfg.refY)},svg);
+  }
+  if(cfg.quads){
+    const q=[[m.l+8,m.t+14,'start',QDEF.Ab.name,''],[W-m.r-8,m.t+14,'end',QDEF.Ac.name,''],[m.l+8,H-m.b-24,'start',QDEF.Bb.name,''],[W-m.r-8,H-m.b-24,'end',QDEF.Bc.name,' att']];
+    q.forEach(([x,y,a,t,c])=>el('text',{class:'q-lbl'+c,x,y,'text-anchor':a},svg,t));
+  }
+  if(cfg.fit){const f=cfg.fit,xa=Math.min(...col('prod')),xb=Math.max(...col('prod'));el('line',{class:'fit',x1:X(xa),y1:Y(f.m*xa+f.b),x2:X(xb),y2:Y(f.m*xb+f.b)},svg);}
+  // points, big first
+  const pts=[...DATA].sort((a,b)=>b.area-a.area).map(d=>({d,px:X(cfg.x(d)),py:Y(cfg.y(d)),r:rOf(d.area)}));
+  pts.forEach(p=>{
+    const g=el('g',{class:'mark','data-t':p.d.t},svg);
+    if(p.d.att){const k=p.r*1.25;el('path',{class:'pt att',d:`M${p.px},${p.py-k}L${p.px+k},${p.py}L${p.px},${p.py+k}L${p.px-k},${p.py}Z`},g);}
+    else el('circle',{class:'pt',cx:p.px,cy:p.py,r:p.r},g);
+  });
+  // labels (greedy, collision-aware)
+  const boxes=[]; const lab=el('g',{},svg);
+  if(cfg.refX!=null){
+    const lx=el('text',{class:'ref-lbl',x:X(cfg.refX)+5,y:H-m.b-6},lab,cfg.refXl);
+    el('text',{class:'ref-lbl',x:W-m.r-6,y:Y(cfg.refY)-6,'text-anchor':'end'},lab,cfg.refYl);
+    boxes.push({x:X(cfg.refX)+5,y:H-m.b-18,w:cfg.refXl.length*6.2,h:14},{x:W-m.r-6-cfg.refYl.length*6.2,y:Y(cfg.refY)-18,w:cfg.refYl.length*6.2,h:14});
+  }
+  if(cfg.quads){const qb=[[m.l+8,m.t+3,'start',QDEF.Ab.name],[W-m.r-8,m.t+3,'end',QDEF.Ac.name],[m.l+8,H-m.b-35,'start',QDEF.Bb.name],[W-m.r-8,H-m.b-35,'end',QDEF.Bc.name]];qb.forEach(([x,y,a,t])=>{const w=t.length*7.2;boxes.push({x:a==='end'?x-w:x,y,w,h:14});});}
+  const hitsPt=(b)=>pts.some(p=>p.px+p.r>b.x&&p.px-p.r<b.x+b.w&&p.py+p.r>b.y&&p.py-p.r<b.y+b.h);
+  const overlap=(b)=>boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y)||b.x<m.l||b.x+b.w>W-m.r||b.y<m.t||b.y+b.h>H-m.b;
+  cfg.labels.forEach(t=>{
+    const p=pts.find(q=>q.d.t===t); if(!p) return;
+    const w=t.length*6.3+4,h=13,o=p.r+(p.d.att?4:3);
+    const cand=[[p.px+o,p.py-h/2,'start'],[p.px-o-w,p.py-h/2,'end'],[p.px-w/2,p.py-o-h,'middle'],[p.px-w/2,p.py+o,'middle'],[p.px+o-2,p.py-o-h+2,'start'],[p.px-o-w+2,p.py+o-2,'end']];
+    for(const [bx,by,a] of cand){
+      const b={x:bx,y:by,w,h};
+      if(overlap(b)) continue;
+      // allow touching own point only
+      const others=pts.filter(q=>q!==p);
+      if(others.some(q=>q.px+q.r>b.x&&q.px-q.r<b.x+b.w&&q.py+q.r>b.y&&q.py-q.r<b.y+b.h)) continue;
+      boxes.push(b);
+      const tx=a==='start'?bx:a==='end'?bx+w:bx+w/2;
+      el('text',{class:'pt-lbl',x:tx,y:by+h-3,'text-anchor':a},lab,t);
+      break;
+    }
+  });
+  // nearest-point hover
+  const hit=el('rect',{class:'hit',x:0,y:0,width:W,height:H},svg);
+  hit.addEventListener('mousemove',e=>{
+    const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+    let best=null,bd=1e9;
+    pts.forEach(p=>{const dd=Math.hypot(p.px-mx,p.py-my);const lim=Math.max(24,p.r+8);if(dd<lim&&dd<bd){bd=dd;best=p;}});
+    focus(best?best.d:null,e);
+  });
+  hit.addEventListener('mouseleave',()=>focus(null));
+}
+function drawSc1(){
+  drawScatter(document.getElementById('sc1'),{
+    aria:'Dispersão: custo por hectare no eixo horizontal e produtividade no eixo vertical',
+    x:d=>d.cha,y:d=>d.prod,xd:[1400,4800],yd:[40,94],
+    xt:[1500,2000,2500,3000,3500,4000,4500],yt:[40,50,60,70,80,90],
+    xf:v=>nf(v),yf:v=>nf(v),xTitle:'Custo (R$/ha)',yTitle:'Produtividade (sc/ha)',
+    refX:FARM.cha,refY:FARM.prod,refXl:`Média ${brl(FARM.cha)}/ha`,refYl:`Média ${nf(FARM.prod,1)} sc/ha`,
+    quads:true,attZone:true,
+    labels:['T01','T06','T18','T04','T05','T09','T08','T11','T02','T27','T44','T24','T16','T16','T14','T03','T26']
+  });
+}
+let mMode='rs';
+function drawSc2(){
+  const rs=mMode==='rs';
+  drawScatter(document.getElementById('sc2'),{
+    aria:'Dispersão: produtividade no eixo horizontal e margem líquida no eixo vertical',
+    x:d=>d.prod,y:d=>rs?d.mrg:d.mpct,xd:[44,92],yd:rs?[2000,8000]:[0.40,0.85],
+    xt:[50,60,70,80,90],yt:rs?[2000,3000,4000,5000,6000,7000,8000]:[0.40,0.50,0.60,0.70,0.80],
+    xf:v=>nf(v),yf:v=>rs?nf(v):nf(v*100)+'%',xTitle:'Produtividade (sc/ha)',yTitle:rs?'Margem líquida (R$/ha)':'Margem líquida (% da receita)',
+    fit:rs?FIT_RS:FIT_PCT,
+    labels:rs?['T27','T02','T18','T24','T01','T06','T44','T30','T26']:['T44','T27','T18','T01','T06','T02','T05','T43','T24']
+  });
+  document.getElementById('fit-lbl').textContent=rs?`Tendência: +${brl(FIT_RS.m)}/ha por saca a mais`:`Tendência: +${nf(FIT_PCT.m*100,2)} p.p. por saca a mais`;
+  const r=rs?R.pm:R.pp,[,lab]=strength(r);
+  const bv4=DATA.reduce((a,d)=>d.mpct>a.mpct?d:a),m1=DATA.reduce((a,d)=>d.prod>a.prod?d:a);
+  document.getElementById('aside2').innerHTML=rs?
+   `<div><div class="big">r = ${rfmt(r)}</div><div style="color:var(--muted);font-size:13px">${lab} · R² = ${nf(r*r*100,0)}%</div></div>
+    <p>Em reais por hectare, a produtividade sozinha explica <b>${nf(r*r*100,0)}% da diferença de margem</b> entre os talhões.</p>
+    <p>A linha de tendência sobe <b>${brl(FIT_RS.m)}/ha para cada saca a mais</b> — perto do preço da saca (${brl(PRICE,2)}), porque o custo por hectare quase não acompanha a produtividade.</p>
+    <p>Talhões abaixo da linha estão pagando caro pelo que colhem: <b>T01</b> e <b>T06</b> são os casos mais claros.</p>`:
+   `<div><div class="big">r = ${rfmt(r)}</div><div style="color:var(--muted);font-size:13px">${lab} · R² = ${nf(r*r*100,0)}%</div></div>
+    <p>Em percentual, a relação enfraquece porque o <b>custo por hectare passa a pesar mais</b>: custo/ha × margem % tem r = ${rfmt(R.cp)}.</p>
+    <p>Exemplo: <b>${bv4.t}</b> colheu ${nf(bv4.prod,1)} sc/ha e tem a maior margem % da fazenda (${pct(bv4.mpct)}), graças ao menor custo (${brl(bv4.cha)}/ha). Já <b>${m1.t}</b>, a maior produtividade (${nf(m1.prod,1)} sc/ha), fica em ${pct(m1.mpct)}.</p>
+    <p>Para decisão, olhe as duas: <b>R$/ha</b> mostra quanto sobra por hectare; <b>%</b> mostra a eficiência do investimento.</p>`;
+}
+document.getElementById('m-rs').addEventListener('click',()=>{mMode='rs';setSeg();drawSc2();});
+document.getElementById('m-pct').addEventListener('click',()=>{mMode='pct';setSeg();drawSc2();});
+function setSeg(){document.getElementById('m-rs').setAttribute('aria-pressed',mMode==='rs');document.getElementById('m-pct').setAttribute('aria-pressed',mMode==='pct');}
+
+/* ---------- quadrant table + callout ---------- */
+(function(){
+  const order=['Ab','Ac','Bb','Bc'];
+  const rows=order.map(k=>{const s=DATA.filter(d=>d.q===k),a=s.reduce((t,d)=>t+d.area,0),w=f=>s.reduce((t,d)=>t+d[f]*d.area,0)/a;return{k,n:s.length,a,prod:w('prod'),cha:w('cha'),mrg:w('mrg'),s};});
+  document.getElementById('qt').innerHTML=`<thead><tr><th>Grupo</th><th>Área</th><th>sc/ha</th><th>Margem</th></tr></thead><tbody>`+
+   rows.map(r=>`<tr class="${r.k==='Bc'?'att':''}"><td><span class="qn">${QDEF[r.k].name}</span><span class="qd">${r.n} talhões · custo ${brl(r.cha)}/ha</span></td><td>${nf(r.a,0)} ha<span class="qd">${pct(r.a/TOTAL_AREA,0)}</span></td><td>${nf(r.prod,1)}</td><td>${brl(r.mrg)}<span class="qd">/ha</span></td></tr>`).join('')+`</tbody>`;
+  const att=rows.find(r=>r.k==='Bc');
+  const gap=att.s.reduce((t,d)=>t+(FARM.prod-d.prod)*d.area,0);
+  document.getElementById('callout').innerHTML=`<b>Atenção — ${att.n} talhões, ${nf(att.a,0)} ha:</b> ${att.s.map(d=>d.t).join(', ')}. Custam ${brl(att.cha)}/ha (${nf((att.cha/FARM.cha-1)*100,0)}% acima da média) e colhem ${nf(att.prod,1)} sc/ha. Se chegassem à média da fazenda, seriam <b>+${nf(gap,0)} sc ≈ ${brl(gap*PRICE/1000,0)} mil</b> de receita sobre um custo que já foi investido.`;
+})();
+
+/* ---------- data table ---------- */
+const COLS=[
+  {k:'t',l:'Talhão',f:d=>d.t,s:'str'},
+  {k:'q',l:'Grupo',f:d=>`<span class="qchip${d.att?' att':''}">${QDEF[d.q].name}</span>`,s:'q'},
+  {k:'area',l:'Área (ha)',f:d=>nf(d.area,2)},
+  {k:'prod',l:'Prod. (sc/ha)',f:d=>nf(d.prod,2)},
+  {k:'sc',l:'Sacas',f:d=>nf(d.sc,0)},
+  {k:'cha',l:'Custo (R$/ha)',f:d=>nf(d.cha,0)},
+  {k:'csc',l:'Custo (R$/sc)',f:d=>nf(d.csc,2)},
+  {k:'rec',l:'Receita (R$/ha)',f:d=>nf(d.rec,0)},
+  {k:'mrg',l:'Margem (R$/ha)',f:d=>nf(d.mrg,0)},
+  {k:'mpct',l:'Margem %',f:d=>pct(d.mpct)}
+];
+let sortK='prod',sortDir=-1;
+function drawTable(){
+  const t=document.getElementById('tbl');
+  const qo={Ab:0,Ac:1,Bb:2,Bc:3};
+  const rows=[...DATA].sort((a,b)=>{let va=a[sortK],vb=b[sortK];if(sortK==='q'){va=qo[va];vb=qo[vb];}if(typeof va==='string')return va.localeCompare(vb,'pt-BR',{numeric:true})*sortDir;return (va-vb)*sortDir;});
+  const head=COLS.map(c=>{const on=c.k===sortK;return `<th scope="col"><button type="button" class="th-btn" data-k="${c.k}" ${on?`aria-sort="${sortDir>0?'ascending':'descending'}"`:''}>${c.l}<span class="arr">${on?(sortDir>0?'↑':'↓'):''}</span></button></th>`;}).join('');
+  const body=rows.map(d=>`<tr class="mark" data-t="${d.t}">${COLS.map(c=>`<td>${c.f(d)}</td>`).join('')}</tr>`).join('');
+  const foot=`<tr><td>Fazenda</td><td></td><td>${nf(TOTAL_AREA,2)}</td><td>${nf(FARM.prod,2)}</td><td>${nf(FARM.sc,0)}</td><td>${nf(FARM.cha,0)}</td><td>${nf(FARM.csc,2)}</td><td>${nf(FARM.rec,0)}</td><td>${nf(FARM.mrg,0)}</td><td>${pct(FARM.mpct)}</td></tr>`;
+  t.innerHTML=`<thead><tr>${head}</tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot>`;
+  t.querySelectorAll('.th-btn').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(k===sortK)sortDir*=-1;else{sortK=k;sortDir=(k==='t'||k==='q')?1:-1;}drawTable();t.querySelector(`.th-btn[data-k="${k}"]`).focus();}));
+  t.querySelectorAll('tbody tr').forEach(tr=>{const d=DATA.find(x=>x.t===tr.dataset.t);tr.addEventListener('mouseenter',()=>{focus(d);tip.hidden=true;});tr.addEventListener('mouseleave',()=>focus(null));});
+}
+
+/* ---------- notes ---------- */
+(function(){
+  const bj6=DATA.find(d=>d.t==='T01'),m5=DATA.find(d=>d.t==='T06');
+  const pw=(()=>{const wc=(x,y)=>{const mx=wavg(x),my=wavg(y);let a=0,b=0,c=0;DATA.forEach(d=>{a+=d.area*(d[x]-mx)*(d[y]-my);b+=d.area*(d[x]-mx)**2;c+=d.area*(d[y]-my)**2;});return a/Math.sqrt(b*c);};return[wc('prod','cha'),wc('prod','mrg'),wc('prod','mpct')];})();
+  const simple=DATA.reduce((s,d)=>s+d.prod,0)/DATA.length;
+  const n=[
+    `<b>Margem líquida</b> segue a planilha: receita (produtividade × ${brl(PRICE,2)}/sc) menos o custo por hectare. Esse custo é de <b>insumos</b> (corretivos, fertilizantes, sementes, defensivos); operações, máquinas, mão de obra, arrendamento, frete e impostos não entram. Na prática, é uma margem sobre insumos.`,
+    `<b>Médias da fazenda</b> são ponderadas por área (${nf(FARM.prod,1)} sc/ha). A média simples dos talhões é ${nf(simple,1)} sc/ha — é a que aparece na análise de T01 da planilha.`,
+    `<b>Correlações</b> de Pearson com os 44 talhões, cada um com o mesmo peso. Ponderando por área, os resultados ficam parecidos: ${rfmt(pw[0])}, ${rfmt(pw[1])} e ${rfmt(pw[2])}. A relação custo × produtividade não é estatisticamente significativa (p ≈ 0,42); as duas com margem são (p < 0,01).`,
+    `<b>Grupos</b> definidos pelas médias ponderadas: produtividade ${nf(FARM.prod,1)} sc/ha e custo ${brl(FARM.cha)}/ha.`,
+    `<b>Pontos para conferir na planilha:</b> o cabeçalho cita 45 talhões, mas o ranking traz 44 (somando os mesmos 4.085,76 ha). E o resumo de T01 diz que ele é o talhão de maior custo por saca, mas no ranking <b>T06</b> fica ligeiramente acima (${brl(m5.csc,2)}/sc contra ${brl(bj6.csc,2)}/sc de T01).`
+  ];
+  document.getElementById('notes').innerHTML=n.map(x=>`<li>${x}</li>`).join('');
+})();
+
+/* ---------- render + resize ---------- */
+function drawAll(){drawRank();drawDist();drawSc1();drawSc2();}
+drawTable();drawAll();
+let raf=0,lastW=0;
+new ResizeObserver(()=>{const w=document.querySelector('main').clientWidth;if(w===lastW)return;lastW=w;cancelAnimationFrame(raf);raf=requestAnimationFrame(drawAll);}).observe(document.querySelector('main'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
+</script>
+
+<a href="index.html" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#1F3D2E;color:#C79A2E;border:1px solid #C79A2E;border-radius:999px;padding:6px 12px;font:600 12px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">‹ Painéis</a><div style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#C79A2E;color:#1F3D2E;border-radius:999px;padding:5px 10px;font:700 10.5px system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 2px 8px rgba(0,0,0,.2)">DADOS FICTÍCIOS</div><div style="max-width:760px;margin:18px auto 70px;padding:16px;background:#1F3D2E;color:#F7F3EC;border-radius:12px;font-family:system-ui,sans-serif"><div style="font-family:Georgia,serif;font-size:18px">Quer um painel assim na sua fazenda?</div><p style="margin:6px 0 10px;font-size:13px;opacity:.9;line-height:1.4">Este é um modelo com dados fictícios. Eu monto o seu com os dados reais da sua operação.</p><a target="_blank" rel="noopener" href="https://wa.me/5564999827669?text=Ol%C3%A1%2C%20Daniela%21%20Vi%20o%20modelo%20%22Produtividade%20por%20Talh%C3%A3o%22%20no%20seu%20site%20e%20quero%20saber%20mais." style="display:inline-block;background:#C79A2E;color:#1F3D2E;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:14px">Falar no WhatsApp</a></div></body></html>

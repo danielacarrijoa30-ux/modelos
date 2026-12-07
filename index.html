@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painéis de Gestão · Daniela Carrijo</title>
+<meta name="description" content="Modelos dos painéis de gestão que a Daniela Carrijo monta para fazendas: campo, financeiro e ferramentas, feitos para abrir no celular.">
+<meta property="og:title" content="Painéis de Gestão · Daniela Carrijo">
+<meta property="og:description" content="Assessoria Estratégica em Gestão do Agronegócio · modelos com dados fictícios">
+<meta property="og:image" content="https://danielacarrijoa30-ux.github.io/modelos/capa.jpg">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#F7F3EC;--panel:#fff;--fg:#1F3D2E;--mut:#5e6b62;--line:#e6dfd0;--acc:#1F3D2E;--gold:#C79A2E;--sand:#E8DFCF;--terra:#A65F3F;--ok:#2f7d32;--bad:#b3261e;--soft:#d9d6cc}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:20;background:var(--acc);color:#F7F3EC;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top a{color:inherit;text-decoration:none}
+.brand{font-family:Georgia,"Georgia Pro",serif;font-size:17px;line-height:1.1}
+.brand small{display:block;font-family:Inter,system-ui,sans-serif;font-size:10.5px;color:var(--gold);letter-spacing:.2px}
+.back{font-size:12px;color:var(--gold)!important;border:1px solid rgba(199,154,46,.5);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 30px;display:flex;flex-direction:column;gap:14px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:23px;margin:0;line-height:1.2}
+.sub{color:var(--mut);font-size:12.5px;margin:3px 0 0}
+.tag{display:inline-block;background:var(--gold);color:var(--acc);font-weight:700;border-radius:999px;padding:2px 9px;font-size:11px;margin-top:7px;letter-spacing:.3px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;position:sticky;top:50px;z-index:10;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+[data-pane]{display:flex;flex-direction:column;gap:14px}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:620px){.k{grid-template-columns:repeat(4,1fr)}}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.kl{font-size:12px;color:var(--mut)}
+.kv{font-family:Georgia,serif;font-size:23px;font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.15}
+.ks{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.s{display:flex;flex-direction:column;gap:8px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2{font-size:15.5px;font-weight:600;margin:0}
+.i{background:none;border:1px solid var(--line);border-radius:999px;width:24px;height:24px;cursor:pointer;color:var(--mut);flex:none;font-size:12px}
+.ex{font-size:12.5px;color:var(--mut);line-height:1.45;margin:0;background:var(--sand);border-radius:8px;padding:8px 10px}
+.take{margin:0;font-size:14.5px;line-height:1.45}
+.ch{position:relative;width:100%}
+svg{display:block;overflow:visible}
+svg text{font-size:11.5px;fill:var(--fg);font-family:Inter,system-ui,sans-serif}
+svg .m{fill:var(--mut)}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th.l,td.l{text-align:left}
+th{color:var(--mut);font-weight:600;cursor:pointer;user-select:none;background:#fbf9f4;position:sticky;top:0}
+tr.tot td{font-weight:700;border-bottom:none}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:600}
+.p-ok{background:#e3efe2;color:var(--ok)}.p-warn{background:#f6ead0;color:#8a6410}.p-bad{background:#f6dcd8;color:var(--bad)}.p-mut{background:#ece9e1;color:var(--mut)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--acc);border-radius:99px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.f select,.f input{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font-size:14px;font-family:inherit}
+.note{font-size:11.5px;color:var(--mut);margin:0;line-height:1.4}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.35;white-space:nowrap;z-index:5}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.cta{background:var(--acc);color:#F7F3EC;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.cta b{font-family:Georgia,serif;font-weight:400;font-size:18px}
+.cta p{margin:0;font-size:13px;opacity:.9;line-height:1.4}
+.cta a{align-self:flex-start;background:var(--gold);color:var(--acc);font-weight:700;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:14px}
+.foot{text-align:center;font-size:11px;color:var(--mut);padding:4px 0 10px}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn.sec{background:var(--panel);color:var(--acc)}
+[data-pane][hidden],[hidden]{display:none!important}
+
+</style>
+<style>
+.hero{background:var(--acc);color:#F7F3EC;padding:22px 16px 20px}
+.hero .in{max-width:760px;margin:0 auto}
+.hero h1{color:#F7F3EC;font-size:26px}
+.hero p{margin:8px 0 0;font-size:14px;line-height:1.45;opacity:.92}
+.hero .gold{color:var(--gold);font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+.filt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.filt::-webkit-scrollbar{display:none}
+.filt button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.filt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;text-decoration:none;color:var(--fg)}
+.card:active{transform:scale(.99)}
+.ic{flex:none;width:42px;height:42px;border-radius:10px;background:var(--sand);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card b{display:block;font-size:15px;font-weight:600}
+.card span{display:block;font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:2px}
+.card em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--terra);margin-top:6px;letter-spacing:.3px;text-transform:uppercase}
+.pts{display:grid;grid-template-columns:1fr;gap:8px;font-size:13px}
+@media(min-width:620px){.pts{grid-template-columns:repeat(3,1fr)}}
+.pts div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.4}
+.pts b{display:block;font-family:Georgia,serif;font-weight:400;font-size:16px;margin-bottom:2px}
+</style></head>
+<body>
+<div class="hero"><div class="in">
+<div class="gold">Daniela Carrijo · Assessoria Estratégica em Gestão do Agronegócio</div>
+<h1>Painéis de gestão para a sua fazenda</h1>
+<p>Estes são modelos dos painéis que eu monto e acompanho na prática com meus clientes. Os dados são fictícios: no seu, entram os números reais da sua operação.</p>
+</div></div>
+<div class="w">
+<div class="pts">
+<div><b>No celular</b>Feitos para abrir na tela do celular, em pé, sem precisar de computador.</div>
+<div><b>Dados da sua operação</b>Alimentados pelo seu sistema (Farmbox, ERP) ou pelas suas planilhas.</div>
+<div><b>Decisão mais rápida</b>Cada tela responde uma pergunta: atrasou? quanto custou? quanto sobra?</div>
+</div>
+<div class="filt"><button class="on" data-c="">Todos</button><button data-c="campo">Campo</button><button data-c="fin">Financeiro</button><button data-c="ferr">Ferramentas</button></div>
+<div class="grid" id="grid"></div>
+<div class="cta"><b>Quer um painel desses na sua fazenda?</b><p>Me conte como é a sua operação hoje e eu mostro qual painel resolve primeiro.</p><a target="_blank" rel="noopener" href="https://wa.me/5564999827669?text=Ol%C3%A1%2C%20Daniela!%20Vi%20os%20pain%C3%A9is%20no%20seu%20site%20e%20quero%20saber%20mais.">Falar no WhatsApp</a></div>
+<div class="foot">Modelos ilustrativos · todos os nomes e números são fictícios<br>danielacarrijo.agro@gmail.com · @danielacarrijo.agro</div>
+</div>
+<script>
+const I={
+leaf:'<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/>',
+seed:'<path d="M12 21v-8"/><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z"/><path d="M12 13c4 0 6-3 6-7-4 0-6 3-6 7z"/>',
+drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 7h4"/>',
+cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 12h.01M17 12h.01"/>',
+bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8"/><path d="M3 20h18"/>',
+bars:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+cow:'<path d="M5 9c-2 0-3-2-3-3l3 1M19 9c2 0 3-2 3-3l-3 1"/><path d="M7 8h10l1 6a6 6 0 0 1-12 0z"/><path d="M10 17h.01M14 17h.01"/>',
+plan:'<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',
+box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'};
+const P=[
+['defensivos','Aplicações de Defensivos','APs por talhão, desvio de área e de data, demanda × frotas. Funciona como app no celular, até sem internet.','campo','leaf','Mais usado'],
+['semeadura','Acompanhamento de Semeadura','Área semeada × planejada, frentes e rendimento, resultados diários e previsão de colheita e safrinha.','campo','seed'],
+['painel-safra','Plantio, Custos e Produtividade','Custos por talhão e cultivar, tratamento de sementes, sulco, projeção da safra, vendas e arrendamentos.','campo','plan'],
+['produtividade-talhoes','Produtividade por Talhão','Ranking de sc/ha, custo × produtividade e margem por talhão.','campo','bars'],
+['custo-produtividade','Custo e Produtividade do Talhão','Custo de insumos do talhão, ponto de equilíbrio e sobra em sacas.','campo','box'],
+['financeiro','Painel Financeiro','Vencimentos da semana, boletos, contas a pagar, despesas por conta, fornecedores e receitas.','fin','cash'],
+['financiamentos','Financiamentos','Parcelas por vencimento, saldo por banco, liberações e contratos de grãos a receber.','fin','bank'],
+['onus-matriculas','Ônus das Matrículas','Garantias registradas em cada matrícula, credores, vencimentos e baixas pendentes.','fin','doc'],
+['calculadora-calda','Calculadora de Calda','Quantidade correta pela área aplicada × dose e o que digitar no sistema.','ferr','calc'],
+['pesagem-gado','Pesagem do Gado','App para o curral: peso, arroba, romaneio de venda e relatório em PDF.','ferr','cow','App']];
+function draw(c){$g=document.getElementById('grid');$g.innerHTML=P.filter(p=>!c||p[3]===c).map(([u,t,d,cat,ic,b])=>`<a class="card" href="${u}.html"><div class="ic"><svg viewBox="0 0 24 24">${I[ic]}</svg></div><div><b>${t}</b><span>${d}</span>${b?`<em>${b}</em>`:''}</div></a>`).join('')}
+document.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filt button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.c)});
+draw('');
+</script></body></html>
