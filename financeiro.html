@@ -1,11 +1,11 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Painel Financeiro · Fazenda Modelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><title>Painel Financeiro · Fazenda Modelo</title>
 <style>
 :root{--font-marca-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-marca-serif:Georgia,"Times New Roman",serif;
---color-bg:#faf9f5;--color-panel:#ffffff;--color-fg:#1f1e1d;--color-fg-muted:#6b6a66;--color-border-line:#e5e3dc;--color-bad:#b3261e;--color-ok:#2e7d32;--color-warn:#b26a00;
+--color-bg:#faf9f5;--color-panel:#ffffff;--color-fg:#1f1e1d;--color-fg-muted:#6b6a66;--color-border-line:#e5e3dc;--color-bad:#A65F3F;--color-ok:#2F5A44;--color-warn:#b26a00;
 --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:10px;
 --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:17px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
---cds-chart-axis:#8a8984;--cds-chart-grid:#ebe9e2;--cds-chart-muted:#c9c7bf;--cds-chart-status-critical:#c0392b;--cds-dur-slow:300ms;--cds-border:#e5e3dc;
+--cds-chart-axis:#8a8984;--cds-chart-grid:#ebe9e2;--cds-chart-muted:#c9c7bf;--cds-chart-status-critical:#A65F3F;--cds-dur-slow:300ms;--cds-border:#e5e3dc;
 --cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--cds-surface-popover:#fff;--cds-text-secondary:#6b6a66}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--color-bg:#1c1b19;--color-panel:#262522;--color-fg:#ecebe6;--color-fg-muted:#a3a19a;--color-border-line:#3a3935;--cds-chart-grid:#33322e;--cds-chart-axis:#8f8d86;--cds-surface-popover:#2b2a27;--cds-border:#3a3935;--cds-text-secondary:#a3a19a;color-scheme:dark}}
 :root[data-theme="dark"]{--color-bg:#1c1b19;--color-panel:#262522;--color-fg:#ecebe6;--color-fg-muted:#a3a19a;--color-border-line:#3a3935;--cds-chart-grid:#33322e;--cds-chart-axis:#8f8d86;--cds-surface-popover:#2b2a27;--cds-border:#3a3935;--cds-text-secondary:#a3a19a;color-scheme:dark}
@@ -83,19 +83,19 @@ window.dash={
   .fx2-t small, .fx2-it small { font-weight: 400; font-size: 11px; color: var(--color-fg-muted); display: block; }
   .fx2-v { display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
   .fx2-v b { font-size: 15px; color: var(--color-fg); }
-  .fx2-pos { color: #2e7d32; }
+  .fx2-pos { color: #2F5A44; }
   .fx2-det { border-top: 1px solid var(--color-border-line); padding: 8px 12px 10px; background: #fafaf6; }
   .fx2-sim { display: flex; gap: 8px; margin-bottom: 8px; }
   .fx2-sim label { flex: 1; display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--color-fg-muted); }
   .fx2-it { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--color-border-line); font-size: 13px; }
   .fx2-it span { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
-  .pf-bad { color: #b3261e !important; }
+  .pf-bad { color: #A65F3F !important; }
   .fx2-vis { margin: 4px 0 8px; }
   .fx2-leg { display: flex; gap: 14px; font-size: 11px; color: var(--color-fg-muted); margin-top: 2px; }
   .fx2-leg i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
     .fx2-tag { align-self: flex-start; margin: 2px 0 1px !important; }
   .fx2-v span, .fx2-v b { white-space: nowrap; }
-  .fx2-tag-p { background: #1d5c8c !important; }
+  .fx2-tag-p { background: #6B665E !important; }
   .fx2-tag { font-style: normal; font-size: 10px; background: #C79A2E; color: #fff; border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
     .fx2-auto { display: flex; gap: 6px; align-items: center; font-size: 12px; margin: 8px 0 2px; color: var(--color-fg); }
   .fx2-cmp { display: flex; gap: 6px; margin-bottom: 8px; }
@@ -113,7 +113,7 @@ window.dash={
   table.fc thead th { position: sticky; top: 0; z-index: 2; background: #1F3D2E; color: #fff; font-weight: 600; text-align: center; }
   table.fc thead th:first-child { left: 0; z-index: 3; text-align: left; }
   table.fc thead th small { display: block; font-weight: 400; font-size: 9px; opacity: .8; }
-  table.fc thead th.fc-p { background: #1d5c8c; }
+  table.fc thead th.fc-p { background: #6B665E; }
   table.fc td { min-width: 62px; }
   table.fc td.fc-r { background: #f4f8f5; }
   table.fc td.fc-t { font-weight: 600; background: #fafaf6; }
@@ -171,7 +171,7 @@ window.dash={
   .fc-tip { position: absolute; top: 0; z-index: 5; background: #fff; border: 1px solid #1F3D2E; border-radius: 8px; padding: 6px 8px; font-size: 11px; box-shadow: 0 4px 14px rgba(0,0,0,.15); pointer-events: none; display: flex; flex-direction: column; gap: 1px; min-width: 150px; }
   .fc-tip b { font-size: 12px; color: #1F3D2E; }
   .fc-tip span { display: flex; justify-content: space-between; gap: 8px; color: #555; }
-  .fc-tip em { font-style: normal; font-weight: 600; color: #222; font-variant-numeric: tabular-nums; }
+  .fc-tip em { font-style: normal; font-weight: 600; color: #2C2C2C; font-variant-numeric: tabular-nums; }
   .fc-tip .fc-tip-f { border-top: 1px solid #eee; margin-top: 2px; padding-top: 2px; }
   .fc-det-card { margin: 8px 0; }
   .fc-bl { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12px; align-items: center; padding: 5px 0; border-bottom: 1px dashed #e5e5e5; cursor: pointer; }
@@ -379,7 +379,7 @@ window.dash={
   @media (min-width: 640px) { .pf-page .pf-tiles { grid-template-columns: repeat(4, minmax(0,1fr)) !important; } }
   .pf-page .pf-tile { cursor: pointer; position: relative; border-radius: 12px !important; padding: 10px 12px !important; -webkit-tap-highlight-color: transparent; transition: transform .1s; }
   .pf-page .pf-tile .pf-num { font-size: 20px !important; line-height: 1.15; color: #1F3D2E; }
-  .pf-page .pf-tile .pf-num.pf-bad { color: #b3261e; }
+  .pf-page .pf-tile .pf-num.pf-bad { color: #A65F3F; }
   .pf-page .pf-tile::after { content: '›'; position: absolute; right: 10px; top: 7px; font-size: 18px; line-height: 1; color: var(--color-fg-muted); opacity: .6; transition: transform .15s; }
   .pf-page .pf-tile:active { transform: scale(.97); }
   .pf-page .pf-tile.on { border: 2px solid #1F3D2E !important; padding: 9px 11px !important; background: #FBFAF6 !important; }
@@ -448,7 +448,7 @@ window.dash={
   .cg-tot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 12px; margin: 4px 0 2px; background: #EDF2EE; border-radius: 10px; font-size: 12.5px; color: var(--color-fg-muted); }
   .cg-tot b { font-size: 16px; color: #1F3D2E; white-space: nowrap; }
   .cg-pill { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 10px; white-space: nowrap; display: inline-block; margin-top: 2px; }
-  .cg-bad { background: #fdecea; color: #b3261e; } .cg-warn { background: #fff4d6; color: #8a6610; } .cg-ok { background: #e6efe9; color: #1F3D2E; } .cg-neu { background: #eee; color: #555; }
+  .cg-bad { background: #fdecea; color: #A65F3F; } .cg-warn { background: #fff4d6; color: #8a6610; } .cg-ok { background: #e6efe9; color: #1F3D2E; } .cg-neu { background: #eee; color: #555; }
   .pf-kpi[data-o] { cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; transition: transform .1s; }
   .pf-kpi[data-o]::after { content: '›'; position: absolute; right: 10px; top: 8px; font-size: 18px; line-height: 1; color: var(--color-fg-muted); opacity: .7; }
   .pf-kpi[data-o]:active { transform: scale(.97); }
@@ -525,7 +525,7 @@ window.dash={
   .pf-kpi[data-ir]:active { transform: scale(.97); border-color: #C79A2E; }
   .pf-kpi b { font-size: 20px; line-height: 1.15; color: #1F3D2E; font-variant-numeric: tabular-nums; }
   .pf-kpi small { font-size: 11.5px; color: var(--color-fg-muted); }
-  .pf-kpi.bad { border-top-color: #b3261e; } .pf-kpi.bad b { color: #b3261e; }
+  .pf-kpi.bad { border-top-color: #A65F3F; } .pf-kpi.bad b { color: #A65F3F; }
   .pf-kpi.warn { border-top-color: #C79A2E; } .pf-kpi.warn b { color: #8a6610; }
   .pf-kpi.gold { border-top-color: #A65F3F; } .pf-kpi.gold b { color: #A65F3F; }
   .pf-home h2 { color: #1F3D2E !important; }
@@ -579,9 +579,9 @@ window.dash={
       <button type="button" class="pf-home-item" data-ir="funcionarios" style="--pf-c:#e07f3c"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg></span><span class="pf-home-t">Funcionários</span><span class="pf-home-s">Salários e encargos</span></button>
       <button type="button" class="pf-home-item" data-ir="notas" style="--pf-c:#d0608f"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="pf-home-t">Valor por fornecedor</span><span class="pf-home-s">Total de cada fornecedor</span></button>
       <button type="button" class="pf-home-item" data-ir="ir" style="--pf-c:#1F3D2E"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9 8h6M9 12h3M15 14l-6-6"/></svg></span><span class="pf-home-t">Imposto de Renda</span><span class="pf-home-s">Notas e impostos para o IR</span></button>
-       <button type="button" class="pf-home-item" data-ir="receitas" style="--pf-c:#2e7d32"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pf-home-t">Receitas</span><span class="pf-home-s">Sócio A, Sócio B e Sócio C</span></button>
-       <button type="button" class="pf-home-item" data-ir="fluxo" style="--pf-c:#1d5c8c"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><circle cx="20" cy="8" r="1"/></svg></span><span class="pf-home-t">Fluxo de caixa</span><span class="pf-home-s">2026 e 2027 · por grupo de conta</span></button>
-       <button type="button" class="pf-home-item" data-ir="premissas" style="--pf-c:#8a6d1f"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V9M12 16V5M18 16v-4"/></svg></span><span class="pf-home-t">Premissas</span><span class="pf-home-s">Receita simulada em arrobas</span></button>
+       <button type="button" class="pf-home-item" data-ir="receitas" style="--pf-c:#2F5A44"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pf-home-t">Receitas</span><span class="pf-home-s">Sócio A, Sócio B e Sócio C</span></button>
+       <button type="button" class="pf-home-item" data-ir="fluxo" style="--pf-c:#6B665E"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><circle cx="20" cy="8" r="1"/></svg></span><span class="pf-home-t">Fluxo de caixa</span><span class="pf-home-s">2026 e 2027 · por grupo de conta</span></button>
+       <button type="button" class="pf-home-item" data-ir="premissas" style="--pf-c:#8A6A1C"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V9M12 16V5M18 16v-4"/></svg></span><span class="pf-home-t">Premissas</span><span class="pf-home-s">Receita simulada em arrobas</span></button>
        <button type="button" class="pf-home-item" data-ir="custoarroba" style="--pf-c:#A65F3F"><span class="pf-home-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3H15"/></svg></span><span class="pf-home-t">Custos em @</span><span class="pf-home-s">Comprovantes e PIX desde jul/26</span></button>
     </div>
   </section>
@@ -1103,7 +1103,7 @@ window.dash={
     </div>
     <div class="pf-tiles fc-tiles" id="fx2-tiles"></div>
     <div id="fc-det"></div>
-    <div class="pf-card fc-graf"><div class="fc-gh"><h3>Caixa no fim de cada mês</h3><small class="pf-muted">deslize o dedo; toque para detalhar</small></div><div id="fc-svg"></div><div class="fx2-leg"><span><i style="background:#1F3D2E;height:8px"></i>realizado</span><span><i style="background:#1d5c8c;height:8px"></i>previsto</span><span><i style="background:#b3261e;height:8px"></i>negativo</span></div></div>
+    <div class="pf-card fc-graf"><div class="fc-gh"><h3>Caixa no fim de cada mês</h3><small class="pf-muted">deslize o dedo; toque para detalhar</small></div><div id="fc-svg"></div><div class="fx2-leg"><span><i style="background:#1F3D2E;height:8px"></i>realizado</span><span><i style="background:#6B665E;height:8px"></i>previsto</span><span><i style="background:#A65F3F;height:8px"></i>negativo</span></div></div>
     <div id="fc-mes"></div>
     <div class="fc-gh fc-th"><h3>Fluxo por grupo de conta</h3><small class="pf-muted">toque no grupo, na conta e veja os fornecedores</small></div>
     <div class="fc-wrap" id="fc-wrap"></div>
@@ -2979,7 +2979,7 @@ window.dash={
       let dh = '';
       const eqM = (v, m) => { const Y = PMY[String(m).slice(0, 4)]; if (!Y || !Y.pr || Math.abs(v) < 0.5) return ''; const a = v / Y.pr; return '<span class="fc-eqm">' + (a < 0 ? '−' : '') + Math.round(Math.abs(a)).toLocaleString('pt-BR') + ' @ · ' + (a < 0 ? '−' : '') + (Y.pa ? Math.abs(a / Y.pa).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : '0') + ' cab.</span>'; };
       if (card === 'caixa' || card === 'menor' || card === 'fim') { const mx = Math.max(1, ...MESES.map((m) => Math.abs(cxF[m]))); dh = MESES.map((m) => '<div class="fc-bl" data-m="' + m + '"><span>' + lab(m) + (isR(m) ? ' · realizado' : ' · previsto') + '</span><b class="' + (cxF[m] < 0 ? 'pf-bad' : '') + '">' + R(cxF[m]) + eqM(cxF[m], m) + '</b><small>início ' + R0(cxI[m]) + ' · entradas ' + R0(rec[m] + sim[m]) + ' · saídas ' + R0(desp[m]) + '</small>' + barra(cxF[m], mx) + '</div>').join(''); dh = '<h3>Caixa no fim de cada mês</h3>' + dh; }
-      if (card === 'rec') { const mx = Math.max(1, ...MESES.map((m) => rec[m] + sim[m])); dh = '<h3>Entradas por mês</h3>' + MESES.map((m) => '<div class="fc-bl" data-m="' + m + '"><span>' + lab(m) + '</span><b>' + R(rec[m] + sim[m]) + eqM(rec[m] + sim[m], m) + '</b><small>receitas da planilha ' + R0(recPl[m]) + (gado[m] ? (m >= '2027-01' && usaH ? ' · receita histórica simulada ' : ' · venda de gado ') + R0(gado[m]) : '') + ' · receita simulada ' + R0(sim[m]) + (auto[m] ? ' (automática)' : '') + '</small>' + barra(rec[m] + sim[m], mx, '#2e7d32') + '</div>').join(''); }
+      if (card === 'rec') { const mx = Math.max(1, ...MESES.map((m) => rec[m] + sim[m])); dh = '<h3>Entradas por mês</h3>' + MESES.map((m) => '<div class="fc-bl" data-m="' + m + '"><span>' + lab(m) + '</span><b>' + R(rec[m] + sim[m]) + eqM(rec[m] + sim[m], m) + '</b><small>receitas da planilha ' + R0(recPl[m]) + (gado[m] ? (m >= '2027-01' && usaH ? ' · receita histórica simulada ' : ' · venda de gado ') + R0(gado[m]) : '') + ' · receita simulada ' + R0(sim[m]) + (auto[m] ? ' (automática)' : '') + '</small>' + barra(rec[m] + sim[m], mx, '#2F5A44') + '</div>').join(''); }
       if (card === 'desp') { const gs = [...tree.entries()].map(([n, g]) => ({ n, v: tot(g, vC) })).filter((g) => g.v > 0.5).sort((a, b) => b.v - a.v); const mx = Math.max(1, ...gs.map((g) => g.v)); dh = '<h3>Saídas por grupo de conta · ' + ano + '</h3>' + gs.map((g) => '<div class="fc-bl" data-g="' + esc(g.n) + '"><span>' + esc(g.n) + '</span><b>' + R(g.v) + eqM(g.v, ano) + '</b>' + barra(g.v, mx, '#A65F3F') + '</div>').join(''); }
       if (card === 'desv') { const mx = Math.max(1, ...RM.map((m) => Math.max(despP[m], despR[m]))); dh = '<h3>Previsto x realizado/lançado · ' + ano + '</h3>' + RM.map((m) => { const d = despR[m] - despP[m]; return '<div class="fc-bl" data-m="' + m + '"><span>' + lab(m) + '</span><b class="' + (d > 0.5 ? 'pf-bad' : d < -0.5 ? 'fx2-pos' : '') + '">desvio ' + (d > 0.5 ? '+' : d < -0.5 ? '−' : '') + R0(Math.abs(d)) + '</b><small>previsto ' + R0(despP[m]) + ' · ' + (isR(m) ? 'realizado ' : 'lançado ') + R0(despR[m]) + '</small>' + barra(despP[m], mx, '#d9b8a8') + barra(despR[m], mx, '#A65F3F') + '</div>'; }).join(''); }
       det.innerHTML = dh ? '<div class="pf-card fc-det-card"><button type="button" class="fc-close" data-x="1">fechar</button>' + dh + '</div>' : '';
@@ -2989,7 +2989,7 @@ window.dash={
       const y = (v) => pt + (mxV - v) / (mxV - mnV) * (Hh - pt - pb);
       let g = '<line x1="0" x2="' + W + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#bbb"/>';
       MESES.forEach((m, i) => { const x0 = pl + i * bw, v = cxF[m], w = bw * 0.62, top = Math.min(y(v), y(0)), hgt = Math.max(1.5, Math.abs(y(v) - y(0)));
-        const cor = v < 0 ? '#b3261e' : isR(m) ? '#1F3D2E' : '#1d5c8c';
+        const cor = v < 0 ? '#A65F3F' : isR(m) ? '#1F3D2E' : '#6B665E';
         g += '<rect x="' + (x0 + (bw - w) / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + cor + '" opacity="' + (mesSel && mesSel !== m ? 0.35 : 1) + '" rx="3"/>';
         g += '<text x="' + (x0 + bw / 2).toFixed(1) + '" y="' + (Hh - 7) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".7">' + NM[+m.slice(5) - 1] + '</text>'; });
       g += '<line id="fc-guia" x1="0" x2="0" y1="' + pt + '" y2="' + (Hh - pb) + '" stroke="#C79A2E" stroke-width="1.5" stroke-dasharray="3 2" visibility="hidden"/>';
@@ -3139,4 +3139,4 @@ window.dash={
 })();
 </script>
 
-<a href="index.html" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#1F3D2E;color:#C79A2E;border:1px solid #C79A2E;border-radius:999px;padding:6px 12px;font:600 12px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">‹ Painéis</a></body></html>
+<a href="index.html" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#1F3D2E;color:#C79A2E;border:1px solid #C79A2E;border-radius:999px;padding:6px 12px;font:600 12px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">‹ Painéis</a><style id="marca-dc">:root{--font-marca-sans:Inter,system-ui,sans-serif;--font-marca-serif:Georgia,"Times New Roman",serif;--sans:Inter,system-ui,sans-serif;--serif:Georgia,"Times New Roman",serif;--f-body:Inter,system-ui,sans-serif;--f-disp:Georgia,"Times New Roman",serif;--body:Inter,system-ui,sans-serif;--display:Georgia,"Times New Roman",serif;--font-ui:Inter,system-ui,sans-serif}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1,h2{font-family:Georgia,"Times New Roman",serif}</style></body></html>
