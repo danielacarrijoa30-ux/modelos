@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><title>Painéis de Gestão · Daniela Carrijo</title>
-<meta name="description" content="Modelos dos painéis de gestão que a Daniela Carrijo monta para fazendas: campo, financeiro e ferramentas, feitos para abrir no celular.">
+<meta name="description" content="Modelos dos painéis de gestão da Daniela Carrijo, organizados pelos serviços e soluções da assessoria, feitos para abrir no celular.">
 <meta property="og:title" content="Painéis de Gestão · Daniela Carrijo">
 <meta property="og:description" content="Assessoria Estratégica em Gestão do Agronegócio · modelos com dados fictícios">
 <meta property="og:image" content="https://danielacarrijoa30-ux.github.io/modelos/capa.jpg">
@@ -90,6 +90,15 @@ tr.tot td{font-weight:700;border-bottom:none}
 @media(min-width:620px){.pts{grid-template-columns:repeat(3,1fr)}}
 .pts div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.4}
 .pts b{display:block;font-family:Georgia,serif;font-weight:400;font-size:16px;margin-bottom:2px}
+.modo{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:999px;padding:3px;gap:3px}
+.modo button{border:0;background:none;border-radius:999px;padding:8px;font:600 13.5px Inter,system-ui,sans-serif;color:var(--fg);cursor:pointer}
+.modo button.on{background:var(--acc);color:#fff}
+.filt small{opacity:.6;font-size:11px;margin-left:2px}
+.info{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.info b{font-family:Georgia,serif;font-weight:400;font-size:16px}.info span{font-size:12.5px;color:var(--mut);line-height:1.4}
+.info a{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--terra);text-decoration:none;margin-top:2px}
+.tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}.tg em{margin-top:0!important;margin-right:2px}
+.tg i{font-style:normal;font-size:10.5px;background:var(--sand);color:var(--fg);border-radius:999px;padding:1px 8px}
 </style></head>
 <body>
 <div class="hero"><div class="in">
@@ -103,7 +112,9 @@ tr.tot td{font-weight:700;border-bottom:none}
 <div><b>Dados da sua operação</b>Alimentados pelo seu sistema (Farmbox, ERP) ou pelas suas planilhas.</div>
 <div><b>Decisão mais rápida</b>Cada tela responde uma pergunta: atrasou? quanto custou? quanto sobra?</div>
 </div>
-<div class="filt"><button class="on" data-c="">Todos</button><button data-c="campo">Campo</button><button data-c="fin">Financeiro</button><button data-c="ferr">Ferramentas</button></div>
+<div class="modo"><button class="on" data-m="s">Por serviço</button><button data-m="o">Por solução</button></div>
+<div class="filt" id="filt"></div>
+<div class="info" id="info" hidden></div>
 <div class="grid" id="grid"></div>
 <div class="cta"><b>Quer um painel desses na sua fazenda?</b><p>Me conte como é a sua operação hoje e eu mostro qual painel resolve primeiro.</p><a target="_blank" rel="noopener" href="https://wa.me/5564999827669?text=Ol%C3%A1%2C%20Daniela!%20Vi%20os%20pain%C3%A9is%20no%20seu%20site%20e%20quero%20saber%20mais.">Falar no WhatsApp</a></div>
 <div class="foot">Modelos ilustrativos · todos os nomes e números são fictícios<br>danielacarrijo.agro@gmail.com · @danielacarrijo.agro</div>
@@ -123,18 +134,40 @@ doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path
 cow:'<path d="M5 9c-2 0-3-2-3-3l3 1M19 9c2 0 3-2 3-3l-3 1"/><path d="M7 8h10l1 6a6 6 0 0 1-12 0z"/><path d="M10 17h.01M14 17h.01"/>',
 plan:'<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',
 box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'};
+I.pulse='<path d="M3 12h4l3-7 4 14 3-7h4"/>';I.truck='<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>';I.pie='<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>';
+const SV={fin:['Financeiro','Gestão Financeira Rural','Organização e acompanhamento dos recursos e compromissos financeiros.'],
+custos:['Custos','Custos de Produção e Rentabilidade','Conheça os custos da produção e a margem de cada atividade.'],
+ctrl:['Controladoria','Controladoria Agrícola','Conexão entre campo, estoque, escritório e financeiro.'],
+est:['Estoques','Gestão de Estoques e Insumos','Visibilidade sobre o que entra, o que sai e o que é consumido na fazenda.'],
+com:['Comercialização','Gestão de Contratos e Comercialização','Acompanhamento gerencial do que foi vendido, entregue e recebido.'],
+plan:['Planejamento','Planejamento e Indicadores Gerenciais','Metas, orçamento e indicadores para orientar as decisões.'],
+grupo:['Grupos rurais','Gestão Integrada de Propriedades e Grupos Rurais','Uma visão do grupo, com clareza sobre cada propriedade e atividade.'],
+gov:['Governança','Governança e Processos na Gestão Rural','Papéis, rotinas e decisões bem definidos para dar continuidade à gestão.']};
+const SO={d:['01 Diagnóstico','01 · Diagnóstico & Direcionamento','Consultoria pontual: descubra por onde começar. Os painéis mostram o retrato da operação e o plano de ação.'],
+e:['02 Estruturação','02 · Estruturação & Controle','Projeto de consultoria: coloque os números e a rotina em ordem. Estes são os controles que eu implanto com a equipe.'],
+g:['03 Gestão','03 · Gestão & Resultados','Assessoria contínua: acompanhe a safra com clareza para decidir. Painéis que alimentam a leitura de cada ciclo.']};
+// [arquivo, título, descrição, serviços, soluções, ícone, selo]
 const P=[
-['defensivos','Aplicações de Defensivos','APs por talhão, desvio de área e de data, demanda × frotas. Funciona como app no celular, até sem internet.','campo','leaf','Mais usado'],
-['semeadura','Acompanhamento de Semeadura','Área semeada × planejada, frentes e rendimento, resultados diários e previsão de colheita e safrinha.','campo','seed'],
-['painel-safra','Plantio, Custos e Produtividade','Custos por talhão e cultivar, tratamento de sementes, sulco, projeção da safra, vendas e arrendamentos.','campo','plan'],
-['produtividade-talhoes','Produtividade por Talhão','Ranking de sc/ha, custo × produtividade e margem por talhão.','campo','bars'],
-['custo-produtividade','Custo e Produtividade do Talhão','Custo de insumos do talhão, ponto de equilíbrio e sobra em sacas.','campo','box'],
-['financeiro','Painel Financeiro','Vencimentos da semana, boletos, contas a pagar, despesas por conta, fornecedores e receitas.','fin','cash'],
-['financiamentos','Financiamentos','Parcelas por vencimento, saldo por banco, liberações e contratos de grãos a receber.','fin','bank'],
-['onus-matriculas','Ônus das Matrículas','Garantias registradas em cada matrícula, credores, vencimentos e baixas pendentes.','fin','doc'],
-['calculadora-calda','Calculadora de Calda','Quantidade correta pela área aplicada × dose e o que digitar no sistema.','ferr','calc'],
-['pesagem-gado','Pesagem do Gado','App para o curral: peso, arroba, romaneio de venda e relatório em PDF.','ferr','cow','App']];
-function draw(c){$g=document.getElementById('grid');$g.innerHTML=P.filter(p=>!c||p[3]===c).map(([u,t,d,cat,ic,b])=>`<a class="card" href="${u}.html"><div class="ic"><svg viewBox="0 0 24 24">${I[ic]}</svg></div><div><b>${t}</b><span>${d}</span>${b?`<em>${b}</em>`:''}</div></a>`).join('')}
-document.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filt button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.c)});
-draw('');
+['raio-x','Raio-X da Fazenda','Semáforo por área, indicadores com referência e plano de ação em ordem de prioridade.',['plan','gov'],['d'],'pulse','Novo'],
+['defensivos','Aplicações de Defensivos','APs por talhão, desvio de área e de data, demanda × frotas. Funciona como app no celular, até sem internet.',['ctrl','est'],['e','g'],'leaf','Mais usado'],
+['estoques','Estoques e Insumos','Saldo por unidade, alertas de negativo e mínimo, consumo × receita e pedidos a receber.',['est','ctrl'],['e','g'],'box','Novo'],
+['comercializacao','Contratos e Comercialização','Vendido × entregue × recebido, preço médio × custo e simulação do volume livre.',['com'],['e','g'],'pie','Novo'],
+['financeiro','Painel Financeiro','Vencimentos da semana, boletos, contas a pagar, despesas por conta, fornecedores e receitas.',['fin','grupo'],['e','g'],'cash'],
+['financiamentos','Financiamentos','Parcelas por vencimento, saldo por banco, liberações e contratos de grãos a receber.',['fin','com'],['d','g'],'bank'],
+['painel-safra','Plantio, Custos e Produtividade','Custos por talhão e cultivar, tratamento de sementes, sulco, projeção da safra, vendas e arrendamentos.',['custos','plan','com'],['g'],'plan'],
+['produtividade-talhoes','Produtividade por Talhão','Ranking de sc/ha, custo × produtividade e margem por talhão.',['custos'],['d','g'],'bars'],
+['custo-produtividade','Custo e Produtividade do Talhão','Custo de insumos do talhão, ponto de equilíbrio e sobra em sacas.',['custos'],['d','g'],'box'],
+['semeadura','Acompanhamento de Semeadura','Área semeada × planejada, frentes e rendimento, resultados diários e previsão de colheita e safrinha.',['ctrl','plan'],['g'],'seed'],
+['onus-matriculas','Ônus das Matrículas','Garantias registradas em cada matrícula, credores, vencimentos e baixas pendentes.',['fin','gov'],['d'],'doc'],
+['calculadora-calda','Calculadora de Calda','Quantidade correta pela área aplicada × dose e o que digitar no sistema.',['ctrl'],['e'],'calc'],
+['pesagem-gado','Pesagem do Gado','App para o curral: peso, arroba, romaneio de venda e relatório em PDF.',['com','ctrl'],['e'],'cow','App']];
+let modo='s',sel='';
+function filt(){const D=modo==='s'?SV:SO,ix=modo==='s'?3:4;const ks=Object.keys(D).filter(k=>P.some(p=>p[ix].includes(k)));
+ document.getElementById('filt').innerHTML='<button data-c="" class="'+(sel?'':'on')+'">Todos</button>'+ks.map(k=>`<button data-c="${k}" class="${sel===k?'on':''}">${D[k][0]} <small>${P.filter(p=>p[ix].includes(k)).length}</small></button>`).join('')}
+function draw(){const D=modo==='s'?SV:SO,ix=modo==='s'?3:4;const inf=document.getElementById('info');
+ if(sel){inf.hidden=false;inf.innerHTML=`<b>${D[sel][1]}</b><span>${D[sel][2]}</span><a href="https://danielacarrijoa30-ux.github.io/#${modo==='s'?'dc-services':'dc-solutions'}" target="_blank" rel="noopener">Ver no site ↗</a>`}else inf.hidden=true;
+ document.getElementById('grid').innerHTML=P.filter(p=>!sel||p[ix].includes(sel)).map(([u,t,d,sv,so,ic,b])=>`<a class="card" href="${u}.html"><div class="ic"><svg viewBox="0 0 24 24">${I[ic]}</svg></div><div><b>${t}</b><span>${d}</span><div class="tg">${b?`<em>${b}</em>`:''}${(modo==='s'?sv.map(k=>SV[k][0]):so.map(k=>SO[k][0])).map(x=>`<i>${x}</i>`).join('')}</div></div></a>`).join('')}
+document.querySelector('.modo').onclick=e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;sel='';document.querySelectorAll('.modo button').forEach(x=>x.classList.toggle('on',x===b));filt();draw()};
+document.getElementById('filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.c;filt();draw()};
+filt();draw();
 </script></body></html>
