@@ -135,7 +135,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:12p
 <script src="data.js"></script>
 <script>
 {
-const MES=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho'];
+const MES=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho'];MES[12]='Dezembro de 2026';
 const DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const STN={aguardando:'Aguardando aprovação',aprovado:'Aprovado',ajuste:'Pedir ajuste',agendado:'Agendado',pauta:'Só pauta (a produzir)'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -159,12 +159,12 @@ function row(p){return `<button class="row" data-id="${esc(p.id)}"><span class="
 function solNome(p){if(p.serv==='SOL')return (p.sol||[]).map(i=>{const s=D.sol.find(x=>x.id===i);return s?s.titulo:''}).join(', ');return ''}
 function viewTab(){
   const ps=filtered(); const mf=+$('fMes').value;
-  const meses=mf?[mf]:[1,2,3,4,5,6];
+  const meses=mf?[mf]:[12,1,2,3,4,5,6];
   let h=`<div class="mhead"><div><h2>Calendário ${mf?MES[mf]+' ':''}2027</h2><p>Tudo por data: posts, Reels, stories, soluções e serviços. Toque numa linha para abrir.</p></div><div class="tg"><button class="on">Tabela</button><button id="toGrid">Grade do mês</button></div></div>`;
   for(const m of meses){
     const its=ps.filter(p=>+p.data.slice(5,7)===m); if(!its.length)continue;
     const pl=D.plano.find(x=>x.mes===m);
-    h+=`<h3 class="tmes">${MES[m]} <small>· serviço do mês: ${esc(sname(pl.serv))}</small></h3><div class="tw"><table class="tb"><thead><tr><th>Data</th><th>Formato</th><th>Tema</th><th>Solução ou serviço</th><th>Status</th></tr></thead><tbody>`+
+    h+=`<h3 class="tmes">${MES[m]} <small>· ${pl?'serviço do mês: '+esc(sname(pl.serv)):'stories orgânicos, todo dia'}</small></h3><div class="tw"><table class="tb"><thead><tr><th>Data</th><th>Formato</th><th>Tema</th><th>Solução ou serviço</th><th>Status</th></tr></thead><tbody>`+
     its.map(p=>{const [d,w]=dlabel(p.data).split(' · ');const sv=p.serv==='SOL'?('Solução: '+solNome(p)):sname(p.serv);return `<tr data-id="${esc(p.id)}" tabindex="0"><td class="td-d"><b>${esc(d)}</b><small>${esc(w)}</small></td><td><span class="fm fm-${esc((p.fmt||'').split(' ')[0].toLowerCase())}">${esc(p.fmt)}</span></td><td class="td-t">${p.serie==='Pecuária de corte'?'<span class="vtag">Pecuária · </span>':''}${esc(p.tit)}${(p.video||(p.vids&&Object.keys(p.vids).length))?' <span class="vtag">▶ vídeo</span>':''}</td><td class="td-s">${esc(sv)}</td><td><span class="pill"><i class="dot st-${st(p)}"></i>${STN[st(p)]}</span></td></tr>`}).join('')+`</tbody></table></div>`;
   }
   $('view').innerHTML=h||'<p class="note">Nada com esses filtros.</p>';
@@ -173,7 +173,7 @@ function viewTab(){
 }
 function viewCal(){
   if(modoCal==='tabela')return viewTab();
-  const ps=filtered(); const m=+$('fMes').value||mesCal; mesCal=m;
+  const ps=filtered(); const m=+$('fMes').value||mesCal; if(m===12){modoCal='tabela';return viewTab()} mesCal=m;
   const pl=D.plano.find(x=>x.mes===m);
   const first=new Date(2027,m-1,1), off=(first.getDay()+6)%7, n=new Date(2027,m,0).getDate();
   let cells=DIAS.map(d=>`<div class="wd">${d}</div>`).join('');
@@ -293,7 +293,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeP()});
 window.addEventListener('hashchange',render);
 (window.DATA?Promise.resolve(window.DATA):fetch('data.json').then(r=>r.json())).then(d=>{
   D=d;
-  opts($('fMes'),[1,2,3,4,5,6].map(m=>[m,MES[m]]),'Todos os meses');
+  opts($('fMes'),[12,1,2,3,4,5,6].map(m=>[m,MES[m]]),'Todos os meses');
   opts($('fServ'),D.serv.map(s=>[s.id,s.nome]).concat([['PEC','Pecuária de corte (série)']]),'Todos os serviços');
   opts($('fSol'),D.sol.map(s=>[s.id,s.nome.split(' · ')[0]+' · '+s.titulo]),'Todas as soluções');
   opts($('fFmt'),[...new Set(D.posts.map(p=>p.fmt))].map(f=>[f,f]),'Todos os formatos');
