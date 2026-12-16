@@ -22,9 +22,9 @@ button,select,textarea{font:inherit;color:inherit}
 .top{background:var(--g);color:#fff;padding:14px max(4vw,16px) 0;position:sticky;top:0;z-index:5}
 .brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .brand h1{font-size:clamp(22px,3vw,30px);color:#fff}.brand span{color:#e9d49a;font-size:14px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
 nav a{color:#dfe8e1;text-decoration:none;padding:12px 8px;border-radius:12px 12px 0 0;font-weight:600;white-space:nowrap;min-height:44px;text-align:center;font-size:16px}
-@media(max-width:520px){nav a{font-size:14px;padding:12px 2px}}
+@media(max-width:520px){nav a{font-size:13px;padding:12px 1px}}
 .login{display:none;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#C79A2E;color:#1F3D2E;font-weight:600;font-size:15px;line-height:1.35}
 .login.on{display:block}
 nav a.on{background:var(--bg);color:var(--gl)}
@@ -114,7 +114,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:12p
 <body>
 <header class="top">
   <div class="brand"><h1>Painel de conteúdo</h1><span>@danielacarrijo.agro · janeiro a junho de 2027</span></div>
-  <nav id="nav"><a href="#calendario">Calendário</a><a href="#solucoes">Soluções</a><a href="#servicos">Serviços</a><a href="#aprovar">Posts</a></nav>
+  <nav id="nav"><a href="#calendario">Calendário</a><a href="#solucoes">Soluções</a><a href="#servicos">Serviços</a><a href="#aprovar">Posts</a><a href="#anuncios">Anúncios</a></nav>
   <p class="login" id="login">Para aprovar e salvar comentários, toque em <b>Entrar</b> no topo da tela e faça login. Sem login você só consegue olhar os posts.</p>
 </header>
 <main>
@@ -214,10 +214,15 @@ async function pedirAgenda(apr){
   try{await db.doc('pedidos/agendar-'+q).set({ids:apr.map(p=>p.id),posts:apr.map(p=>p.data+' · '+p.fmt+' · '+p.tit),quando:q,status:'pendente'});toast('Pedido enviado. Me avise no chat que eu agendo.')}
   catch(e){toast('Não consegui enviar o pedido. Tente de novo.')}
 }
+function viewAds(){
+  const ps=D.posts.filter(p=>p.anuncio).sort((a,b)=>(b.anuncio.prio-a.anuncio.prio)||a.data.localeCompare(b.data));
+  $('view').innerHTML=`<div class="sec"><h4>Impulsionar com o botão Saiba mais</h4><p class="note">Cada post abaixo tem o texto do anúncio pronto (texto principal, título e descrição) e o link https://danielacarrijoagro.com.br/. Os marcados com ★ são os melhores para começar. Os que têm “versão de anúncio” trocam o último slide por um que chama para o Saiba mais.</p><p><a class="btn l" style="display:inline-flex;align-items:center;text-decoration:none" href="guia-impulsionar.pdf" target="_blank" rel="noopener">Abrir o guia passo a passo (PDF)</a></p></div>
+  <div class="list">${ps.map(p=>row(p).replace('<span class="t">',`<span class="t">${p.anuncio.prio?'★ ':''}${p.anuncio.imgs||p.anuncio.video?'[versão de anúncio] ':''}`)).join('')}</div>`;
+}
 function render(){
   const h=(location.hash||'#calendario').slice(1);
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
-  ({calendario:viewCal,solucoes:viewSol,servicos:viewServ,aprovar:viewAprov}[h]||viewCal)();
+  ({calendario:viewCal,solucoes:viewSol,servicos:viewServ,aprovar:viewAprov,anuncios:viewAds}[h]||viewCal)();
   summary();
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openP(b.dataset.id));
 }
@@ -235,6 +240,11 @@ function openP(id){
    ${p.vids&&Object.keys(p.vids).length?'<p class="note">Os slides com ▶ são vídeos do painel sendo usado. No Instagram, eles entram no carrossel no lugar da imagem.</p>':''}
    <div class="sec"><h4>O que mostra</h4><div>${esc(p.mos)}</div></div>
    ${p.leg?`<div class="sec"><h4>Legenda</h4><div class="legbox">${esc(p.leg)}</div><p><button class="btn l" id="cp">Copiar legenda</button> ${n?'<button class="btn l" id="dl">Baixar artes + legenda</button>':''}</p></div>`:(n?'<p><button class="btn l" id="dl">Baixar arte</button></p>':'')}
+   ${p.anuncio?`<div class="sec"><h4>Anúncio (botão Saiba mais)</h4>${p.anuncio.prio?'<p class="note">★ Bom para impulsionar primeiro.</p>':''}
+   <dl class="meta"><dt>Texto principal</dt><dd>${esc(p.anuncio.txt)}</dd><dt>Título</dt><dd>${esc(p.anuncio.tit)}</dd><dt>Descrição</dt><dd>${esc(p.anuncio.desc)}</dd><dt>Botão</dt><dd>Saiba mais</dd><dt>Link</dt><dd>https://danielacarrijoagro.com.br/</dd></dl>
+   ${p.anuncio.video?`<p class="note">Versão de anúncio: o mesmo Reels com uma tela final chamando para o Saiba mais.</p><video class="vd" src="${esc(p.anuncio.video)}" controls playsinline preload="metadata"></video>`:p.anuncio.imgs?`<p class="note">Versão de anúncio: os mesmos slides, só o último muda e chama para o Saiba mais.</p><img src="${esc(p.anuncio.imgs[p.anuncio.imgs.length-1])}" alt="Último slide da versão de anúncio" style="width:100%;max-width:360px;border-radius:12px;display:block">`:''}
+   <p><button class="btn l" id="cpad">Copiar textos do anúncio</button> ${p.anuncio.imgs||p.anuncio.video?'<button class="btn l" id="dlad">Baixar versão de anúncio</button>':''}</p>
+   <p class="note">Pelo botão Impulsionar do Instagram, o anúncio usa o post publicado e a legenda dele. A versão de anúncio e estes textos entram quando você cria o anúncio no Gerenciador, em Criar anúncio.</p></div>`:''}
    ${p.pronto&&!window.RO?`<div class="sec"><h4>Aprovação</h4><div class="acts">${['aprovado','ajuste','agendado'].map(k=>`<button data-st="${k}" class="${a.status===k?'sel-'+k:''}">${STN[k]}</button>`).join('')}</div></div>
    <div class="sec"><h4>Comentário (o que ajustar)</h4><textarea id="cm" placeholder="Ex.: trocar a foto da capa, deixar o título mais curto...">${esc(a.comentario||'')}</textarea><p><button class="btn" id="sv">Salvar comentário</button></p>
    <p class="note" id="who">${a.quando?`Última alteração: ${esc(new Date(a.quando).toLocaleString('pt-BR'))}`:''}${db?'':' · Para salvar, faça login (botão Entrar no topo).'}</p></div>`:''}
@@ -245,6 +255,8 @@ function openP(id){
   if(sl&&n>1){const go=d=>{const i=Math.round(sl.scrollLeft/sl.clientWidth)+d;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})};$('sp').onclick=()=>go(-1);$('sn').onclick=()=>go(1);sl.onscroll=()=>{$('sc').textContent=(Math.round(sl.scrollLeft/sl.clientWidth)+1)+' de '+n}}
   if($('cp'))$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(p.leg);toast('Legenda copiada')}catch(e){toast('Não deu para copiar: selecione o texto')}};
   if($('dl'))$('dl').onclick=()=>baixar(p);
+  if($('cpad'))$('cpad').onclick=async()=>{const t=`Texto principal: ${p.anuncio.txt}\nTítulo: ${p.anuncio.tit}\nDescrição: ${p.anuncio.desc}\nBotão: Saiba mais\nLink: https://danielacarrijoagro.com.br/`;try{await navigator.clipboard.writeText(t);toast('Textos do anúncio copiados')}catch(e){toast('Não deu para copiar: selecione o texto')}};
+  if($('dlad'))$('dlad').onclick=()=>baixar({...p,imgs:p.anuncio.imgs||[],video:p.anuncio.video||false,vids:p.anuncio.video?{}:(p.anuncio.vids||{}),rot:'',leg:`${p.anuncio.txt}\n\nTítulo: ${p.anuncio.tit}\nDescrição: ${p.anuncio.desc}\nBotão: Saiba mais\nLink: https://danielacarrijoagro.com.br/`,fmt:p.fmt+' - anuncio'});
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>salvar(p,{status:b.dataset.st}));
   if($('sv'))$('sv').onclick=()=>salvar(p,{comentario:$('cm').value});
   if($('up'))$('up').onchange=e=>{const f=e.target.files[0];if(f)enviarVideo(p,f)};
