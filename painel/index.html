@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta name="robots" content="noindex">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel de conteúdo · Daniela Carrijo</title>
@@ -109,11 +109,13 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:12p
 .mhead{flex-wrap:wrap}.mhead .tg{order:3;width:100%;margin:0}.mhead .tg button{flex:1}.mhead>div:first-child{flex:1 1 100%}.nb{flex-wrap:wrap;width:100%}
 .sum{gap:6px}.sum .pill{font-size:13px}}
 .agbox{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--o);border-radius:14px;padding:16px 18px;margin:0 0 18px}.agbox b{font-size:18px;color:var(--gl)}.agbox .btn[disabled]{opacity:.45}@media(max-width:640px){.agbox{flex-direction:column;align-items:stretch}}label.btn{display:inline-flex;align-items:center;cursor:pointer}
+.lk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.lk code{background:rgba(255,255,255,.14);color:#fff;padding:6px 10px;border-radius:8px;font-size:14px;user-select:all}.lk button,.lkb{background:#C79A2E;color:#1F3D2E;border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.lkbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lkbox code{background:#F3EEE6;padding:6px 10px;border-radius:8px;user-select:all}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>Painel de conteúdo</h1><span>@danielacarrijo.agro · janeiro a junho de 2027</span></div>
+  <div class="brand"><h1>Painel de conteúdo</h1><span>@danielacarrijo.agro · janeiro a junho de 2027</span><div class="lk"><span>🔗 Link do site para a figurinha do story:</span><code>https://danielacarrijoagro.com.br/</code><button type="button" onclick="copiarLink()">Copiar link</button></div></div>
   <nav id="nav"><a href="#calendario">Calendário</a><a href="#solucoes">Soluções</a><a href="#servicos">Serviços</a><a href="#aprovar">Posts</a><a href="#anuncios">Anúncios</a></nav>
   <p class="login" id="login">Para aprovar e salvar comentários, toque em <b>Entrar</b> no topo da tela e faça login. Sem login você só consegue olhar os posts.</p>
 </header>
@@ -134,6 +136,8 @@ textarea{width:100%;min-height:90px;border:1px solid var(--ln);border-radius:12p
 <script>window.RO=true;</script>
 <script src="data.js"></script>
 <script>
+async function copiarLink(){const u='https://danielacarrijoagro.com.br/';try{await navigator.clipboard.writeText(u);toast('Link do site copiado')}catch(e){prompt('Copie o link:',u)}}
+
 {
 const MES=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho'];MES[12]='Dezembro de 2026';
 const DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
@@ -239,6 +243,7 @@ function openP(id){
    ${p.rot?`<div class="sec"><h4>Roteiro de fala para gravar (cena por cena)</h4><div class="legbox">${esc(p.rot)}</div></div>`:''}
    ${p.vids&&Object.keys(p.vids).length?'<p class="note">Os slides com ▶ são vídeos do painel sendo usado. No Instagram, eles entram no carrossel no lugar da imagem.</p>':''}
    <div class="sec"><h4>O que mostra</h4><div>${esc(p.mos)}</div></div>
+   <div class="sec"><h4>Link do site (figurinha de link)</h4><div class="lkbox"><code>https://danielacarrijoagro.com.br/</code><button type="button" class="lkb" onclick="copiarLink()">Copiar link</button></div></div>
    ${p.leg?`<div class="sec"><h4>Legenda</h4><div class="legbox">${esc(p.leg)}</div><p><button class="btn l" id="cp">Copiar legenda</button> ${n?'<button class="btn l" id="dl">Baixar artes + legenda</button>':''}</p></div>`:(n?'<p><button class="btn l" id="dl">Baixar arte</button></p>':'')}
    ${p.anuncio?`<div class="sec"><h4>Anúncio (botão Saiba mais)</h4>${p.anuncio.prio?'<p class="note">★ Bom para impulsionar primeiro.</p>':''}
    <dl class="meta"><dt>Texto principal</dt><dd>${esc(p.anuncio.txt)}</dd><dt>Título</dt><dd>${esc(p.anuncio.tit)}</dd><dt>Descrição</dt><dd>${esc(p.anuncio.desc)}</dd><dt>Botão</dt><dd>Saiba mais</dd><dt>Link</dt><dd>https://danielacarrijoagro.com.br/</dd></dl>
